@@ -1,5 +1,5 @@
 import professionals from "@/data/professionals.json";
-import site from "@/data/site.json";
+import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import downloadIcon from "@/assets/icons/file-download.svg";
@@ -17,8 +17,8 @@ function MaskIcon({ src, className = "" }: { src: string; className?: string }) 
   );
 }
 
-const requestEstimateHref = `mailto:${site.contact.email}?subject=${encodeURIComponent("Estimate request")}`;
-const requestPortfolioHref = `mailto:${site.contact.email}?subject=${encodeURIComponent("Request the PDF portfolio")}`;
+const requestEstimateHref = `${SITE.email.href}?subject=${encodeURIComponent("Estimate request")}`;
+const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("Request the PDF portfolio")}`;
 
 export function ProfessionalsPage() {
   const [howWeWork, higherStandard, portfolio] = professionals.sections;

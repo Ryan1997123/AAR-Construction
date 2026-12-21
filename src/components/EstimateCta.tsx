@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import site from "@/data/site.json";
+import { SITE } from "@/config/site";
 
 type EstimateCtaProps = {
   label?: string;
@@ -13,7 +13,7 @@ export function EstimateCta({
   label = "Estimate request",
   title = "Ready to Start Your Project?",
   button = "Request an Estimate Today! →",
-  call = `Or call us today: ${site.utility.phone}`,
+  call = `Or call us today: ${SITE.phone.display}`,
   showCall = true,
 }: EstimateCtaProps) {
   const buttonLabel = button.replace(/\s*→\s*$/, "");
@@ -32,7 +32,7 @@ export function EstimateCta({
           <span className="cta-button-arrow" aria-hidden="true">→</span>
         </Link>
         {showCall && (
-          <a className="cta-call" href={`tel:${site.utility.phoneHref}`}>
+          <a className="cta-call" href={SITE.phone.href}>
             {call}
           </a>
         )}

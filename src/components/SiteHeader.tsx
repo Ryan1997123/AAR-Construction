@@ -4,6 +4,7 @@ import site from "@/data/site.json";
 import { Button } from "@/components/Button";
 import logo from "@/assets/logos/aar-logo-color.png";
 import menuIcon from "@/assets/icons/menu.svg";
+import { SITE } from "@/config/site";
 
 function Icon({ src, className = "" }: { src: string; className?: string }) {
   return (
@@ -100,9 +101,9 @@ export function SiteHeader() {
           <div className="utility-content eyebrow">
             <span>{site.utility.label}</span>
             <div className="utility-contact">
-              <a href={`tel:${site.utility.phoneHref}`}>{site.utility.phone}</a>
+              <a href={SITE.phone.href}>{SITE.phone.display}</a>
               <span aria-hidden="true">·</span>
-              <a href={`mailto:${site.utility.email}`}>{site.utility.email}</a>
+              <a href={SITE.email.href}>{SITE.email.display}</a>
             </div>
           </div>
         </div>
@@ -206,8 +207,8 @@ export function SiteHeader() {
                 Inquiries <span className="button-arrow" aria-hidden="true">→</span>
               </Link>
             </Button>
-            <a className="mobile-call-link" href={`tel:${site.utility.phoneHref}`} onClick={closeMenu}>
-              Call AAR · {site.utility.phone}
+            <a className="mobile-call-link" href={SITE.phone.href} onClick={closeMenu}>
+              Call AAR · {SITE.phone.display}
             </a>
           </div>
         </div>

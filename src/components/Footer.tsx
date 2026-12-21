@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import site from "@/data/site.json";
 import logo from "@/assets/logos/aar-logo-white.webp";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
@@ -7,20 +8,24 @@ import facebookIcon from "@/assets/icons/facebook.svg";
 import googleIcon from "@/assets/icons/google.svg";
 import instagramIcon from "@/assets/icons/instagram.svg";
 import linkedInIcon from "@/assets/icons/linkedin.svg";
+import { SITE } from "@/config/site";
 
-const socialIcons: Record<string, string> = {
-  "instagram.svg": instagramIcon,
-  "facebook.svg": facebookIcon,
-  "linkedin.svg": linkedInIcon,
-  "google.svg": googleIcon,
+const socialIcons = {
+  instagram: instagramIcon,
+  facebook: facebookIcon,
+  linkedin: linkedInIcon,
+  google: googleIcon,
+} as const;
+
+const membershipLogos = {
+  "aia-member": aiaLogo,
+  sara: saraLogo,
 };
 
 export function Footer({
   showAudienceLinks = true,
-  bidLink = false,
 }: {
   showAudienceLinks?: boolean;
-  bidLink?: boolean;
 }) {
   return (
     <footer className={`site-footer${showAudienceLinks ? "" : " site-footer-compact"}`} id="contact">
@@ -38,9 +43,9 @@ export function Footer({
                   <span className="eyebrow audience-index">0{index + 1}</span>
                   <h3>{audience.title}</h3>
                   <p>{audience.description}</p>
-                  <a href="#contact">
+                  <Link to={SITE.audienceLinks[audience.title as keyof typeof SITE.audienceLinks]}>
                     {audience.title} <img src={arrowIcon} alt="" />
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -49,48 +54,75 @@ export function Footer({
 
         <div className="footer-main">
           <div className="footer-brand-column">
-            <a className="footer-logo" href="#home" aria-label="AAR Construction home">
+            <Link className="footer-logo" to="/" aria-label="AAR Construction home">
               <img src={logo} alt="AAR Construction" width="164" height="77" />
-            </a>
+            </Link>
             <div className="social-icons" aria-label="Social media">
-              {site.socialLinks.map((social) => (
-                <span className="social-icon" key={social.label} role="img" aria-label={social.label}>
+              {SITE.social.map((social) => (
+                <a
+                  className="social-icon"
+                  href={social.href}
+                  key={social.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`AAR Construction on ${social.name} (opens in a new tab)`}
+                >
                   <span
                     className="mask-icon"
                     style={{
-                      maskImage: `url("${socialIcons[social.icon]}")`,
-                      WebkitMaskImage: `url("${socialIcons[social.icon]}")`,
+                      maskImage: `url("${socialIcons[social.icon as keyof typeof socialIcons]}")`,
+                      WebkitMaskImage: `url("${socialIcons[social.icon as keyof typeof socialIcons]}")`,
                     }}
                     aria-hidden="true"
                   />
-                </span>
+                </a>
               ))}
             </div>
           </div>
 
           <section className="footer-contact">
             <p className="eyebrow footer-label">Contact</p>
-            <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
-            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-            {bidLink && <a href="/contact#estimate">Request a bid</a>}
-            {site.contact.addresses.map((address) => (
-              <p key={address}>{address.split("|").map((line) => <span key={line}>{line}</span>)}</p>
+            <a href={SITE.phone.href}>{SITE.phone.display}</a>
+            <a href={SITE.email.href}>{SITE.email.display}</a>
+            {SITE.offices.map((office) => (
+              <address className="footer-office not-italic" key={office.label}>
+                <span className="footer-office-label">{office.label}:</span>{" "}
+                <a href={office.maps} target="_blank" rel="noopener noreferrer">
+                  {office.lines[0]}<br />{office.lines[1]}
+                </a>
+              </address>
             ))}
-            <p>{site.contact.hours}</p>
+            <p>{SITE.hours}</p>
           </section>
 
           <section className="footer-memberships">
             <p className="eyebrow footer-label">Memberships</p>
             <div className="membership-logos">
-              <img src={aiaLogo} alt="AIA Member" width="84" height="29" />
-              <img src={saraLogo} alt="SARA" width="84" height="29" />
-              <span className="nhca-logo">NHCA</span>
+              {SITE.memberships.map((membership) => {
+                const badge = membership.logo
+                  ? <img src={membershipLogos[membership.logo]} alt={membership.name} width="84" height="29" />
+                  : <span className="nhca-logo" aria-label={membership.name}>{membership.name}</span>;
+
+                return membership.href
+                  ? (
+                    <a
+                      href={membership.href}
+                      key={membership.name}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${membership.name} (opens in a new tab)`}
+                    >
+                      {badge}
+                    </a>
+                  )
+                  : <span key={membership.name}>{badge}</span>;
+              })}
             </div>
           </section>
         </div>
 
         <div className="footer-bottom eyebrow">
-          <span>{site.footer.copyright}</span>
+          <span>© {new Date().getFullYear()} AAR Construction Corp.</span>
           <span>{site.footer.locationLine}</span>
         </div>
       </div>
