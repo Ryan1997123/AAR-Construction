@@ -161,6 +161,8 @@ export function ProjectCarousel() {
 
   const goPrevious = () => goTo(activeIndex - 1);
   const goNext = () => goTo(activeIndex + 1);
+  const activeSlide = slides[activeIndex];
+  if (!activeSlide) throw new Error(`Commercial slide index is out of range: ${activeIndex}`);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
@@ -175,6 +177,7 @@ export function ProjectCarousel() {
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest("button")) return;
     pointerStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -190,6 +193,9 @@ export function ProjectCarousel() {
   return (
     <div
       className="commercial-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Commercial projects"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
@@ -234,8 +240,8 @@ export function ProjectCarousel() {
       </div>
       <div className="commercial-carousel-caption">
         <div>
-          <h3>{slides[activeIndex].title}</h3>
-          <p className="eyebrow">{slides[activeIndex].meta}</p>
+          <h3>{activeSlide.title}</h3>
+          <p className="eyebrow">{activeSlide.meta}</p>
         </div>
         <p className="eyebrow commercial-carousel-counter" aria-live="polite">
           {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}

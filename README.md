@@ -13,6 +13,9 @@ The Portfolio page is available at `/portfolio`; its project data is in
 The Residential page is available at `/residential`; its copy and source image
 references are in `aar-residential-assets/README.md`, with production images in
 `src/assets/images/`.
+The Commercial page is available at `/commercial`; its copy and design tokens
+are in `aar-commercial-assets/README.md`, with production images in
+`src/assets/images/`.
 
 ## Run locally
 

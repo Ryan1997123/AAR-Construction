@@ -1244,7 +1244,7 @@ img { display: block; max-width: 100%; }
 }
 .commercial-hero-aside {
   max-width: 318px;
-  margin: 28px auto 0;
+  margin: 24px auto 0;
   padding-top: 12px;
 }
 .commercial-hero-aside p {
@@ -1422,7 +1422,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 767px) {
-  .commercial-hero > .container-site { padding-top: 48px; padding-bottom: 40px; }
+  .commercial-hero > .container-site { padding-top: 48px; padding-bottom: 48px; }
   .commercial-hero .section-label { margin-bottom: 24px; }
   .commercial-hero h1 {
     max-width: 350px;
