@@ -113,7 +113,7 @@ export function SiteHeader() {
             </Link>
             <nav className="desktop-nav" aria-label="Main">
               {site.navigation.map((item) => (
-                item.href === "/professionals" || item.href === "/portfolio" || item.href === "/residential" || item.href === "/commercial" ? (
+                item.href === "/professionals" || item.href === "/portfolio" || item.href === "/residential" || item.href === "/commercial" || item.href === "/about" ? (
                   <NavLink
                     className="site-nav-link"
                     end
@@ -178,7 +178,7 @@ export function SiteHeader() {
           </div>
           <nav className="mobile-menu-links" aria-label="Main">
             {site.navigation.map((item) => (
-              item.href === "/professionals" || item.href === "/portfolio" || item.href === "/residential" || item.href === "/commercial" ? (
+              item.href === "/professionals" || item.href === "/portfolio" || item.href === "/residential" || item.href === "/commercial" || item.href === "/about" ? (
                 <NavLink
                   className="mobile-menu-link"
                   end

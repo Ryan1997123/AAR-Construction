@@ -10,7 +10,7 @@
     { "label": "Commercial", "href": "/commercial" },
     { "label": "Portfolio", "href": "/portfolio" },
     { "label": "Professionals", "href": "/professionals" },
-    { "label": "About", "href": "#about" },
+    { "label": "About", "href": "/about" },
     { "label": "Contact", "href": "#contact" }
   ],
   "hero": {

@@ -1474,3 +1474,158 @@ img { display: block; max-width: 100%; }
   .commercial-how-we-work-copy h2 { margin-bottom: 16px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .commercial-how-we-work-copy > p:not(.section-label) { font-size: 16px; line-height: 25px; }
 }
+
+.about-video-section { padding-top: 64px; }
+.video-hero { margin: 0; }
+.video-hero__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 640;
+  background: var(--navy-900);
+}
+.video-hero__poster,
+.video-hero__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.video-hero__poster {
+  display: grid;
+  place-items: center;
+  background: var(--navy-900);
+}
+.video-hero__poster > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-hero__media { border: 0; }
+.video-hero__caption {
+  margin: 16px 0 0;
+  color: var(--ink-muted);
+}
+.play-button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: var(--yellow-500);
+  cursor: pointer;
+}
+.play-button:disabled { cursor: not-allowed; }
+.play-button:focus-visible { outline: 2px solid hsl(var(--background)); outline-offset: 4px; }
+.play-button__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: var(--navy-900);
+  -webkit-mask: no-repeat center / contain;
+  mask: no-repeat center / contain;
+}
+
+.about-founders { padding: 112px 0; background: hsl(var(--background)); }
+.about-founders__content {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.about-founders h2 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 50px;
+  letter-spacing: -.025em;
+}
+.person-row {
+  display: grid;
+  grid-template-columns: 400px 640px;
+  align-items: start;
+  gap: 80px;
+}
+.person-row__photo {
+  width: 400px;
+  aspect-ratio: 400 / 520;
+  overflow: hidden;
+  margin: 0;
+}
+.person-row__photo picture,
+.person-row__photo img { display: block; width: 100%; height: 100%; }
+.person-row__photo img { object-fit: cover; }
+.person-row__placeholder { width: 100%; height: 100%; }
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--ink-muted);
+  background: var(--sand);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.person-row__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.person-row__copy .section-label { margin: 0; }
+.person-row__copy h3 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 50px;
+  letter-spacing: -.025em;
+}
+.person-row__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 27px;
+}
+.person-row__bio p { margin: 0; }
+.person-row--reverse .person-row__photo { grid-column: 2; grid-row: 1; }
+.person-row--reverse .person-row__copy { grid-column: 1; grid-row: 1; }
+.about-team-photo {
+  aspect-ratio: 1200 / 560;
+  margin: 0;
+}
+.about-team-photo__placeholder { width: 100%; height: 100%; }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .person-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
+  .person-row__photo { width: 100%; }
+}
+
+@media (max-width: 767px) {
+  .about-video-section { padding-top: 24px; }
+  .video-hero__frame { aspect-ratio: 350 / 240; }
+  .video-hero__caption { margin-top: 16px; font-size: 10px; line-height: 16px; }
+  .play-button { width: 60px; height: 60px; }
+  .play-button__icon { width: 18px; height: 18px; }
+  .about-founders { padding: 64px 0; }
+  .about-founders__content { gap: 40px; }
+  .about-founders h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
+  .person-row { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .person-row__photo { width: 100%; aspect-ratio: 350 / 400; }
+  .person-row__copy { gap: 20px; }
+  .person-row__copy .section-label { margin: 0; }
+  .person-row__copy h3 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
+  .person-row__bio { font-size: 16px; line-height: 25px; }
+  .about-team-photo { aspect-ratio: 350 / 240; }
+}

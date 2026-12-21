@@ -16,6 +16,8 @@ references are in `aar-residential-assets/README.md`, with production images in
 The Commercial page is available at `/commercial`; its copy and design tokens
 are in `aar-commercial-assets/README.md`, with production images in
 `src/assets/images/`.
+The About page is available at `/about`; its copy and design references are in
+`aar-about-assets/README.md`, with production images and icons in `src/assets/`.
 
 ## Run locally
 

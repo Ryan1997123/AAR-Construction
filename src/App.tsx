@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomePage } from "@/pages/HomePage";
+import { AboutPage } from "@/pages/AboutPage";
 import { CommercialPage } from "@/pages/CommercialPage";
 import { PortfolioPage } from "@/pages/PortfolioPage";
 import { ProfessionalsPage } from "@/pages/ProfessionalsPage";
@@ -13,6 +14,7 @@ function SiteLayout() {
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
   const isCommercialPage = pathname === "/commercial";
+  const isAboutPage = pathname === "/about";
   const isResidentialPage = pathname === "/residential";
 
   useEffect(() => {
@@ -25,6 +27,11 @@ function SiteLayout() {
         ? {
             title: "Portfolio | AAR Construction",
             description: "Explore AAR Construction's residential and commercial projects across New York City, Yonkers, and Westchester.",
+          }
+      : isAboutPage
+        ? {
+            title: "About | AAR Construction",
+            description: "Family-owned general contractor serving New York City, Yonkers and Westchester. Learn about the founders and team behind AAR Construction.",
           }
         : isCommercialPage
           ? {
@@ -45,7 +52,7 @@ function SiteLayout() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute("content", pageMetadata.description);
-  }, [isHomePage, isPortfolioPage, isCommercialPage, isResidentialPage]);
+  }, [isHomePage, isPortfolioPage, isAboutPage, isCommercialPage, isResidentialPage]);
 
   useEffect(() => {
     if (!hash) return;
@@ -64,12 +71,13 @@ function SiteLayout() {
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/commercial" element={<CommercialPage />} />
         <Route path="/residential" element={<ResidentialPage />} />
         <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer showAudienceLinks={isHomePage} bidLink={isCommercialPage} />
+      <Footer showAudienceLinks={isHomePage} bidLink={isCommercialPage || isAboutPage} />
     </>
   );
 }
