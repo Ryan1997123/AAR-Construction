@@ -10,6 +10,9 @@ assets in `aar-professionals-assets/`.
 The Portfolio page is available at `/portfolio`; its project data is in
 [`src/data/projects.json`](./src/data/projects.json), with Figma source assets in
 `aar-portfolio-assets/`.
+The Residential page is available at `/residential`; its copy and source image
+references are in `aar-residential-assets/README.md`, with production images in
+`src/assets/images/`.
 
 ## Run locally
 

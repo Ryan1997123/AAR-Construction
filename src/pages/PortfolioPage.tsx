@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import projectData from "@/data/projects.json";
 import { Button } from "@/components/Button";
+import { EstimateCta } from "@/components/EstimateCta";
 import { PdfDownloadCard } from "@/components/PdfDownloadCard";
 import { ProjectCard } from "@/components/ProjectCard";
-import site from "@/data/site.json";
 
 type ProjectFilter = "all" | "residential" | "commercial";
 
@@ -107,20 +107,7 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <section className="portfolio-cta">
-        <div className="site-container">
-          <p className="eyebrow portfolio-cta-eyebrow"><span className="eyebrow-mark" />Estimate request</p>
-          <h2>Ready to Start Your Project?</h2>
-          <p>Tell us more and someone from our team will get back to you shortly.</p>
-          <Link className="btn btn-primary portfolio-cta-button" to="/contact#estimate">
-            Request an Estimate Today!
-            <span className="portfolio-cta-arrow" aria-hidden="true">→</span>
-          </Link>
-          <a className="cta-call" href={`tel:${site.utility.phoneHref}`}>
-            Or call us today: 917-412-2007
-          </a>
-        </div>
-      </section>
+      <EstimateCta />
     </main>
   );
 }

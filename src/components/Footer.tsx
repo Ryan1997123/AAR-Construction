@@ -15,7 +15,13 @@ const socialIcons: Record<string, string> = {
   "google.svg": googleIcon,
 };
 
-export function Footer({ showAudienceLinks = true }: { showAudienceLinks?: boolean }) {
+export function Footer({
+  showAudienceLinks = true,
+  bidLink = false,
+}: {
+  showAudienceLinks?: boolean;
+  bidLink?: boolean;
+}) {
   return (
     <footer className={`site-footer${showAudienceLinks ? "" : " site-footer-compact"}`} id="contact">
       <div className="site-container">
@@ -66,6 +72,7 @@ export function Footer({ showAudienceLinks = true }: { showAudienceLinks?: boole
             <p className="eyebrow footer-label">Contact</p>
             <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
             <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            {bidLink && <a href="/contact#estimate">Request a bid</a>}
             {site.contact.addresses.map((address) => (
               <p key={address}>{address.split("|").map((line) => <span key={line}>{line}</span>)}</p>
             ))}

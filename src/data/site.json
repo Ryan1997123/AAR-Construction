@@ -6,7 +6,7 @@
     "email": "info@aarconstructioncorp.com"
   },
   "navigation": [
-    { "label": "Residential", "href": "#who-we-build-for" },
+    { "label": "Residential", "href": "/residential" },
     { "label": "Commercial", "href": "#who-we-build-for" },
     { "label": "Portfolio", "href": "/portfolio" },
     { "label": "Professionals", "href": "/professionals" },

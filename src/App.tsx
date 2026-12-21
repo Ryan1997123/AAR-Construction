@@ -5,11 +5,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { HomePage } from "@/pages/HomePage";
 import { PortfolioPage } from "@/pages/PortfolioPage";
 import { ProfessionalsPage } from "@/pages/ProfessionalsPage";
+import { ResidentialPage } from "@/pages/ResidentialPage";
 
 function SiteLayout() {
   const { pathname, hash } = useLocation();
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
+  const isResidentialPage = pathname === "/residential";
 
   useEffect(() => {
     const pageMetadata = isHomePage
@@ -22,6 +24,11 @@ function SiteLayout() {
             title: "Portfolio | AAR Construction",
             description: "Explore AAR Construction's residential and commercial projects across New York City, Yonkers, and Westchester.",
           }
+        : isResidentialPage
+          ? {
+              title: "Residential Construction | AAR Construction",
+              description: "Tailored residential construction driven by precision and lasting quality.",
+            }
         : {
             title: "Professionals | AAR Construction",
             description: "AAR Construction partners with architects, designers, and developers to bring thoughtful projects to life.",
@@ -31,7 +38,7 @@ function SiteLayout() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute("content", pageMetadata.description);
-  }, [isHomePage, isPortfolioPage]);
+  }, [isHomePage, isPortfolioPage, isResidentialPage]);
 
   useEffect(() => {
     if (!hash) return;
@@ -50,10 +57,11 @@ function SiteLayout() {
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/residential" element={<ResidentialPage />} />
         <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer showAudienceLinks={isHomePage} />
+      <Footer showAudienceLinks={isHomePage} bidLink={false} />
     </>
   );
 }

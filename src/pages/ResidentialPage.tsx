@@ -1,0 +1,272 @@
+import { Link } from "react-router-dom";
+import { EstimateCta } from "@/components/EstimateCta";
+import { ProjectCaption } from "@/components/ProjectCaption";
+import livingRoom800Jpg from "@/assets/images/res-project-01-living-room-800.jpg";
+import livingRoom800Webp from "@/assets/images/res-project-01-living-room-800.webp";
+import livingRoom1600Jpg from "@/assets/images/res-project-01-living-room-1600.jpg";
+import livingRoom1600Webp from "@/assets/images/res-project-01-living-room-1600.webp";
+import projectBeforeJpg from "@/assets/images/res-project-02-before.jpg";
+import projectBeforeWebp from "@/assets/images/res-project-02-before.webp";
+import floorPlanPng from "@/assets/images/res-project-02-floor-plan.png";
+import floorPlanWebp from "@/assets/images/res-project-02-floor-plan.webp";
+import projectAfterJpg from "@/assets/images/res-project-02-after.jpg";
+import projectAfterWebp from "@/assets/images/res-project-02-after.webp";
+import coopsDesktopJpg from "@/assets/images/res-coops-condos.jpg";
+import coopsDesktopWebp from "@/assets/images/res-coops-condos.webp";
+import coopsMobileJpg from "@/assets/images/res-coops-condos-mobile.jpg";
+import coopsMobileWebp from "@/assets/images/res-coops-condos-mobile.webp";
+import processDesktopJpg from "@/assets/images/res-process-tuckahoe.jpg";
+import processDesktopWebp from "@/assets/images/res-process-tuckahoe.webp";
+import processMobileJpg from "@/assets/images/res-process-tuckahoe-mobile.jpg";
+import processMobileWebp from "@/assets/images/res-process-tuckahoe-mobile.webp";
+
+const services = [
+  {
+    name: "Kitchens",
+    description: "Complete Remodeling, Cabinets and Countertops, Backsplash Installs, Kitchen Islands and Appliances",
+  },
+  {
+    name: "Bathrooms",
+    description: "Complete Remodeling, Walk-in Showers and Bathtubs, Wall and Floor Tiling, Vanities and Bathroom Fixtures",
+  },
+  {
+    name: "Flooring",
+    description: "Hardwood Installation and Finishing, Engineered Flooring, Vinyl Flooring, Tile Installation, Subfloor Repairs",
+  },
+  {
+    name: "Interiors",
+    description: "Paint and Plaster, Skim Coat, Doors, Interior Framing, Drywall, Trim and Molding, Custom Millwork, Staircase Renovations",
+  },
+  {
+    name: "Exteriors",
+    description: "Decks, Siding, Roofing, Windows and Doors, Exterior Painting, Stucco, Porches, Gutters",
+  },
+  {
+    name: "Landscaping",
+    description: "Driveways, Paving, Masonry Repairs, Patios, Walkways, Retaining Walls, Fencing, Outdoor Kitchens, Concrete Work",
+  },
+];
+
+const processSteps = [
+  {
+    title: "Request an Estimate",
+    description: "Tell us about your project, vision, and what your dream result looks like.",
+  },
+  {
+    title: "Consultation and Site Walkthrough",
+    description: "Meet with one of our team members to discuss existing conditions, determine scope of work, and timeline requirements.",
+  },
+  {
+    title: "Construction and Project Execution",
+    description: "As your vision comes to life you will receive transparent communication and relay any necessary change orders.",
+  },
+  {
+    title: "Final Walkthrough",
+    description: "Enjoy your newly completed space and ensure every detail meets your expectations.",
+  },
+];
+
+function SectionLabel({ children, dark = false }: { children: string; dark?: boolean }) {
+  return (
+    <p className={`eyebrow section-label${dark ? " section-label-dark" : ""}`}>
+      <span className="eyebrow-mark" />
+      {children}
+    </p>
+  );
+}
+
+export function ResidentialPage() {
+  return (
+    <main className="residential-page" id="main-content">
+      <section className="residential-hero">
+        <div className="container-site">
+          <SectionLabel>Residential</SectionLabel>
+          <h1>Exceptional Homes Built for Everyday Living</h1>
+          <div className="residential-hero-aside">
+            <p>Tailored residential construction driven by precision and lasting quality.</p>
+            <Link className="btn btn-primary residential-hero-button" to="/contact#estimate">
+              Request an Estimate <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="residential-homes">
+        <div className="container-site">
+          <div className="section-head">
+            <SectionLabel>Our homes</SectionLabel>
+          </div>
+
+          <article className="res-project-one">
+            <div className="res-project-one-row">
+              <figure className="res-project-one-photo">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={`${livingRoom800Webp} 800w, ${livingRoom1600Webp} 1600w`}
+                    sizes="(max-width: 767px) 350px, (max-width: 1023px) 60vw, 784px"
+                  />
+                  <img
+                    src={livingRoom1600Jpg}
+                    srcSet={`${livingRoom800Jpg} 800w, ${livingRoom1600Jpg} 1600w`}
+                    sizes="(max-width: 767px) 350px, (max-width: 1023px) 60vw, 784px"
+                    alt="Renovated Bronxville living room with stone fireplace and custom interior details"
+                    width="784"
+                    height="523"
+                    loading="lazy"
+                  />
+                </picture>
+              </figure>
+              <div className="res-project-story">
+                <p>
+                  At AAR Construction, we believe a home is more than just a place to live. It&apos;s
+                  where families grow, memories are made, and life&apos;s most meaningful moments take
+                  place. Every home has its own story, and we take pride in helping homeowners create
+                  spaces that reflect their personalities, lifestyles, and aspirations. As a
+                  family-owned company, we value building genuine relationships with our clients
+                  through detailed communication, transparency, and mutual trust.
+                </p>
+              </div>
+            </div>
+            <ProjectCaption
+              index="01"
+              title="Bronxville, New York"
+              meta="Single Family Full Gut Renovation"
+              link={{ to: "/portfolio/bronxville", label: "View project" }}
+            />
+          </article>
+
+          <h2 className="residential-craftsmanship">Craftsmanship: Every Step of the Way</h2>
+
+          <article className="res-project-two">
+            <div className="res-project-two-images">
+              <figure className="res-project-two-before">
+                <picture>
+                  <source srcSet={projectBeforeWebp} type="image/webp" />
+                  <img
+                    src={projectBeforeJpg}
+                    alt="Before demolition"
+                    width="376"
+                    height="501"
+                    loading="lazy"
+                  />
+                </picture>
+              </figure>
+              <figure className="res-project-two-floor-plan">
+                <picture>
+                  <source srcSet={floorPlanWebp} type="image/webp" />
+                  <img
+                    src={floorPlanPng}
+                    alt="Floor plan"
+                    width="414"
+                    height="501"
+                    loading="lazy"
+                  />
+                </picture>
+              </figure>
+              <figure className="res-project-two-after">
+                <picture>
+                  <source srcSet={projectAfterWebp} type="image/webp" />
+                  <img
+                    src={projectAfterJpg}
+                    alt="Finished bathroom"
+                    width="376"
+                    height="501"
+                    loading="lazy"
+                  />
+                </picture>
+              </figure>
+            </div>
+            <ProjectCaption index="02" title="Hyde Park, New York" meta="Single Family Full Gut Renovation" />
+          </article>
+
+          <Link className="btn btn-secondary residential-projects-button" to="/portfolio?type=residential">
+            See all residential projects <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="residential-services">
+        <div className="container-site">
+          <div className="section-head">
+            <SectionLabel dark>Services</SectionLabel>
+            <h2>Our Services</h2>
+          </div>
+          <div className="residential-service-grid">
+            {services.map((service, index) => (
+              <article className="service-item" key={service.name}>
+                <p className="eyebrow service-item__number">0{index + 1}</p>
+                <h3>{service.name}</h3>
+                <p className="service-item__description">{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="residential-coops">
+        <div className="container-site residential-coops-grid">
+          <figure className="residential-coops-photo">
+            <picture>
+              <source media="(max-width: 767px)" srcSet={coopsMobileWebp} type="image/webp" />
+              <source media="(max-width: 767px)" srcSet={coopsMobileJpg} />
+              <source srcSet={coopsDesktopWebp} type="image/webp" />
+              <img
+                src={coopsDesktopJpg}
+                alt="Co-op building entrance in New York City"
+                width="600"
+                height="460"
+                loading="lazy"
+              />
+            </picture>
+          </figure>
+          <div className="residential-coops-copy">
+            <SectionLabel>Co-ops and condos</SectionLabel>
+            <h2>Co-ops and condos, handled</h2>
+            <p>Board approvals, alteration agreements and building rules are part of the plan from day one.</p>
+            <Link className="text-link" to="/contact#estimate">
+              Talk to us about your vision <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="residential-process">
+        <div className="container-site residential-process-grid">
+          <div className="residential-process-copy">
+            <div className="section-head">
+              <SectionLabel>Process</SectionLabel>
+              <h2>Our Process</h2>
+            </div>
+            <ol className="residential-process-steps">
+              {processSteps.map((step, index) => (
+                <li className="process-step" key={step.title}>
+                  <p className="eyebrow process-step__number">Step 0{index + 1}</p>
+                  <h3>{step.title}</h3>
+                  <p className="process-step__description">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure className="residential-process-photo">
+            <picture>
+              <source media="(max-width: 767px)" srcSet={processMobileWebp} type="image/webp" />
+              <source media="(max-width: 767px)" srcSet={processMobileJpg} />
+              <source srcSet={processDesktopWebp} type="image/webp" />
+              <img
+                src={processDesktopJpg}
+                alt="Tuckahoe home with a landscaped patio and garden"
+                width="600"
+                height="690"
+                loading="lazy"
+              />
+            </picture>
+            <span className="photo-tag">Tuckahoe, New York</span>
+          </figure>
+        </div>
+      </section>
+
+      <EstimateCta />
+    </main>
+  );
+}
