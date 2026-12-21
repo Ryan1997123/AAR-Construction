@@ -3,11 +3,13 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomePage } from "@/pages/HomePage";
+import { ContactPage } from "@/pages/ContactPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { CommercialPage } from "@/pages/CommercialPage";
 import { PortfolioPage } from "@/pages/PortfolioPage";
 import { ProfessionalsPage } from "@/pages/ProfessionalsPage";
 import { ResidentialPage } from "@/pages/ResidentialPage";
+import { ThankYouPage } from "@/pages/ThankYouPage";
 
 function SiteLayout() {
   const { pathname, hash } = useLocation();
@@ -15,6 +17,8 @@ function SiteLayout() {
   const isPortfolioPage = pathname === "/portfolio";
   const isCommercialPage = pathname === "/commercial";
   const isAboutPage = pathname === "/about";
+  const isContactPage = pathname === "/contact";
+  const isThankYouPage = pathname === "/thank-you";
   const isResidentialPage = pathname === "/residential";
 
   useEffect(() => {
@@ -32,6 +36,16 @@ function SiteLayout() {
         ? {
             title: "About | AAR Construction",
             description: "Family-owned general contractor serving New York City, Yonkers and Westchester. Learn about the founders and team behind AAR Construction.",
+          }
+      : isContactPage
+        ? {
+            title: "Contact | AAR Construction",
+            description: "Contact AAR Construction, a general contractor serving New York City, Yonkers and Westchester, to discuss your residential or commercial project.",
+          }
+      : isThankYouPage
+        ? {
+            title: "Thank You | AAR Construction",
+            description: "Thank you for contacting AAR Construction. Our team will be in touch shortly.",
           }
         : isCommercialPage
           ? {
@@ -52,17 +66,17 @@ function SiteLayout() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute("content", pageMetadata.description);
-  }, [isHomePage, isPortfolioPage, isAboutPage, isCommercialPage, isResidentialPage]);
+  }, [isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
 
   useEffect(() => {
-    if (!hash) return;
+    if (!hash || isContactPage) return;
 
     const frame = requestAnimationFrame(() => {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [hash, pathname]);
+  }, [hash, pathname, isContactPage]);
 
   return (
     <>
@@ -72,12 +86,16 @@ function SiteLayout() {
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/thank-you" element={<ThankYouPage />} />
         <Route path="/commercial" element={<CommercialPage />} />
         <Route path="/residential" element={<ResidentialPage />} />
-        <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer showAudienceLinks={isHomePage} bidLink={isCommercialPage || isAboutPage} />
+      <Footer
+        showAudienceLinks={isHomePage}
+        bidLink={isCommercialPage || isAboutPage || isContactPage}
+      />
     </>
   );
 }

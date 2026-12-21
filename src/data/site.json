@@ -11,7 +11,7 @@
     { "label": "Portfolio", "href": "/portfolio" },
     { "label": "Professionals", "href": "/professionals" },
     { "label": "About", "href": "/about" },
-    { "label": "Contact", "href": "#contact" }
+    { "label": "Contact", "href": "/contact" }
   ],
   "hero": {
     "eyebrow": "General contractor · NYC, Yonkers + Westchester",
