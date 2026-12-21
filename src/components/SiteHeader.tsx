@@ -177,7 +177,7 @@ export function SiteHeader() {
             </button>
           </div>
           <nav className="mobile-menu-links" aria-label="Main">
-            {site.navigation.map((item, index) => (
+            {site.navigation.map((item) => (
               item.href === "/professionals" || item.href === "/portfolio" || item.href === "/residential" ? (
                 <NavLink
                   className="mobile-menu-link"
@@ -186,7 +186,6 @@ export function SiteHeader() {
                   key={item.label}
                   onClick={closeMenu}
                 >
-                  <span className="mobile-menu-number">0{index + 1}</span>
                   <span>{item.label}</span>
                 </NavLink>
               ) : (
@@ -196,7 +195,6 @@ export function SiteHeader() {
                   key={item.label}
                   onClick={closeMenu}
                 >
-                  <span className="mobile-menu-number">0{index + 1}</span>
                   <span>{item.label}</span>
                 </a>
               )
