@@ -1,6 +1,6 @@
 import professionals from "@/data/professionals.json";
 import site from "@/data/site.json";
-import { Button } from "@/components/Button";
+import { Link } from "react-router-dom";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import downloadIcon from "@/assets/icons/file-download.svg";
 import howWeWorkImage from "@/assets/professionals/pro-how-we-work.webp";
@@ -161,11 +161,10 @@ export function ProfessionalsPage() {
           <p className="eyebrow"><span className="eyebrow-mark" />{professionals.cta.eyebrow}</p>
           <h2>{professionals.cta.title}</h2>
           <p>{professionals.cta.description}</p>
-          <Button asChild variant="dark" className="professionals-estimate-button">
-            <a href={requestEstimateHref}>
-              {professionals.cta.buttonLabel} <MaskIcon src={arrowIcon} />
-            </a>
-          </Button>
+          <Link className="btn btn-primary professionals-estimate-button" to="/contact#estimate">
+            {professionals.cta.buttonLabel}
+            <span className="cta-button-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 

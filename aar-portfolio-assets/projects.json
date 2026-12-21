@@ -1,0 +1,13 @@
+[
+  { "index": "01", "slug": "bronx-multi-family-gut-renovation",          "type": "residential", "title": "Bronx, New York",        "meta": "Multi Family Home · Full Gut Renovation",   "image": "01-bronx-multi-family-gut-renovation" },
+  { "index": "02", "slug": "scarsdale-single-family-gut-renovation",     "type": "residential", "title": "Scarsdale, New York",    "meta": "Single Family Home · Full Gut Renovation",  "image": "02-scarsdale-single-family-gut-renovation" },
+  { "index": "03", "slug": "tuckahoe-single-family-gut-renovation",      "type": "residential", "title": "Tuckahoe, New York",     "meta": "Single Family Home · Full Gut Renovation",  "image": "03-tuckahoe-single-family-gut-renovation" },
+  { "index": "04", "slug": "white-plains-ground-up-build",               "type": "residential", "title": "White Plains, New York", "meta": "Ground-up Build",                           "image": "04-white-plains-ground-up-build" },
+  { "index": "05", "slug": "tuckahoe-multi-family-gut-renovation",       "type": "residential", "title": "Tuckahoe, New York",     "meta": "Multi Family Home · Full Gut Renovation",   "image": "05-tuckahoe-multi-family-gut-renovation" },
+  { "index": "06", "slug": "hyde-park-single-family-gut-renovation",     "type": "residential", "title": "Hyde Park, New York",    "meta": "Single Family Home · Full Gut Renovation",  "image": "06-hyde-park-single-family-gut-renovation" },
+  { "index": "07", "slug": "white-plains-interior-renovation",           "type": "residential", "title": "White Plains, New York", "meta": "Single Family Home · Interior Renovation",  "image": "07-white-plains-interior-renovation" },
+  { "index": "08", "slug": "white-plains-ground-up-modular",             "type": "residential", "title": "White Plains, New York", "meta": "Ground-up Modular Home",                    "image": "08-white-plains-ground-up-modular" },
+  { "index": "09", "slug": "riverdale-senior-center-rooftop-terrace",    "type": "commercial",  "title": "Riverdale, New York",    "meta": "Senior Center · Rooftop Terrace",           "image": "09-riverdale-senior-center-rooftop" },
+  { "index": "10", "slug": "riverdale-school-general-remodeling",        "type": "commercial",  "title": "Riverdale, New York",    "meta": "School · General Remodeling",               "image": "10-riverdale-school-remodel" },
+  { "index": "11", "slug": "bronxville-office-renovation",               "type": "commercial",  "title": "Bronxville, New York",   "meta": "Office Renovation",                         "image": "11-bronxville-office-renovation" }
+]

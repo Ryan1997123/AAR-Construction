@@ -113,7 +113,7 @@ export function SiteHeader() {
             </Link>
             <nav className="desktop-nav" aria-label="Main">
               {site.navigation.map((item) => (
-                item.href === "/professionals" ? (
+                item.href === "/professionals" || item.href === "/portfolio" ? (
                   <NavLink
                     className="site-nav-link"
                     end
@@ -178,7 +178,7 @@ export function SiteHeader() {
           </div>
           <nav className="mobile-menu-links" aria-label="Main">
             {site.navigation.map((item, index) => (
-              item.href === "/professionals" ? (
+              item.href === "/professionals" || item.href === "/portfolio" ? (
                 <NavLink
                   className="mobile-menu-link"
                   end

@@ -8,7 +8,7 @@
   "navigation": [
     { "label": "Residential", "href": "#who-we-build-for" },
     { "label": "Commercial", "href": "#who-we-build-for" },
-    { "label": "Portfolio", "href": "#featured-project" },
+    { "label": "Portfolio", "href": "/portfolio" },
     { "label": "Professionals", "href": "/professionals" },
     { "label": "About", "href": "#about" },
     { "label": "Contact", "href": "#contact" }

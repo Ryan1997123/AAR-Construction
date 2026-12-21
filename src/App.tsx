@@ -3,17 +3,35 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomePage } from "@/pages/HomePage";
+import { PortfolioPage } from "@/pages/PortfolioPage";
 import { ProfessionalsPage } from "@/pages/ProfessionalsPage";
 
 function SiteLayout() {
   const { pathname, hash } = useLocation();
   const isHomePage = pathname === "/";
+  const isPortfolioPage = pathname === "/portfolio";
 
   useEffect(() => {
-    document.title = isHomePage
-      ? "AAR Construction | Residential & Commercial Contractor"
-      : "Professionals | AAR Construction";
-  }, [isHomePage]);
+    const pageMetadata = isHomePage
+      ? {
+          title: "AAR Construction | Residential & Commercial Contractor",
+          description: "AAR Construction is a general contractor serving New York City, Yonkers, and Westchester.",
+        }
+      : isPortfolioPage
+        ? {
+            title: "Portfolio | AAR Construction",
+            description: "Explore AAR Construction's residential and commercial projects across New York City, Yonkers, and Westchester.",
+          }
+        : {
+            title: "Professionals | AAR Construction",
+            description: "AAR Construction partners with architects, designers, and developers to bring thoughtful projects to life.",
+          };
+
+    document.title = pageMetadata.title;
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute("content", pageMetadata.description);
+  }, [isHomePage, isPortfolioPage]);
 
   useEffect(() => {
     if (!hash) return;
@@ -31,6 +49,7 @@ function SiteLayout() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
