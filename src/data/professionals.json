@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "eyebrow": "Professionals",
+    "title": "A Shared Vision for Excellence",
+    "description": "A trusted construction partner for architects, engineers, property managers, and real estate professionals. We intentionally build with technical expertise, thoughtful execution, and a collaborative approach in mind.",
+    "portfolioLink": "Request the PDF portfolio"
+  },
+  "firmLogos": [
+    { "name": "Firm logo placeholder 1" },
+    { "name": "Firm logo placeholder 2" },
+    { "name": "Firm logo placeholder 3" },
+    { "name": "Firm logo placeholder 4" },
+    { "name": "Firm logo placeholder 5" },
+    { "name": "Firm logo placeholder 6" }
+  ],
+  "sections": [
+    {
+      "title": "How we Work With Professionals",
+      "description": "Working alongside industry professionals, we prioritize clear communication, detailed estimating, proactive problem-solving, and adherence to project specifications, budgets, and timelines.",
+      "linkLabel": "Request an Estimate"
+    },
+    {
+      "title": "A Higher Standard of Construction",
+      "description": "We emphasize material integrity, precision in execution, and accountability throughout every phase of construction, delivering spaces that reflect the original design intent and lasting quality.",
+      "linkLabel": "View the portfolio"
+    },
+    {
+      "title": "Explore the Spaces We’ve Built",
+      "description": "From thoughtfully renovated interiors to ground-up developments, our portfolio reflects our expertise and the care we bring to every project. Discover how we transform architectural visions into beautifully executed spaces.",
+      "linkLabel": "Request the PDF portfolio"
+    }
+  ],
+  "testimonials": [
+    {
+      "firm": "D.C. Ranieri Insurance Agency",
+      "quote": "Very responsive and listens to your concerns. Work is excellent.",
+      "byline": "Paul Ranieri · Google Review, 5 stars",
+      "placeholder": false
+    },
+    {
+      "firm": "[TODO: Firm name]",
+      "quote": "[TODO: Google review]",
+      "byline": "[TODO: Name] · Google Review",
+      "placeholder": true
+    },
+    {
+      "firm": "[TODO: Firm name]",
+      "quote": "[TODO: Google review]",
+      "byline": "[TODO: Name] · Google Review",
+      "placeholder": true
+    }
+  ],
+  "testimonialsTitle": "Professionals Who Build With AAR",
+  "googleReviewsSearch": "https://www.google.com/search?q=AAR+Construction+Corp+reviews",
+  "cta": {
+    "eyebrow": "Get in touch",
+    "title": "Let’s Work Together",
+    "description": "Reach out to our team regarding your next project.",
+    "buttonLabel": "Request an Estimate"
+  },
+  "question": {
+    "title": "Have a question before you send drawings?",
+    "description": "Call or email AAR directly. Contact details are on the Contact page.",
+    "linkLabel": "Contact AAR"
+  }
+}

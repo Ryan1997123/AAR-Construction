@@ -15,29 +15,31 @@ const socialIcons: Record<string, string> = {
   "google.svg": googleIcon,
 };
 
-export function Footer() {
+export function Footer({ showAudienceLinks = true }: { showAudienceLinks?: boolean }) {
   return (
-    <footer className="site-footer" id="contact">
+    <footer className={`site-footer${showAudienceLinks ? "" : " site-footer-compact"}`} id="contact">
       <div className="site-container">
-        <section className="who-we-build" id="who-we-build-for">
-          <div className="section-rule">
-            <p className="eyebrow"><span className="eyebrow-mark" /> Who we build for</p>
-            <h2>Who we build for</h2>
-          </div>
-          <div className="audience-grid">
-            {site.audiences.map((audience, index) => (
-              <article className="audience-card" key={audience.title}>
-                <span className="audience-mark" />
-                <span className="eyebrow audience-index">0{index + 1}</span>
-                <h3>{audience.title}</h3>
-                <p>{audience.description}</p>
-                <a href="#contact">
-                  {audience.title} <img src={arrowIcon} alt="" />
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
+        {showAudienceLinks && (
+          <section className="who-we-build" id="who-we-build-for">
+            <div className="section-rule">
+              <p className="eyebrow"><span className="eyebrow-mark" /> Who we build for</p>
+              <h2>Who we build for</h2>
+            </div>
+            <div className="audience-grid">
+              {site.audiences.map((audience, index) => (
+                <article className="audience-card" key={audience.title}>
+                  <span className="audience-mark" />
+                  <span className="eyebrow audience-index">0{index + 1}</span>
+                  <h3>{audience.title}</h3>
+                  <p>{audience.description}</p>
+                  <a href="#contact">
+                    {audience.title} <img src={arrowIcon} alt="" />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="footer-main">
           <div className="footer-brand-column">

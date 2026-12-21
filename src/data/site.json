@@ -9,7 +9,7 @@
     { "label": "Residential", "href": "#who-we-build-for" },
     { "label": "Commercial", "href": "#who-we-build-for" },
     { "label": "Portfolio", "href": "#featured-project" },
-    { "label": "Professionals", "href": "#who-we-build-for", "dropdown": true },
+    { "label": "Professionals", "href": "/professionals" },
     { "label": "About", "href": "#about" },
     { "label": "Contact", "href": "#contact" }
   ],

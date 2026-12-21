@@ -38,7 +38,7 @@ export function HomePage() {
   };
 
   return (
-    <main>
+    <main id="main-content">
       <section className="hero" id="home">
         <div className="site-container hero-content">
           <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" />{site.hero.eyebrow}</p>

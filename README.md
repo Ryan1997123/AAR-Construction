@@ -1,9 +1,12 @@
 # AAR Construction
 
-A responsive React + TypeScript home page built with Vite, Tailwind CSS, and
+A responsive React + TypeScript website built with Vite, Tailwind CSS, and
 shadcn/ui-style components. The Figma reference, tokens, fonts, and optimized
 images/icons are in `aar-home-assets/`; production copies live in `src/assets/`.
 Home page copy and contact details are managed in [`src/data/site.json`](./src/data/site.json).
+The Professionals page is available at `/professionals`; its content is in
+[`src/data/professionals.json`](./src/data/professionals.json), with Figma source
+assets in `aar-professionals-assets/`.
 
 ## Run locally
 
@@ -23,4 +26,7 @@ npm run preview
 Edit `src/data/site.json` to update the content. The page component is in
 `src/pages/HomePage.tsx`; reusable header, footer, and button components live in
 `src/components/`. The Tailwind brand colors are defined in
-`tailwind.config.js`, and the Figma-matched responsive styling is in `src/styles.css`.
+`tailwind.config.js`, and the Figma-matched responsive styling is in `src/index.css`.
+The Professionals page keeps firm-logo and testimonial placeholders marked as
+TODOs. Its PDF portfolio links currently open an email request because no PDF
+was included in the asset bundle.
