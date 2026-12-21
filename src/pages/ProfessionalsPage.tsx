@@ -17,7 +17,6 @@ function MaskIcon({ src, className = "" }: { src: string; className?: string }) 
   );
 }
 
-const requestEstimateHref = `${SITE.email.href}?subject=${encodeURIComponent("Estimate request")}`;
 const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("Request the PDF portfolio")}`;
 
 export function ProfessionalsPage() {
@@ -78,9 +77,9 @@ export function ProfessionalsPage() {
               <div className="professional-copy">
                 <h3>{howWeWork.title}</h3>
                 <p>{howWeWork.description}</p>
-                <a className="text-link" href={requestEstimateHref}>
+                <Link className="text-link" to="/contact#estimate">
                   {howWeWork.linkLabel} <MaskIcon src={arrowIcon} />
-                </a>
+                </Link>
               </div>
             </article>
 
