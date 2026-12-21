@@ -1,6 +1,10 @@
 export const SITE = {
   phone: { display: "917-412-2007", href: "tel:+19174122007" },
   email: { display: "info@aarconstructioncorp.com", href: "mailto:info@aarconstructioncorp.com" },
+  officeEmails: [
+    { display: "arodriguez@aarconstructioncorp.com", href: "mailto:arodriguez@aarconstructioncorp.com" },
+    { display: "egarcia@aarconstructioncorp.com", href: "mailto:egarcia@aarconstructioncorp.com" },
+  ],
   hours: "Mon–Fri, 9:00 AM – 5:00 PM",
   offices: [
     {

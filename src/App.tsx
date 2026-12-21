@@ -92,10 +92,7 @@ function SiteLayout() {
         <Route path="/residential" element={<ResidentialPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer
-        showAudienceLinks={isHomePage}
-        bidLink={isCommercialPage || isAboutPage || isContactPage}
-      />
+      <Footer showAudienceLinks={isHomePage} />
     </>
   );
 }

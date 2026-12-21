@@ -172,7 +172,7 @@ export function ProfessionalsPage() {
         <div className="site-container">
           <h2>{professionals.question.title}</h2>
           <p>{professionals.question.description}</p>
-          <a className="text-link" href={`mailto:${site.contact.email}`}>
+          <a className="text-link" href={SITE.email.href}>
             {professionals.question.linkLabel} <MaskIcon src={arrowIcon} />
           </a>
         </div>

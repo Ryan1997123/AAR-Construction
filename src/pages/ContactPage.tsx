@@ -9,45 +9,15 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/Button";
 import chevronDown from "@/assets/icons/chevron-down.svg";
+import { SITE } from "@/config/site";
 
 const CONTACT = {
   businessName: "AAR Construction Corp.",
-  phone: {
-    display: "917-412-2007",
-    href: "tel:9174122007",
-    schema: "+1-917-412-2007",
-  },
-  generalEmail: "info@aarconstructioncorp.com",
-  officeEmails: [
-    "arodriguez@aarconstructioncorp.com",
-    "egarcia@aarconstructioncorp.com",
-  ],
-  hours: "Monday – Friday, 9:00 AM – 5:00 PM",
   hoursSpecification: {
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
     closes: "17:00",
   },
-  locations: [
-    {
-      label: "Westchester",
-      streetAddress: "14 Harwood Ct, Ste 415",
-      cityLine: "Scarsdale, NY 10583",
-      locality: "Scarsdale",
-      region: "NY",
-      postalCode: "10583",
-      mapsQuery: "14 Harwood Ct, Ste 415, Scarsdale, NY 10583",
-    },
-    {
-      label: "NYC",
-      streetAddress: "217 Haven Ave, Basement Unit 2",
-      cityLine: "New York, NY 10033",
-      locality: "New York",
-      region: "NY",
-      postalCode: "10033",
-      mapsQuery: "217 Haven Ave, Basement Unit 2, New York, NY 10033",
-    },
-  ],
   areaServed: ["New York City", "Westchester", "Yonkers", "Hudson Valley"],
 };
 
@@ -149,10 +119,6 @@ const validationOrder: FieldName[] = [
   "drawings",
   "message",
 ];
-
-function googleMapsUrl(query: string) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-}
 
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -323,7 +289,7 @@ function InquiryForm() {
       navigate(`/thank-you?type=${values.projectType}`);
     } catch (error) {
       if (!(error instanceof Error)) throw error;
-      setSubmitError(`We couldn't send your inquiry. Please call ${CONTACT.phone.display} instead.`);
+      setSubmitError(`We couldn't send your inquiry. Please call ${SITE.phone.display} instead.`);
       setTurnstileToken("");
       if (turnstileWidgetRef.current && window.turnstile) {
         window.turnstile.reset(turnstileWidgetRef.current);
@@ -362,7 +328,7 @@ function InquiryForm() {
     script.onload = () => {
       if (!active) return;
       if (!window.turnstile || !turnstileContainerRef.current) {
-        setTurnstileError(`Security check could not load. Please call ${CONTACT.phone.display}.`);
+        setTurnstileError(`Security check could not load. Please call ${SITE.phone.display}.`);
         return;
       }
       turnstileWidgetRef.current = window.turnstile.render(turnstileContainerRef.current, {
@@ -379,18 +345,18 @@ function InquiryForm() {
         "error-callback": () => {
           pendingSubmitRef.current = false;
           setSending(false);
-          setTurnstileError(`Security check failed. Please call ${CONTACT.phone.display} instead.`);
+          setTurnstileError(`Security check failed. Please call ${SITE.phone.display} instead.`);
         },
         "expired-callback": () => setTurnstileToken(""),
         "timeout-callback": () => {
           pendingSubmitRef.current = false;
           setSending(false);
-          setTurnstileError(`Security check timed out. Please call ${CONTACT.phone.display} instead.`);
+          setTurnstileError(`Security check timed out. Please call ${SITE.phone.display} instead.`);
         },
       });
     };
     script.onerror = () => {
-      if (active) setTurnstileError(`Security check could not load. Please call ${CONTACT.phone.display}.`);
+      if (active) setTurnstileError(`Security check could not load. Please call ${SITE.phone.display}.`);
     };
     document.head.append(script);
 
@@ -423,13 +389,13 @@ function InquiryForm() {
     }
 
     if (!TURNSTILE_SITE_KEY && !import.meta.env.DEV) {
-      setTurnstileError(`Online inquiries are unavailable right now. Please call ${CONTACT.phone.display}.`);
+      setTurnstileError(`Online inquiries are unavailable right now. Please call ${SITE.phone.display}.`);
       return;
     }
 
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       if (!window.turnstile || !turnstileWidgetRef.current) {
-        setTurnstileError(`Security check is still loading. Please call ${CONTACT.phone.display} if it doesn't load.`);
+        setTurnstileError(`Security check is still loading. Please call ${SITE.phone.display} if it doesn't load.`);
         return;
       }
       setTurnstileError("");
@@ -691,9 +657,6 @@ function InquiryForm() {
 }
 
 function ContactDetailsPanel() {
-  const [westchester, nyc] = CONTACT.locations;
-  if (!westchester || !nyc) throw new Error("Contact location details are incomplete.");
-
   return (
     <aside className="contact-details-panel">
       <SectionLabel dark>Contact</SectionLabel>
@@ -701,27 +664,24 @@ function ContactDetailsPanel() {
       <p className="contact-panel-intro">Tell us more and someone from our team will get back to you shortly.</p>
       <dl className="contact-details">
         <DetailRow label="Phone">
-          <a href={CONTACT.phone.href}>{CONTACT.phone.display}</a>
+          <a href={SITE.phone.href}>{SITE.phone.display}</a>
         </DetailRow>
         <DetailRow label="General">
-          <a href={`mailto:${CONTACT.generalEmail}`}>{CONTACT.generalEmail}</a>
+          <a href={SITE.email.href}>{SITE.email.display}</a>
         </DetailRow>
         <DetailRow label="Office">
           <span className="contact-office-emails">
-            {CONTACT.officeEmails.map((email) => <a href={`mailto:${email}`} key={email}>{email}</a>)}
+            {SITE.officeEmails.map((email) => <a href={email.href} key={email.display}>{email.display}</a>)}
           </span>
         </DetailRow>
-        <DetailRow label="Hours">{CONTACT.hours}</DetailRow>
-        <DetailRow label={westchester.label}>
-          <a href={googleMapsUrl(westchester.mapsQuery)} target="_blank" rel="noreferrer">
-            {westchester.streetAddress}<br />{westchester.cityLine}
-          </a>
-        </DetailRow>
-        <DetailRow label={nyc.label}>
-          <a href={googleMapsUrl(nyc.mapsQuery)} target="_blank" rel="noreferrer">
-            {nyc.streetAddress}<br />{nyc.cityLine}
-          </a>
-        </DetailRow>
+        <DetailRow label="Hours">Monday – Friday, 9:00 AM – 5:00 PM</DetailRow>
+        {SITE.offices.map((office) => (
+          <DetailRow label={office.label} key={office.label}>
+            <a href={office.maps} target="_blank" rel="noopener noreferrer">
+              {office.lines[0]}<br />{office.lines[1]}
+            </a>
+          </DetailRow>
+        ))}
       </dl>
       <div className="media-placeholder contact-photo-placeholder">[Tall photo: AAR on site]</div>
     </aside>
@@ -736,8 +696,8 @@ function FaqSection() {
           <SectionLabel>FAQ</SectionLabel>
           <h2>Questions before you reach out?</h2>
           <p>
-            Still not sure? Call <a href={CONTACT.phone.href}>{CONTACT.phone.display}</a> or email{" "}
-            <a href={`mailto:${CONTACT.generalEmail}`}>{CONTACT.generalEmail}</a>.
+            Still not sure? Call <a href={SITE.phone.href}>{SITE.phone.display}</a> or email{" "}
+            <a href={SITE.email.href}>{SITE.email.display}</a>.
           </p>
         </div>
         <div className="contact-faq-list">
@@ -757,16 +717,21 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   name: CONTACT.businessName,
-  telephone: CONTACT.phone.schema,
-  email: CONTACT.generalEmail,
-  address: CONTACT.locations.map((location) => ({
-    "@type": "PostalAddress",
-    streetAddress: location.streetAddress,
-    addressLocality: location.locality,
-    addressRegion: location.region,
-    postalCode: location.postalCode,
-    addressCountry: "US",
-  })),
+  telephone: SITE.phone.href.replace(/^tel:/, ""),
+  email: SITE.email.display,
+  address: SITE.offices.map((office) => {
+    const [addressLocality = "", regionAndPostalCode = ""] = office.lines[1].split(", ");
+    const [addressRegion = "", postalCode = ""] = regionAndPostalCode.split(" ");
+
+    return {
+      "@type": "PostalAddress",
+      streetAddress: office.lines[0],
+      addressLocality,
+      addressRegion,
+      postalCode,
+      addressCountry: "US",
+    };
+  }),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: CONTACT.hoursSpecification.dayOfWeek.map(

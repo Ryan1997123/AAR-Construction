@@ -21,6 +21,13 @@ const membershipLogos = {
   "aia-member": aiaLogo,
   sara: saraLogo,
 };
+const audienceLinks: Record<string, string> = SITE.audienceLinks;
+
+function getAudienceHref(title: string) {
+  const href = audienceLinks[title];
+  if (!href) throw new Error(`Missing footer destination for audience "${title}".`);
+  return href;
+}
 
 export function Footer({
   showAudienceLinks = true,
@@ -43,7 +50,7 @@ export function Footer({
                   <span className="eyebrow audience-index">0{index + 1}</span>
                   <h3>{audience.title}</h3>
                   <p>{audience.description}</p>
-                  <Link to={SITE.audienceLinks[audience.title as keyof typeof SITE.audienceLinks]}>
+                  <Link to={getAudienceHref(audience.title)}>
                     {audience.title} <img src={arrowIcon} alt="" />
                   </Link>
                 </article>
@@ -70,8 +77,8 @@ export function Footer({
                   <span
                     className="mask-icon"
                     style={{
-                      maskImage: `url("${socialIcons[social.icon as keyof typeof socialIcons]}")`,
-                      WebkitMaskImage: `url("${socialIcons[social.icon as keyof typeof socialIcons]}")`,
+                      maskImage: `url("${socialIcons[social.icon]}")`,
+                      WebkitMaskImage: `url("${socialIcons[social.icon]}")`,
                     }}
                     aria-hidden="true"
                   />

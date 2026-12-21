@@ -1,9 +1,6 @@
 {
   "utility": {
-    "label": "General contractor · NYC, Yonkers + Westchester",
-    "phone": "917-412-2007",
-    "phoneHref": "+19174122007",
-    "email": "info@aarconstructioncorp.com"
+    "label": "General contractor · NYC, Yonkers + Westchester"
   },
   "navigation": [
     { "label": "Residential", "href": "/residential" },
@@ -67,29 +64,7 @@
       "description": "Building lasting partnerships through expertise and collaboration. Your trusted partner from concept to completion."
     }
   ],
-  "contact": {
-    "phone": "917-412-2007",
-    "phoneHref": "+19174122007",
-    "email": "info@aarconstructioncorp.com",
-    "addresses": [
-      "Westchester: 14 Harwood Ct, Ste 415|Scarsdale, NY 10583",
-      "NYC: 217 Haven Ave, Basement Unit 2|New York, NY 10033"
-    ],
-    "hours": "Mon–Fri, 9:00 AM – 5:00 PM"
-  },
-  "socialLinks": [
-    { "label": "Instagram", "icon": "instagram.svg" },
-    { "label": "Facebook", "icon": "facebook.svg" },
-    { "label": "LinkedIn", "icon": "linkedin.svg" },
-    { "label": "Google", "icon": "google.svg" }
-  ],
-  "memberships": [
-    { "name": "AIA Member", "image": "aia-member.webp" },
-    { "name": "SARA", "image": "sara.webp" },
-    { "name": "NHCA" }
-  ],
   "footer": {
-    "copyright": "© 2026 AAR Construction Corp.",
     "locationLine": "New York City · Yonkers · Westchester"
   }
 }
