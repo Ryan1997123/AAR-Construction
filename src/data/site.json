@@ -53,7 +53,10 @@
     {
       "name": "Yonkers",
       "shortName": "Yonkers",
-      "description": "Where urban landscape and suburban life meet. Waterfront redevelopment and mixed-use construction continue to reshape Yonkers’ industrial heritage and diverse neighborhoods."
+      "description": [
+        "Where urban landscape and suburban life meet.",
+        "Waterfront redevelopment and mixed-use construction continue to reshape Yonkers’ industrial heritage and diverse neighborhoods."
+      ]
     }
   ],
   "audiences": [

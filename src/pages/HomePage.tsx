@@ -148,7 +148,9 @@ export function HomePage() {
           <div className="area-caption">
             <div>
               <h3>{activeArea.name}</h3>
-              <p>{activeArea.description}</p>
+              {Array.isArray(activeArea.description)
+                ? activeArea.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                : <p>{activeArea.description}</p>}
             </div>
             <p className="eyebrow area-counter">
               0{activeAreaIndex + 1} / 03 <span>·</span> NYC <span>·</span> Westchester <span>·</span> Yonkers
