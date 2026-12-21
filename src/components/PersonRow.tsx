@@ -7,6 +7,7 @@ type PersonRowProps = {
   label: string;
   name: string;
   bio: string[];
+  centered?: boolean;
   reverse?: boolean;
 };
 
@@ -19,10 +20,17 @@ export function PersonRow({
   label,
   name,
   bio,
+  centered = false,
   reverse = false,
 }: PersonRowProps) {
+  const className = [
+    "person-row",
+    centered || reverse ? "person-row--centered" : "",
+    reverse ? "person-row--reverse" : "",
+  ].filter(Boolean).join(" ");
+
   return (
-    <article className={`person-row${reverse ? " person-row--reverse" : ""}`}>
+    <article className={className}>
       <figure className="person-row__photo">
         {photo ? (
           <picture>

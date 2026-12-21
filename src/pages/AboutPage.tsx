@@ -15,6 +15,7 @@ const founders = [
     name: "Armando Rodriguez",
     label: "Founder and CEO",
     alt: "Portrait of Armando Rodriguez",
+    centered: true,
     bio: [
       "Armando understands firsthand the challenges of establishing oneself in a competitive industry. As a Mexican-American immigrant, he entered the construction industry with the ambition of building a better future for his family. What began with small construction projects gradually evolved into a successful business through years of persistence, dedication, and a willingness to learn from every challenge along the way. Rooted in family values, Armando's vision for AAR Construction extends beyond business success. He strives to leave a lasting impression on his clients through the care, craftsmanship, and attention to detail reflected in every project. Today, Armando continues to approach construction with the same drive that founded his business early on.",
     ],
