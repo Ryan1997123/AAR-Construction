@@ -7,7 +7,7 @@
   },
   "navigation": [
     { "label": "Residential", "href": "/residential" },
-    { "label": "Commercial", "href": "#who-we-build-for" },
+    { "label": "Commercial", "href": "/commercial" },
     { "label": "Portfolio", "href": "/portfolio" },
     { "label": "Professionals", "href": "/professionals" },
     { "label": "About", "href": "#about" },

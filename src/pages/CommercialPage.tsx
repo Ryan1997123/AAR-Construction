@@ -1,0 +1,129 @@
+import { Link } from "react-router-dom";
+import { EstimateCta } from "@/components/EstimateCta";
+import { ProjectCarousel } from "@/components/ProjectCarousel";
+import ownersPhotoJpg from "@/assets/images/com-owners-developers.jpg";
+import ownersPhotoWebp from "@/assets/images/com-owners-developers.webp";
+
+const services = [
+  {
+    name: "Single Family Homes",
+    description: "Brand New Construction, Full Gut Renovations, Home Additions, Interior and Exterior Renovations, Fix and Flips",
+  },
+  {
+    name: "Multi Family Homes",
+    description: "Brand New Construction, Building Renovations, Full Gut Unit Renovations, Common Area Improvements, C.O Upgrades",
+  },
+  {
+    name: "Apartments and Condos",
+    description: "Full Gut Renovations, Kitchen and Bathroom Remodeling, Flooring, Interior Finishes, Fix and Flips",
+  },
+  {
+    name: "Retail Spaces",
+    description: "Retail Build-Outs, Storefront Renovations, Tenant Improvements, Interior Alterations, Interior and Exterior Finishes",
+  },
+  {
+    name: "Corporate and Office Spaces",
+    description: "Office Build-Outs, Workspace Reconfigurations, Reception Areas, Partition Installation, Suspended Ceilings, Interior Renovations",
+  },
+  {
+    name: "Institutional Facilities",
+    description: "Facility Renovations, Educational Spaces, Community Centers, Accessibility Improvements, Interior and Exterior Restorations",
+  },
+];
+
+const intro =
+  "At the center of our approach, we focus on delivering high-quality construction solutions to meet the specific needs and long-term objectives of each client. From investment properties to large institutional facilities, our capabilities extend a wide range of sectors. With a strong architectural background and over a decade of construction experience, we understand the complexities of commercial construction. We emphasize strategic planning, efficient resource allocation, clear communication, and rigorous quality control to meet established project timelines and client requirements. Our objective is to deliver functional, adaptable, and enduring commercial spaces that enhance property value, support business growth, and accommodate the evolving demands of the industries we serve.";
+
+function SectionLabel({ children, dark = false }: { children: string; dark?: boolean }) {
+  return (
+    <p className={`eyebrow section-label${dark ? " section-label-dark" : ""}`}>
+      <span className="eyebrow-mark" />
+      {children}
+    </p>
+  );
+}
+
+export function CommercialPage() {
+  return (
+    <main className="commercial-page" id="main-content">
+      <section className="commercial-hero">
+        <div className="container-site">
+          <SectionLabel dark>Commercial</SectionLabel>
+          <h1>Building Purposeful Spaces for Ambitious Projects</h1>
+          <div className="commercial-hero-aside">
+            <p>Delivering Excellence at every scale.</p>
+            <Link className="btn btn-primary" to="/contact#bid">
+              Connect with our team <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="commercial-projects">
+        <div className="container-site">
+          <ProjectCarousel />
+          <p className="text-intro commercial-intro">{intro}</p>
+          <Link className="text-link commercial-see-projects-link" to="/portfolio?type=commercial">
+            See projects <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="btn btn-secondary commercial-see-projects-button" to="/portfolio?type=commercial">
+            See projects <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="commercial-services">
+        <div className="container-site">
+          <div className="section-head">
+            <SectionLabel dark>Services</SectionLabel>
+            <h2>What We Build</h2>
+          </div>
+          <div className="commercial-service-grid">
+            {services.map((service, index) => (
+              <article className="service-item" key={service.name}>
+                <p className="eyebrow service-item__number">0{index + 1}</p>
+                <h3>{service.name}</h3>
+                <p className="service-item__description">{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="commercial-how-we-work">
+        <div className="container-site commercial-how-we-work-grid">
+          <figure className="commercial-how-we-work-photo">
+            <picture>
+              <source srcSet={ownersPhotoWebp} type="image/webp" />
+              <img
+                src={ownersPhotoJpg}
+                alt="AAR crew and truck on a job site"
+                width="480"
+                height="638"
+                loading="lazy"
+              />
+            </picture>
+          </figure>
+          <div className="commercial-how-we-work-copy">
+            <SectionLabel>Owners and developers</SectionLabel>
+            <h2>How we work with owners and developers</h2>
+            <p>
+              Working with us means partnering with a contractor who understands real estate
+              investment first-hand. As developers ourselves, we recognize the unique financial
+              restrictions and incentives behind every project. We prioritize cost efficiency,
+              timely execution, and increasing property value without compromising construction
+              quality.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <EstimateCta
+        label="Get in touch"
+        title="Planning a Commercial Project?"
+        button="Request an Estimate →"
+        showCall={false}
+      />
+    </main>
+  );
+}
