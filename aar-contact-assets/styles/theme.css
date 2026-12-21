@@ -1,0 +1,231 @@
+/*
+  AAR Construction: design tokens from Figma
+  "Alt Layout look 1 FINAL (Dec 16)", Home / Desktop 1440 + Mobile 390.
+
+  Tailwind CSS v4 (what `npm create vite` + shadcn/ui sets up today).
+  Paste into src/index.css after `@import "tailwindcss";`.
+  On Tailwind v3, use tailwind.config.js in this folder instead.
+
+  Fonts (Google Fonts, free): Archivo 400/500/600 and IBM Plex Mono 500.
+    npm i @fontsource/archivo @fontsource/ibm-plex-mono
+  then in main.tsx:
+    import "@fontsource/archivo/400.css";
+    import "@fontsource/archivo/500.css";
+    import "@fontsource/archivo/600.css";
+    import "@fontsource/ibm-plex-mono/500.css";
+*/
+
+@theme {
+  /* ---------- Fonts ---------- */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ---------- Brand colors ---------- */
+  --color-navy-900: #000c41; /* main navy: hero, dark bands, footer, headings */
+  --color-navy-700: #1b3059; /* divider lines on navy */
+  --color-navy-600: #2a3d66; /* map shade */
+  --color-navy-500: #586c92; /* map shade */
+  --color-navy-400: #8698bd; /* map shade */
+  --color-navy-200: #b4c5e8; /* body text + eyebrows on navy */
+  --color-yellow-500: #ffcf00; /* key actions only: primary button, accents */
+
+  /* ---------- Neutrals ---------- */
+  --color-paper: #faf8f3; /* warm page tint ("Areas we serve" band) */
+  --color-sand: #f3f0e8; /* subtle fill */
+  --color-line: #e6e2d8; /* dividers + nav bottom border on light */
+  --color-line-strong: #7d796f; /* secondary button outline */
+  --color-ink-muted: #5c5850; /* secondary text on light */
+
+  /* ---------- Layout ---------- */
+  --container-site: 1200px; /* content width; 120px side gutters at 1440 */
+
+  /* ---------- Type scale (desktop) ---------- */
+  --text-display: 60px;   --text-display--line-height: 64px; --text-display--letter-spacing: -0.03em;
+  --text-h2: 44px;        --text-h2--line-height: 50px;       --text-h2--letter-spacing: -0.025em;
+  --text-h2-sm: 32px;     --text-h2-sm--line-height: 40px;    --text-h2-sm--letter-spacing: -0.025em;
+  --text-h3: 26px;        --text-h3--line-height: 32px;       --text-h3--letter-spacing: -0.015em;
+  --text-h4: 20px;        --text-h4--line-height: 26px;
+  --text-lead: 24px;      --text-lead--line-height: 1.45;
+  --text-body-lg: 20px;   --text-body-lg--line-height: 30px;  --text-body-lg--letter-spacing: -0.005em;
+  --text-body: 17px;      --text-body--line-height: 27px;
+  --text-ui: 16px;        --text-ui--line-height: 22px;
+  --text-nav: 15px;       --text-nav--line-height: 20px;
+  --text-eyebrow: 12px;   --text-eyebrow--line-height: 16px;  --text-eyebrow--letter-spacing: 0.08em;
+
+  /* Added for Professionals */
+  --text-display-xl: 80px; --text-display-xl--line-height: 84px; --text-display-xl--letter-spacing: -0.035em; /* page hero title */
+  --text-h2-md: 30px;      --text-h2-md--line-height: 1.2;    --text-h2-md--letter-spacing: -0.025em;      /* "Have a question…" */
+  --text-h3-sm: 28px;      --text-h3-sm--line-height: 1.2;    --text-h3-sm--letter-spacing: -0.01em;       /* PDF download title */
+  --text-card: 20px;       --text-card--line-height: 26px;    --text-card--letter-spacing: -0.01em;        /* firm card name */
+
+  --shadow-cover: 0 12px 32px rgb(0 13 64 / 0.18); /* PDF portfolio cover */
+}
+
+/* ---------- Mobile sizes (Figma Mobile 390). Desktop values from 768px up. ---------- */
+@layer base {
+  :root {
+    --text-display: 36px;  --text-display--line-height: 40px; --text-display--letter-spacing: -0.025em;
+    --text-h2: 30px;       --text-h2--line-height: 35px;       --text-h2--letter-spacing: -0.02em;
+    --text-h2-sm: 26px;    --text-h2-sm--line-height: 32px;
+    --text-h3: 22px;       --text-h3--line-height: 28px;       --text-h3--letter-spacing: -0.01em;
+    --text-h4: 18px;       --text-h4--line-height: 24px;
+    --text-lead: 19px;
+    --text-body-lg: 18px;  --text-body-lg--line-height: 27px;
+    --text-body: 16px;     --text-body--line-height: 25px;
+    --text-display-xl: 42px; --text-display-xl--line-height: 46px; --text-display-xl--letter-spacing: -0.03em;
+    --text-h2-md: 24px;
+    --text-h3-sm: 24px;
+    --text-card: 18px;     --text-card--line-height: 24px;     --text-card--letter-spacing: -0.005em;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --text-display: 60px;  --text-display--line-height: 64px; --text-display--letter-spacing: -0.03em;
+      --text-h2: 44px;       --text-h2--line-height: 50px;       --text-h2--letter-spacing: -0.025em;
+      --text-h2-sm: 32px;    --text-h2-sm--line-height: 40px;
+      --text-h3: 26px;       --text-h3--line-height: 32px;       --text-h3--letter-spacing: -0.015em;
+      --text-h4: 20px;       --text-h4--line-height: 26px;
+      --text-lead: 24px;
+      --text-body-lg: 20px;  --text-body-lg--line-height: 30px;
+      --text-body: 17px;     --text-body--line-height: 27px;
+      --text-display-xl: 80px; --text-display-xl--line-height: 84px; --text-display-xl--letter-spacing: -0.035em;
+      --text-h2-md: 30px;
+      --text-h3-sm: 28px;
+      --text-card: 20px;     --text-card--line-height: 26px;     --text-card--letter-spacing: -0.01em;
+    }
+  }
+
+  html { font-family: var(--font-sans); color: var(--color-navy-900); }
+  body { background: #ffffff; }
+}
+
+/* ---------- shadcn/ui variable mapping ---------- */
+:root {
+  --radius: 0px;                        /* the design uses square corners */
+  --background: #ffffff;
+  --foreground: #000c41;
+  --primary: #ffcf00;                   /* yellow = key actions */
+  --primary-foreground: #000c41;
+  --secondary: #000c41;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f0e8;
+  --muted-foreground: #5c5850;
+  --accent: #faf8f3;
+  --accent-foreground: #000c41;
+  --border: #e6e2d8;
+  --input: #7d796f;
+  --ring: #000c41;
+}
+
+/* ---------- Reusable pieces ---------- */
+@layer components {
+  /* Section wrapper: 1200 content, 20px gutters on mobile, centered on desktop */
+  .container-site { width: 100%; max-width: calc(var(--container-site) + 40px); margin-inline: auto; padding-inline: 20px; }
+
+  /* Mono eyebrow label, e.g. "GENERAL CONTRACTOR · NYC, YONKERS + WESTCHESTER" */
+  .eyebrow { font-family: var(--font-mono); font-weight: 500; font-size: var(--text-eyebrow); line-height: var(--text-eyebrow--line-height); letter-spacing: var(--text-eyebrow--letter-spacing); text-transform: uppercase; }
+
+  /* Buttons: Figma "Alt/Button". 56px tall, padding 18/22/18/24, 14px gap, square corners, Archivo SemiBold 16 */
+  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 18px 22px 18px 24px; font-weight: 600; font-size: 16px; line-height: 20px; border-radius: 0; transition: background-color .15s, color .15s, border-color .15s; }
+  .btn-primary { background: var(--color-yellow-500); color: var(--color-navy-900); }
+  .btn-secondary { border: 1.5px solid var(--color-line-strong); color: var(--color-navy-900); }
+  .btn-dark { background: var(--color-navy-900); color: #fff; }
+  .btn-outline-dark { border: 1.5px solid #fff; color: #fff; }
+
+  /* ---------- Added for Portfolio ---------- */
+
+  /* Filter pills: "All projects / Residential / Commercial". Square, mono uppercase.
+     Desktop 42 tall (pad 12/20), mobile 38 (pad 10/14). Selected = navy fill + white text. */
+  .filter-pill { display: inline-flex; align-items: center; padding: 10px 14px; border: 1px solid var(--color-line-strong); background: transparent; color: var(--color-navy-900);
+    font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color .15s, color .15s; }
+  @media (min-width: 768px) { .filter-pill { padding: 12px 20px; } }
+  .filter-pill[aria-pressed="true"], .filter-pill[aria-selected="true"] { background: var(--color-navy-900); border-color: var(--color-navy-900); color: #fff; }
+
+  /* Project card (Figma "Alt/Project card"): photo 384x304 (ratio 24:19), 16px gap, then caption row:
+     yellow index box (32x28, pad 6/8, mono 12) + 14px gap + title (Archivo SemiBold 20/26 -1%) over meta (mono 12 uppercase, ink-muted), 6px apart. */
+  .project-card__photo { aspect-ratio: 24 / 19; width: 100%; object-fit: cover; }
+  .project-card__index { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 28px; padding: 6px 8px; background: var(--color-yellow-500); color: var(--color-navy-900);
+    font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; }
+
+  /* "OR CALL US TODAY: 917-412-2007" under the CTA button: mono 14/20 +4% uppercase (13/18 on mobile) */
+  .cta-call { font-family: var(--font-mono); font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
+  @media (min-width: 768px) { .cta-call { font-size: 14px; line-height: 20px; } }
+
+  /* ---------- Added for Residential (used on most pages) ---------- */
+
+  /* Section label: 8x8 yellow square + mono eyebrow, 10px gap ("■ OUR HOMES") */
+  .section-label { display: inline-flex; align-items: center; gap: 10px; }
+  .section-label::before { content: ""; width: 8px; height: 8px; background: var(--color-yellow-500); flex: none; }
+
+  /* Section head: 1px rule on top, 20px gap (14 mobile), then label/title.
+     Light sections use line-strong (#7d796f); on navy use navy-700. */
+  .section-head { display: flex; flex-direction: column; gap: 14px; }
+  .section-head::before { content: ""; height: 1px; background: var(--color-line-strong); }
+  .bg-navy-900 .section-head::before, .section-head--dark::before { background: var(--color-navy-700); }
+  @media (min-width: 768px) { .section-head { gap: 20px; } }
+
+  /* Service item (navy band): 1px top border navy-700, 20px top padding, 12px gap: number / name / description */
+  .service-item { border-top: 1px solid var(--color-navy-700); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Process step (light band): 1px top border line-strong, 20px top padding, 40x4 yellow bar, 12px gap */
+  .process-step { border-top: 1px solid var(--color-line-strong); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .process-step::before { content: ""; width: 40px; height: 4px; background: var(--color-yellow-500); }
+
+  /* White location tag sitting on a photo, bottom-left: "TUCKAHOE, NEW YORK" */
+  .photo-tag { display: inline-flex; padding: 8px 12px; background: #fff; color: var(--color-navy-900);
+    font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ---------- Added for Commercial ---------- */
+
+  /* Carousel arrows: navy square with 1.5px white border and a white arrow.
+     56x56 / 22px arrow desktop, 40x40 / 18px mobile. Sit on the photo, vertically centered, 24px (12 mobile) from the edges. */
+  .carousel-arrow { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--color-navy-900);
+    border: 1.5px solid #fff; color: #fff; font-size: 18px; line-height: 1; transition: background-color .15s, color .15s; }
+  .carousel-arrow:hover { background: var(--color-yellow-500); color: var(--color-navy-900); }
+  .carousel-arrow:disabled { opacity: .4; cursor: default; }
+  @media (min-width: 768px) { .carousel-arrow { width: 56px; height: 56px; font-size: 22px; } }
+
+  /* Smaller service description used on Commercial: Archivo 15/150% */
+  .text-body-sm { font-size: 15px; line-height: 1.5; }
+
+  /* Long intro paragraph under the carousel: 20/155% desktop, 17/155% mobile */
+  .text-intro { font-size: 17px; line-height: 1.55; }
+  @media (min-width: 768px) { .text-intro { font-size: 20px; } }
+
+  /* ---------- Added for About ---------- */
+
+  /* Stand-in for a photo or video that hasn't arrived yet: sand box, centered mono caption.
+     Remove once the real media is in. */
+  .media-placeholder { display: flex; align-items: center; justify-content: center; background: var(--color-sand); color: var(--color-ink-muted);
+    font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 20px; }
+
+  /* Video play button: yellow square with navy triangle. 80x80 desktop, 60x60 mobile; icon 24px. */
+  .play-button { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: var(--color-yellow-500); color: var(--color-navy-900); transition: transform .15s; }
+  .play-button:hover { transform: scale(1.05); }
+  @media (min-width: 768px) { .play-button { width: 80px; height: 80px; } }
+
+  /* ---------- Added for Contact ---------- */
+
+  /* Contact details list on the navy panel: rows with a 1px navy-700 TOP border, pad 16/0.
+     Desktop: label column 130 + 16 gap + value. Mobile: label above value, 6px gap, pad 14/0. */
+  .detail-row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 14px 0; border-top: 1px solid var(--color-navy-700); }
+  @media (min-width: 768px) { .detail-row { grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; align-items: baseline; } }
+  .detail-row dt { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-navy-200); }
+  .detail-row dd { font-size: 17px; line-height: 1.5; color: #fff; }
+
+  /* Form fields: underline-only inputs (1px bottom border #7d796f), pad 4/0/12/0, Archivo 17/150%.
+     Label: mono 12 uppercase ink-muted, 10px above the input. "*" in navy, "OPTIONAL" in line-strong. */
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .field-label { display: inline-flex; gap: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-muted); }
+  .field-label .req { color: var(--color-navy-900); }
+  .field-label .opt { color: var(--color-line-strong); }
+  .field-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--color-line-strong); border-radius: 0; padding: 4px 0 12px;
+    font-size: 17px; line-height: 1.5; color: var(--color-navy-900); outline: none; transition: border-color .15s; }
+  .field-input::placeholder { color: var(--color-ink-muted); opacity: 1; }
+  .field-input:focus { border-bottom: 2px solid var(--color-navy-900); padding-bottom: 11px; }
+  .field-input[aria-invalid="true"] { border-bottom-color: #b42318; }
+  .field-error { font-size: 14px; line-height: 20px; color: #b42318; }
+
+  /* FAQ list: rows with 1px line-strong TOP border, pad 24/0. Desktop: question 320 + 32 gap + answer. Mobile: stacked, 8px gap. */
+  .faq-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 24px 0; border-top: 1px solid var(--color-line-strong); }
+  @media (min-width: 1024px) { .faq-row { grid-template-columns: 320px 1fr; gap: 32px; } }
+}
