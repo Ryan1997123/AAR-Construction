@@ -4,18 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-brand-yellow text-brand-navy hover:bg-brand-yellow/90",
-        outline: "border border-current bg-transparent text-current hover:bg-white/10",
+        default: "bg-yellow-500 text-navy-900 hover:bg-yellow-500/90",
+        outline: "border-[1.5px] border-line-strong bg-transparent text-navy-900 hover:bg-sand",
+        dark: "bg-navy-900 text-white hover:bg-navy-700",
+        outlineOnDark: "border-[1.5px] border-white bg-transparent text-white hover:bg-white/10",
         link: "bg-transparent text-current hover:underline",
       },
       size: {
-        default: "min-h-10 px-4 py-2",
-        sm: "min-h-9 px-3",
-        lg: "min-h-11 px-6",
+        default: "min-h-14 gap-3 px-6 py-[18px] text-ui",
+        sm: "min-h-9 px-3 text-sm",
+        lg: "min-h-14 gap-3 px-6 py-[18px] text-ui",
       },
     },
     defaultVariants: {

@@ -1,43 +1,95 @@
 {
-  "hero": {
-    "eyebrow": "Construction, considered",
-    "title": "Good work. Grounded in trust.",
-    "description": "We build with care, communicate clearly, and make the complicated feel straightforward. Your project deserves nothing less.",
-    "imageAlt": "Abstract architectural structure"
+  "utility": {
+    "label": "General contractor · NYC, Yonkers + Westchester",
+    "phone": "917-412-2007",
+    "phoneHref": "+19174122007",
+    "email": "info@aarconstructioncorp.com"
   },
-  "intro": {
-    "title": "We believe the best builds start with better conversations.",
-    "description": "AAR Construction brings craft, clarity, and a can-do spirit to every project. We listen first, plan carefully, and take pride in doing the job right."
-  },
-  "stats": [
-    { "value": "01", "label": "Team, start to finish" },
-    { "value": "100%", "label": "Committed to quality" },
-    { "value": "Built", "label": "Around your needs" }
+  "navigation": [
+    { "label": "Residential", "href": "#who-we-build-for" },
+    { "label": "Commercial", "href": "#who-we-build-for" },
+    { "label": "Portfolio", "href": "#featured-project" },
+    { "label": "Professionals", "href": "#who-we-build-for", "dropdown": true },
+    { "label": "About", "href": "#about" },
+    { "label": "Contact", "href": "#contact" }
   ],
-  "services": [
+  "hero": {
+    "eyebrow": "General contractor · NYC, Yonkers + Westchester",
+    "title": "Premier Residential and Commercial Contractor Serving NYC, Yonkers, and Westchester County",
+    "description": "Where Architectural Vision and Quality Construction Meet"
+  },
+  "featuredProject": {
+    "title": "Tuckahoe, New York",
+    "category": "Single family colonial gut renovation",
+    "imageAlt": "Renovated Tuckahoe kitchen with custom cabinetry and stainless steel appliances",
+    "href": "#contact"
+  },
+  "about": {
+    "lead": "AAR Construction is an established New York based construction firm operated by licensed individuals with extensive industry knowledge. Professionalism and a unique architectural background are at the forefront of our approach, enabling us to transform ambitious ideas into thoughtfully executed spaces.",
+    "description": "Our experience spans numerous ground up & modular single and multi family builds, commercial buildouts, as well as residential and commercial interior and exterior renovations. We manage every phase of the construction process, from DOB filings, to construction administration, and everything in between. Whether it’s residential, commercial, or institutional, at AAR Construction, we maintain an uncompromising commitment to quality and detail in order to bring the visions of homeowners and industry professionals to life.",
+    "imageAlt": "Aerial view of White Plains, New York",
+    "imageCaption": "White Plains, New York"
+  },
+  "areasIntro": {
+    "eyebrow": "Clear estimates & detailed planning",
+    "title": "One point of contact",
+    "description": "From site visit to completion, we manage every detail of construction with attentiveness, transparency, and expertise.",
+    "linkLabel": "About AAR"
+  },
+  "areas": [
     {
-      "icon": "⌂",
-      "title": "New construction",
-      "description": "Thoughtfully planned builds, delivered with attention to the details that make a space work."
+      "name": "New York City",
+      "shortName": "NYC",
+      "description": "Defined by its iconic skyline, historic brownstones, and diverse architectural styles, New York City is the global center of architecture and construction."
     },
     {
-      "icon": "↗",
-      "title": "Renovations",
-      "description": "Give existing spaces a considered new chapter with craftsmanship that respects what is already there."
+      "name": "Westchester",
+      "shortName": "Westchester",
+      "description": "Known for its historic estates, Tudor-style homes, and suburban communities, Westchester County serves as the closest getaway for the everyday New Yorker."
     },
     {
-      "icon": "▦",
-      "title": "Project management",
-      "description": "Clear coordination, honest updates, and one steady team keeping every moving part on track."
+      "name": "Yonkers",
+      "shortName": "Yonkers",
+      "description": "Where urban landscape and suburban life meet. Waterfront redevelopment and mixed-use construction continue to reshape Yonkers’ industrial heritage and diverse neighborhoods."
     }
   ],
-  "project": {
-    "category": "Residential · New build",
-    "title": "A thoughtful place to call home.",
-    "description": "Every successful project begins with a clear plan. We bring the right people together, stay close to the details, and keep the experience straightforward from day one."
-  },
+  "audiences": [
+    {
+      "title": "Residential",
+      "description": "Transforming your vision into a place to call home. Exceptional craftsmanship in every detail."
+    },
+    {
+      "title": "Commercial",
+      "description": "Build-outs and renovations for owners, developers, and professionals."
+    },
+    {
+      "title": "Professionals",
+      "description": "Building lasting partnerships through expertise and collaboration. Your trusted partner from concept to completion."
+    }
+  ],
   "contact": {
-    "email": "hello@aarconstruction.com"
+    "phone": "917-412-2007",
+    "phoneHref": "+19174122007",
+    "email": "info@aarconstructioncorp.com",
+    "addresses": [
+      "Westchester: 14 Harwood Ct, Ste 415|Scarsdale, NY 10583",
+      "NYC: 217 Haven Ave, Basement Unit 2|New York, NY 10033"
+    ],
+    "hours": "Mon–Fri, 9:00 AM – 5:00 PM"
   },
-  "footer": "Built with purpose. Built to last."
+  "socialLinks": [
+    { "label": "Instagram", "icon": "instagram.svg" },
+    { "label": "Facebook", "icon": "facebook.svg" },
+    { "label": "LinkedIn", "icon": "linkedin.svg" },
+    { "label": "Google", "icon": "google.svg" }
+  ],
+  "memberships": [
+    { "name": "AIA Member", "image": "aia-member.webp" },
+    { "name": "SARA", "image": "sara.webp" },
+    { "name": "NHCA" }
+  ],
+  "footer": {
+    "copyright": "© 2026 AAR Construction Corp.",
+    "locationLine": "New York City · Yonkers · Westchester"
+  }
 }

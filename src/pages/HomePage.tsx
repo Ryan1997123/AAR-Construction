@@ -1,122 +1,167 @@
+import { useState } from "react";
 import site from "@/data/site.json";
-import { Button } from "@/components/Button";
+import arrowIcon from "@/assets/icons/arrow-up-right.svg";
+import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
+import featured1200 from "@/assets/images/home-featured-tuckahoe-kitchen-1200.webp";
+import featured2400 from "@/assets/images/home-featured-tuckahoe-kitchen-2400.webp";
+import intro700 from "@/assets/images/home-intro-white-plains-700.webp";
+import intro1200 from "@/assets/images/home-intro-white-plains-1200.webp";
+import nycMapPng from "@/assets/maps/map-new-york-city.png";
+import nycMapSvg from "@/assets/maps/map-new-york-city.svg";
+import westchesterMapPng from "@/assets/maps/map-westchester.png";
+import westchesterMapSvg from "@/assets/maps/map-westchester.svg";
+import yonkersMapPng from "@/assets/maps/map-yonkers.png";
+import yonkersMapSvg from "@/assets/maps/map-yonkers.svg";
+import yonkersLines from "@/assets/maps/map-yonkers-tract-lines.svg";
+
+const areaMaps = [
+  { desktop: nycMapPng, mobile: nycMapSvg },
+  { desktop: westchesterMapPng, mobile: westchesterMapSvg },
+  { desktop: yonkersMapPng, mobile: yonkersMapSvg, overlay: yonkersLines },
+];
+
+function ArrowIcon() {
+  return <img className="arrow-icon" src={arrowIcon} alt="" aria-hidden="true" />;
+}
 
 export function HomePage() {
+  const [activeAreaIndex, setActiveAreaIndex] = useState(0);
+  const activeArea = site.areas[activeAreaIndex];
+  const activeMap = areaMaps[activeAreaIndex];
+
+  if (!activeArea || !activeMap) {
+    throw new Error("The selected service area does not exist");
+  }
+
+  const changeArea = (direction: -1 | 1) => {
+    setActiveAreaIndex((index) => (index + direction + site.areas.length) % site.areas.length);
+  };
+
   return (
     <main>
       <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="eyebrow"><span /> {site.hero.eyebrow}</p>
-          <h1>{site.hero.title}</h1>
+        <div className="site-container hero-content">
+          <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" />{site.hero.eyebrow}</p>
+          <h1 className="hero-title">{site.hero.title}</h1>
           <p className="hero-description">{site.hero.description}</p>
-          <div className="hero-actions">
-            <Button asChild className="button button-primary">
-              <a href="#services">
-                Explore our work <span aria-hidden="true">↗</span>
-              </a>
-            </Button>
-            <a className="text-link" href={`mailto:${site.contact.email}`}>
-              Start a conversation <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-        <div
-          className="hero-art"
-          role="img"
-          aria-label={site.hero.imageAlt}
-        >
-          <div className="art-sun" />
-          <div className="art-frame frame-back" />
-          <div className="art-frame frame-front" />
-          <div className="art-ground" />
-          <div className="art-caption">
-            <span>01 / 03</span>
-            <span>Made to stand the test of time</span>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <span>Thoughtful construction. Lasting impact.</span>
-          <span className="scroll-cue">
-            SCROLL TO DISCOVER <span aria-hidden="true">↓</span>
-          </span>
         </div>
       </section>
 
-      <section className="intro section-wrap" id="approach">
-        <p className="eyebrow dark-eyebrow"><span /> A better way to build</p>
-        <div className="intro-content">
-          <h2>{site.intro.title}</h2>
-          <div className="intro-aside">
-            <p>{site.intro.description}</p>
-            <div className="stats">
-              {site.stats.map((stat) => (
-                <div className="stat" key={stat.label}>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
-            </div>
+      <section className="featured-project site-container" id="featured-project">
+        <picture className="featured-image">
+          <source
+            type="image/webp"
+            srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
+            sizes="(max-width: 767px) calc(100vw - 40px), min(1200px, calc(100vw - 240px))"
+          />
+          <img
+            src={featured1200}
+            alt={site.featuredProject.imageAlt}
+            width="1200"
+            height="704"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="featured-caption">
+          <div>
+            <h2>{site.featuredProject.title}</h2>
+            <p className="eyebrow">{site.featuredProject.category}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="services" id="services">
-        <div className="section-wrap">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow"><span /> What we do</p>
-              <h2>Built around<br />what matters.</h2>
-            </div>
-            <p className="section-summary">
-              From first sketch to final handover, we bring the right people and
-              practical thinking to every stage.
-            </p>
-          </div>
-          <div className="service-grid">
-            {site.services.map((service, index) => (
-              <article className="service-card" key={service.title}>
-                <span className="service-number">0{index + 1}</span>
-                <div className="service-icon" aria-hidden="true">{service.icon}</div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <a href={`mailto:${site.contact.email}`} aria-label={`Ask us about ${service.title}`}>
-                  ↗
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="project section-wrap" id="projects">
-        <div className="project-visual">
-          <div className="project-block block-one" />
-          <div className="project-block block-two" />
-          <div className="project-block block-three" />
-          <span className="project-stamp">AAR<br />BUILT</span>
-        </div>
-        <div className="project-copy">
-          <p className="eyebrow dark-eyebrow"><span /> Selected work</p>
-          <p className="project-type">{site.project.category}</p>
-          <h2>{site.project.title}</h2>
-          <p>{site.project.description}</p>
-          <a className="text-link dark-link" href={`mailto:${site.contact.email}`}>
-            Discuss your project <span aria-hidden="true">→</span>
+          <a className="text-link" href={site.featuredProject.href}>
+            View project <ArrowIcon />
           </a>
         </div>
       </section>
 
-      <section className="contact">
-        <div className="contact-inner section-wrap">
-          <div>
-            <p className="eyebrow"><span /> Have a project in mind?</p>
-            <h2>Let&apos;s build<br />something solid.</h2>
+      <section className="about-section site-container" id="about">
+        <div className="about-copy">
+          <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
+          <p className="about-lead">{site.about.lead}</p>
+          <p className="about-description">{site.about.description}</p>
+        </div>
+        <figure className="about-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={`${intro700} 700w, ${intro1200} 1200w`}
+              sizes="(max-width: 767px) calc(100vw - 40px), 576px"
+            />
+            <img
+              src={intro1200}
+              alt={site.about.imageAlt}
+              width="576"
+              height="324"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>{site.about.imageCaption}</figcaption>
+        </figure>
+      </section>
+
+      <section className="service-areas">
+        <div className="site-container">
+          <div className="contact-promise">
+            <div className="section-rule">
+              <p className="eyebrow"><span className="eyebrow-mark" />{site.areasIntro.eyebrow}</p>
+              <h2>{site.areasIntro.title}</h2>
+              <p>{site.areasIntro.description}</p>
+              <a className="text-link" href="#about">
+                {site.areasIntro.linkLabel} <ArrowIcon />
+              </a>
+            </div>
           </div>
-          <Button asChild className="button button-light">
-            <a href={`mailto:${site.contact.email}`}>
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
-          </Button>
+
+          <div className="areas-heading">
+            <h2>Areas of Service</h2>
+          </div>
+          <div className="area-map-frame">
+            <div className="area-map">
+              <picture>
+                <source media="(max-width: 767px)" srcSet={activeMap.mobile} />
+                <img src={activeMap.desktop} alt={`${activeArea.name} service area map`} loading="lazy" />
+              </picture>
+              {activeMap.overlay && (
+                <img className="area-map-overlay" src={activeMap.overlay} alt="" aria-hidden="true" />
+              )}
+            </div>
+            <button
+              className="area-control area-control-previous"
+              type="button"
+              aria-label="Previous service area"
+              onClick={() => changeArea(-1)}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              className="area-control area-control-next"
+              type="button"
+              aria-label="Next service area"
+              onClick={() => changeArea(1)}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div className="area-caption">
+            <div>
+              <h3>{activeArea.name}</h3>
+              <p>{activeArea.description}</p>
+            </div>
+            <p className="eyebrow area-counter">
+              0{activeAreaIndex + 1} / 03 <span>·</span> NYC <span>·</span> Westchester <span>·</span> Yonkers
+            </p>
+          </div>
+          <div className="area-progress" aria-label="Select service area">
+            {site.areas.map((area, index) => (
+              <button
+                type="button"
+                key={area.shortName}
+                className={index === activeAreaIndex ? "is-active" : ""}
+                aria-label={`Show ${area.name}`}
+                aria-current={index === activeAreaIndex ? "true" : undefined}
+                onClick={() => setActiveAreaIndex(index)}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </main>
