@@ -270,9 +270,10 @@ img { display: block; max-width: 100%; }
 .footer-contact .footer-label { margin-bottom: 0; }
 .footer-contact p { margin: 0; }
 .footer-contact p span { display: block; }
-.footer-contact .footer-office { margin: 0; font-style: normal; }
-.footer-contact .footer-office-label { display: inline; }
-.footer-contact .footer-office a { display: inline-block; min-height: 24px; color: #fff; text-decoration: none; }
+.footer-contact { text-align: left; }
+.footer-contact .footer-office { width: 100%; margin: 0; font-style: normal; text-align: left; }
+.footer-contact .footer-office-label { float: left; margin-right: 4px; }
+.footer-contact .footer-office a { color: #fff; text-decoration: none; text-align: left; }
 .footer-contact > a { display: inline-flex; min-height: 24px; align-items: center; color: #fff; text-decoration: none; }
 .footer-contact > a:hover,
 .footer-contact > a:focus-visible,
