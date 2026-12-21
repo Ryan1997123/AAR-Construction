@@ -1252,6 +1252,7 @@ img { display: block; max-width: 100%; }
   color: var(--navy-200);
   font-size: 20px;
   line-height: 30px;
+  white-space: nowrap;
 }
 
 .commercial-projects { padding: 112px 0; background: hsl(var(--background)); }
