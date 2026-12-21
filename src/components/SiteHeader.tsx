@@ -135,7 +135,7 @@ export function SiteHeader() {
                 )
               ))}
             </nav>
-            <Button asChild className="inquiry-button">
+            <Button asChild className="inquiry-button btn-primary">
               <Link to="/contact">
                 Inquiries <span className="button-arrow" aria-hidden="true">→</span>
               </Link>
@@ -203,7 +203,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="mobile-menu-bottom">
-            <Button asChild className="mobile-inquiry-button">
+            <Button asChild className="mobile-inquiry-button btn-primary">
               <Link to="/contact" onClick={closeMenu}>
                 Inquiries <span className="button-arrow" aria-hidden="true">→</span>
               </Link>
