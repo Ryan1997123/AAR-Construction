@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "Construction, considered",
+    "title": "Good work. Grounded in trust.",
+    "description": "We build with care, communicate clearly, and make the complicated feel straightforward. Your project deserves nothing less.",
+    "imageAlt": "Abstract architectural structure"
+  },
+  "intro": {
+    "title": "We believe the best builds start with better conversations.",
+    "description": "AAR Construction brings craft, clarity, and a can-do spirit to every project. We listen first, plan carefully, and take pride in doing the job right."
+  },
+  "stats": [
+    { "value": "01", "label": "Team, start to finish" },
+    { "value": "100%", "label": "Committed to quality" },
+    { "value": "Built", "label": "Around your needs" }
+  ],
+  "services": [
+    {
+      "icon": "⌂",
+      "title": "New construction",
+      "description": "Thoughtfully planned builds, delivered with attention to the details that make a space work."
+    },
+    {
+      "icon": "↗",
+      "title": "Renovations",
+      "description": "Give existing spaces a considered new chapter with craftsmanship that respects what is already there."
+    },
+    {
+      "icon": "▦",
+      "title": "Project management",
+      "description": "Clear coordination, honest updates, and one steady team keeping every moving part on track."
+    }
+  ],
+  "project": {
+    "category": "Residential · New build",
+    "title": "A thoughtful place to call home.",
+    "description": "Every successful project begins with a clear plan. We bring the right people together, stay close to the details, and keep the experience straightforward from day one."
+  },
+  "contact": {
+    "email": "hello@aarconstruction.com"
+  },
+  "footer": "Built with purpose. Built to last."
+}
