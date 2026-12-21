@@ -28,7 +28,10 @@ const faqs = [
   },
   {
     question: "Do you need drawings to get an estimate?",
-    answer: "For sizeable projects, yes: anything beyond a cosmetic interior or exterior renovation. This will save us time and will minimize confusion in the planning phase.",
+    answer: [
+      "For sizeable projects, yes: anything beyond a cosmetic interior or exterior renovation.",
+      "This will save us time and will minimize confusion in the planning phase.",
+    ],
   },
   {
     question: "Do you work in co-ops and condos?",
@@ -44,7 +47,10 @@ const faqs = [
   },
   {
     question: "How soon can you start?",
-    answer: "Once drawings are prepared and estimates are agreed upon, DOB filing starts right away while we await permits. We start working immediately to align our schedule with yours.",
+    answer: [
+      "Once drawings are prepared and estimates are agreed upon, DOB filing starts right away while we await permits.",
+      "We start working immediately to align our schedule with yours.",
+    ],
   },
 ];
 
@@ -704,7 +710,11 @@ function FaqSection() {
           {faqs.map((faq) => (
             <div className="faq-row" key={faq.question}>
               <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <div className="faq-answer">
+                {(Array.isArray(faq.answer) ? faq.answer : [faq.answer]).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -751,7 +761,7 @@ const faqJsonLd = {
     name: faq.question,
     acceptedAnswer: {
       "@type": "Answer",
-      text: faq.answer,
+      text: Array.isArray(faq.answer) ? faq.answer.join(" ") : faq.answer,
     },
   })),
 };

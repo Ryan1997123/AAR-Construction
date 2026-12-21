@@ -76,8 +76,12 @@ export function HomePage() {
       <section className="about-section site-container" id="about">
         <div className="about-copy">
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
-          <p className="about-lead">{site.about.lead}</p>
-          <p className="about-description">{site.about.description}</p>
+          {site.about.lead.map((paragraph) => (
+            <p className="about-lead" key={paragraph}>{paragraph}</p>
+          ))}
+          {site.about.description.map((paragraph) => (
+            <p className="about-description" key={paragraph}>{paragraph}</p>
+          ))}
         </div>
         <figure className="about-photo">
           <picture>

@@ -31,8 +31,10 @@ const services = [
   },
 ];
 
-const intro =
-  "At the center of our approach, we focus on delivering high-quality construction solutions to meet the specific needs and long-term objectives of each client. From investment properties to large institutional facilities, our capabilities extend a wide range of sectors. With a strong architectural background and over a decade of construction experience, we understand the complexities of commercial construction. We emphasize strategic planning, efficient resource allocation, clear communication, and rigorous quality control to meet established project timelines and client requirements. Our objective is to deliver functional, adaptable, and enduring commercial spaces that enhance property value, support business growth, and accommodate the evolving demands of the industries we serve.";
+const intro = [
+  "At the center of our approach, we focus on delivering high-quality construction solutions to meet the specific needs and long-term objectives of each client. From investment properties to large institutional facilities, our capabilities extend a wide range of sectors. With a strong architectural background and over a decade of construction experience, we understand the complexities of commercial construction.",
+  "We emphasize strategic planning, efficient resource allocation, clear communication, and rigorous quality control to meet established project timelines and client requirements. Our objective is to deliver functional, adaptable, and enduring commercial spaces that enhance property value, support business growth, and accommodate the evolving demands of the industries we serve.",
+];
 
 function SectionLabel({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
@@ -62,7 +64,9 @@ export function CommercialPage() {
       <section className="commercial-projects">
         <div className="container-site">
           <ProjectCarousel />
-          <p className="text-intro commercial-intro">{intro}</p>
+          <div className="text-intro commercial-intro">
+            {intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
           <Link className="text-link commercial-see-projects-link" to="/portfolio?type=commercial">
             See projects <span aria-hidden="true">→</span>
           </Link>
@@ -110,9 +114,11 @@ export function CommercialPage() {
             <p>
               Working with us means partnering with a contractor who understands real estate
               investment first-hand. As developers ourselves, we recognize the unique financial
-              restrictions and incentives behind every project. We prioritize cost efficiency,
-              timely execution, and increasing property value without compromising construction
-              quality.
+              restrictions and incentives behind every project.
+            </p>
+            <p>
+              We prioritize cost efficiency, timely execution, and increasing property value
+              without compromising construction quality.
             </p>
           </div>
         </div>

@@ -19,6 +19,11 @@ function MaskIcon({ src, className = "" }: { src: string; className?: string }) 
 
 const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("Request the PDF portfolio")}`;
 
+function Paragraphs({ content }: { content: string | string[] }) {
+  const paragraphs = Array.isArray(content) ? content : [content];
+  return <>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>;
+}
+
 export function ProfessionalsPage() {
   const [howWeWork, higherStandard, portfolio] = professionals.sections;
 
@@ -35,7 +40,7 @@ export function ProfessionalsPage() {
             <h1>{professionals.hero.title}</h1>
           </div>
           <div className="professionals-hero-copy">
-            <p>{professionals.hero.description}</p>
+            <Paragraphs content={professionals.hero.description} />
             <a className="text-link" href={requestPortfolioHref}>
               {professionals.hero.portfolioLink} <span aria-hidden="true">↓</span>
             </a>
@@ -76,7 +81,7 @@ export function ProfessionalsPage() {
               </figure>
               <div className="professional-copy">
                 <h3>{howWeWork.title}</h3>
-                <p>{howWeWork.description}</p>
+                <Paragraphs content={howWeWork.description} />
                 <Link className="text-link" to="/contact#estimate">
                   {howWeWork.linkLabel} <MaskIcon src={arrowIcon} />
                 </Link>
@@ -95,7 +100,7 @@ export function ProfessionalsPage() {
               </figure>
               <div className="professional-copy">
                 <h3>{higherStandard.title}</h3>
-                <p>{higherStandard.description}</p>
+                <Paragraphs content={higherStandard.description} />
                 <a className="text-link" href="#portfolio">
                   {higherStandard.linkLabel} <MaskIcon src={arrowIcon} />
                 </a>
@@ -114,7 +119,7 @@ export function ProfessionalsPage() {
               </figure>
               <div className="professional-copy">
                 <h3>{portfolio.title}</h3>
-                <p>{portfolio.description}</p>
+                <Paragraphs content={portfolio.description} />
                 <a className="text-link" href={requestPortfolioHref}>
                   {portfolio.linkLabel} <span aria-hidden="true">↓</span>
                 </a>

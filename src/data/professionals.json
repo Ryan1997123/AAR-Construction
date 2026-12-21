@@ -2,7 +2,10 @@
   "hero": {
     "eyebrow": "Professionals",
     "title": "A Shared Vision for Excellence",
-    "description": "A trusted construction partner for architects, engineers, property managers, and real estate professionals. We intentionally build with technical expertise, thoughtful execution, and a collaborative approach in mind.",
+    "description": [
+      "A trusted construction partner for architects, engineers, property managers, and real estate professionals.",
+      "We intentionally build with technical expertise, thoughtful execution, and a collaborative approach in mind."
+    ],
     "portfolioLink": "Request the PDF portfolio"
   },
   "firmLogos": [
@@ -26,7 +29,10 @@
     },
     {
       "title": "Explore the Spaces We’ve Built",
-      "description": "From thoughtfully renovated interiors to ground-up developments, our portfolio reflects our expertise and the care we bring to every project. Discover how we transform architectural visions into beautifully executed spaces.",
+      "description": [
+        "From thoughtfully renovated interiors to ground-up developments, our portfolio reflects our expertise and the care we bring to every project.",
+        "Discover how we transform architectural visions into beautifully executed spaces."
+      ],
       "linkLabel": "Request the PDF portfolio"
     }
   ],

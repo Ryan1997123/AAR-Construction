@@ -121,7 +121,10 @@ export function ResidentialPage() {
                 <p>
                   At AAR Construction, we believe a home is more than just a place to live. It&apos;s
                   where families grow, memories are made, and life&apos;s most meaningful moments take
-                  place. Every home has its own story, and we take pride in helping homeowners create
+                  place.
+                </p>
+                <p>
+                  Every home has its own story, and we take pride in helping homeowners create
                   spaces that reflect their personalities, lifestyles, and aspirations. As a
                   family-owned company, we value building genuine relationships with our clients
                   through detailed communication, transparency, and mutual trust.

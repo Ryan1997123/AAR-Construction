@@ -22,8 +22,14 @@
     "href": "#contact"
   },
   "about": {
-    "lead": "AAR Construction is an established New York based construction firm operated by licensed individuals with extensive industry knowledge. Professionalism and a unique architectural background are at the forefront of our approach, enabling us to transform ambitious ideas into thoughtfully executed spaces.",
-    "description": "Our experience spans numerous ground up & modular single and multi family builds, commercial buildouts, as well as residential and commercial interior and exterior renovations. We manage every phase of the construction process, from DOB filings, to construction administration, and everything in between. Whether it’s residential, commercial, or institutional, at AAR Construction, we maintain an uncompromising commitment to quality and detail in order to bring the visions of homeowners and industry professionals to life.",
+    "lead": [
+      "AAR Construction is an established New York based construction firm operated by licensed individuals with extensive industry knowledge.",
+      "Professionalism and a unique architectural background are at the forefront of our approach, enabling us to transform ambitious ideas into thoughtfully executed spaces."
+    ],
+    "description": [
+      "Our experience spans numerous ground up & modular single and multi family builds, commercial buildouts, as well as residential and commercial interior and exterior renovations. We manage every phase of the construction process, from DOB filings, to construction administration, and everything in between.",
+      "Whether it’s residential, commercial, or institutional, at AAR Construction, we maintain an uncompromising commitment to quality and detail in order to bring the visions of homeowners and industry professionals to life."
+    ],
     "imageAlt": "Aerial view of White Plains, New York",
     "imageCaption": "White Plains, New York"
   },
