@@ -835,7 +835,7 @@ img { display: block; max-width: 100%; }
   .portfolio-projects { padding: 64px 0; }
   .portfolio-filter-row { align-items: flex-start; flex-direction: column; gap: 4px; }
   .portfolio-filter-group { max-width: 100%; gap: 8px; }
-  .filter-pill { min-height: 38px; padding: 10px 12px; font-size: 11px; }
+  .filter-pill { min-height: 44px; padding: 10px 12px; font-size: 11px; }
   .portfolio-project-count { font-size: 10px; line-height: 14px; }
   .portfolio-grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 28px; }
   .project-card__caption { margin-top: 16px; }
@@ -864,8 +864,7 @@ img { display: block; max-width: 100%; }
 }
 
 .residential-hero {
-  border-bottom: 1px solid var(--line-strong);
-  background: var(--paper);
+  background: var(--navy-900);
   text-align: center;
 }
 .residential-hero > .container-site { padding-top: 96px; padding-bottom: 88px; }
@@ -878,35 +877,35 @@ img { display: block; max-width: 100%; }
 }
 .section-label .eyebrow-mark { flex: 0 0 8px; margin: 0; }
 .section-label-dark { color: var(--navy-200); }
-.residential-hero .section-label { justify-content: center; }
+.residential-hero .section-label { justify-content: center; color: var(--navy-200); }
 .residential-hero h1 {
   max-width: 900px;
   margin: 28px auto 0;
-  color: var(--navy-900);
+  color: hsl(var(--background));
   font-size: 60px;
   font-weight: 600;
   line-height: 64px;
   letter-spacing: -.03em;
 }
 .residential-hero-aside {
-  max-width: 800px;
   margin: 24px auto 0;
   padding-top: 12px;
 }
 .residential-hero-aside p {
   margin: 0;
-  color: var(--ink-muted);
+  color: var(--navy-200);
   font-size: 20px;
   line-height: 30px;
 }
 .residential-hero-button { margin-top: 24px; }
+.residential-hero-button:focus-visible { outline-color: hsl(var(--background)); }
 
 .residential-homes { padding: 112px 0; background: hsl(var(--background)); }
 .section-head {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.section-head h2 {
+.section-head h2, .residential-process-copy > h2 {
   margin: 12px 0 0;
   color: var(--navy-900);
   font-size: 44px;
@@ -914,7 +913,6 @@ img { display: block; max-width: 100%; }
   line-height: 50px;
   letter-spacing: -.025em;
 }
-.residential-homes > .container-site > .section-head { margin-bottom: 48px; }
 .res-project-one-row {
   display: grid;
   grid-template-columns: minmax(0, 1.96fr) minmax(0, 1fr);
@@ -976,8 +974,9 @@ img { display: block; max-width: 100%; }
 .res-project-two-images {
   display: grid;
   height: 501px;
-  grid-template-columns: minmax(0, .91fr) minmax(0, 1fr) minmax(0, .91fr);
-  grid-template-areas: "before floor after";
+  grid-template-columns: minmax(0, 1fr) 40px 376px 40px minmax(0, 1fr);
+  grid-template-areas: "before first floor second after";
+  align-items: center;
   gap: 16px;
 }
 .res-project-two-images figure {
@@ -985,6 +984,7 @@ img { display: block; max-width: 100%; }
   height: 100%;
   overflow: hidden;
   margin: 0;
+  border-radius: 12px;
 }
 .res-project-two-images picture,
 .res-project-two-images img { display: block; width: 100%; height: 100%; }
@@ -997,21 +997,34 @@ img { display: block; max-width: 100%; }
 }
 .res-project-two-floor-plan img { object-fit: contain; }
 .res-project-two-after { grid-area: after; }
+.res-sequence-arrow {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--yellow-500);
+  background: var(--navy-900);
+}
+.res-sequence-arrow svg { width: 20px; height: 20px; }
+.res-sequence-arrow-first { grid-area: first; }
+.res-sequence-arrow-second { grid-area: second; }
+.res-sequence-arrow-down { display: none; grid-area: down; }
 .residential-projects-button { margin-top: 48px; }
 
 .residential-services {
-  padding: 112px 0;
+  padding: 72px 0;
   color: hsl(var(--background));
   background: var(--navy-900);
 }
 .residential-services .section-head { border-color: var(--navy-700); }
-.residential-services .section-head h2 { color: hsl(var(--background)); }
+.residential-services .section-head h2 { margin-top: 0; color: hsl(var(--background)); }
 .residential-service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 32px;
   row-gap: 48px;
-  margin-top: 56px;
+  margin-top: 40px;
 }
 .service-item {
   border-top: 1px solid var(--navy-700);
@@ -1070,7 +1083,7 @@ img { display: block; max-width: 100%; }
   justify-content: space-between;
   gap: 80px;
 }
-.residential-process-copy .section-head h2 { margin-top: 12px; }
+.residential-process-copy > h2 { margin: 0; }
 .residential-process-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1083,7 +1096,6 @@ img { display: block; max-width: 100%; }
 .process-step {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--line-strong);
   padding-top: 20px;
   gap: 12px;
 }
@@ -1131,12 +1143,30 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 
+@media (min-width: 1024px) {
+  .residential-hero-aside p { white-space: nowrap; }
+}
+
+@media (max-width: 1023px) {
+  .res-project-two-images {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 160px);
+    grid-template-areas: "before first floor" "down down down" "after after after";
+    gap: 12px;
+  }
+  .res-project-two-images figure { height: 216px; }
+  .res-project-two-images .res-project-two-after { height: auto; aspect-ratio: 350 / 467; }
+  .res-sequence-arrow { width: 28px; height: 28px; }
+  .res-sequence-arrow svg { width: 14px; height: 14px; }
+  .res-sequence-arrow-second { display: none; }
+  .res-sequence-arrow-down { display: grid; justify-self: center; }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .residential-hero h1 { font-size: 52px; line-height: 58px; }
   .res-project-one-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .res-project-story { padding: 24px; }
   .res-project-story p { font-size: 16px; }
-  .res-project-two-images { height: auto; aspect-ratio: 1200 / 501; gap: 12px; }
   .residential-craftsmanship { font-size: 36px; line-height: 42px; }
   .residential-coops-grid,
   .residential-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
@@ -1151,15 +1181,14 @@ img { display: block; max-width: 100%; }
     letter-spacing: -.025em;
   }
   .residential-hero-aside { margin-top: 24px; padding-top: 12px; }
-  .residential-hero-aside p { font-size: 18px; line-height: 27px; }
+  .residential-hero-aside p { font-size: 16px; line-height: 25px; }
   .residential-hero-button { width: 100%; }
   .residential-homes,
-  .residential-services,
   .residential-coops,
   .residential-process { padding: 64px 0; }
+  .residential-services { padding: 48px 0; }
   .section-head { padding-top: 16px; }
-  .section-head h2 { margin-top: 12px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
-  .residential-homes > .container-site > .section-head { margin-bottom: 32px; }
+  .section-head h2, .residential-process-copy > h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .res-project-one-row { display: flex; flex-direction: column; gap: 12px; }
   .res-project-one-photo { width: 100%; aspect-ratio: 350 / 233; }
   .res-project-story { padding: 20px; }
@@ -1169,16 +1198,6 @@ img { display: block; max-width: 100%; }
   .res-project-caption__details p { font-size: 10px; line-height: 16px; }
   .res-project-caption__link { flex-basis: calc(100% - 46px); align-self: flex-start; margin: 4px 0 0 46px; }
   .residential-craftsmanship { margin: 48px 0 32px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
-  .res-project-two-images {
-    height: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "after after" "before floor";
-    gap: 12px 8px;
-  }
-  .res-project-two-images figure { height: 216px; }
-  .res-project-two-images .res-project-two-after { height: auto; aspect-ratio: 350 / 467; }
-  .res-project-two-floor-plan { border: 1px solid var(--line); }
-  .res-project-two-floor-plan img { object-fit: contain; }
   .residential-projects-button { width: 100%; margin-top: 48px; }
   .residential-services .section-head h2 { font-size: 30px; line-height: 35px; }
   .residential-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
@@ -1192,7 +1211,6 @@ img { display: block; max-width: 100%; }
   .residential-coops-copy { gap: 16px; }
   .residential-coops-copy h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .residential-coops-copy > p:not(.section-label) { font-size: 17px; line-height: 25px; }
-  .residential-process-copy .section-head h2 { margin-top: 12px; }
   .residential-process-steps { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
   .process-step { padding-top: 20px; }
   .process-step h3 { font-size: 18px; line-height: 24px; }
@@ -1200,6 +1218,8 @@ img { display: block; max-width: 100%; }
   .residential-process-photo { width: 100%; aspect-ratio: 350 / 300; }
   .photo-tag { padding: 7px 9px; font-size: 9px; }
 }
+
+.residential-page > .estimate-cta--light { border-top: 1px solid var(--line); }
 
 .commercial-hero {
   color: hsl(var(--background));

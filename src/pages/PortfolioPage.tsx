@@ -38,7 +38,7 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <EstimateCta tone="light" button="Request an Estimate →" />
+      <EstimateCta variant="light" button="Request an Estimate →" />
     </main>
   );
 }

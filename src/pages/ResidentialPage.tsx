@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCaption } from "@/components/ProjectCaption";
 import livingRoom800Jpg from "@/assets/images/res-project-01-living-room-800.jpg";
@@ -23,19 +24,19 @@ import processMobileWebp from "@/assets/images/res-process-tuckahoe-mobile.webp"
 const services = [
   {
     name: "Kitchens",
-    description: "Complete Remodeling, Cabinets and Countertops, Backsplash Installs, Kitchen Islands and Appliances",
+    description: "Complete Remodeling, Cabinets and Countertops, Backsplash Installs, Kitchen Islands",
   },
   {
     name: "Bathrooms",
-    description: "Complete Remodeling, Walk-in Showers and Bathtubs, Wall and Floor Tiling, Vanities and Bathroom Fixtures",
+    description: "Complete Remodeling, Walk-in Showers and Bathtubs, Wall and Floor Tiling, Fixtures",
   },
   {
     name: "Flooring",
-    description: "Hardwood Installation and Finishing, Engineered Flooring, Vinyl Flooring, Tile Installation, Subfloor Repairs",
+    description: "Hardwood Installation and Finishing, Engineered Flooring, Vinyl Flooring, Tile Installation",
   },
   {
     name: "Interiors",
-    description: "Paint and Plaster, Skim Coat, Doors, Interior Framing, Drywall, Trim and Molding, Custom Millwork, Staircase Renovations",
+    description: "Paint and Plaster, Skim Coat, Doors, Interior Framing, Drywall, Trim and Molding, Millwork",
   },
   {
     name: "Exteriors",
@@ -43,7 +44,7 @@ const services = [
   },
   {
     name: "Landscaping",
-    description: "Driveways, Paving, Masonry Repairs, Patios, Walkways, Retaining Walls, Fencing, Outdoor Kitchens, Concrete Work",
+    description: "Driveways, Paving, Masonry Repairs, Patios, Walkways, Retaining Walls, Fencing, Concrete",
   },
 ];
 
@@ -66,9 +67,9 @@ const processSteps = [
   },
 ];
 
-function SectionLabel({ children, dark = false }: { children: string; dark?: boolean }) {
+function SectionLabel({ children }: { children: string }) {
   return (
-    <p className={`eyebrow section-label${dark ? " section-label-dark" : ""}`}>
+    <p className="eyebrow section-label">
       <span className="eyebrow-mark" />
       {children}
     </p>
@@ -93,10 +94,6 @@ export function ResidentialPage() {
 
       <section className="residential-homes">
         <div className="container-site">
-          <div className="section-head">
-            <SectionLabel>Our homes</SectionLabel>
-          </div>
-
           <article className="res-project-one">
             <div className="res-project-one-row">
               <figure className="res-project-one-photo">
@@ -155,6 +152,9 @@ export function ResidentialPage() {
                   />
                 </picture>
               </figure>
+              <span className="res-sequence-arrow res-sequence-arrow-first" aria-hidden="true">
+                <ArrowRight strokeWidth={2} />
+              </span>
               <figure className="res-project-two-floor-plan">
                 <picture>
                   <source srcSet={floorPlanWebp} type="image/webp" />
@@ -167,6 +167,12 @@ export function ResidentialPage() {
                   />
                 </picture>
               </figure>
+              <span className="res-sequence-arrow res-sequence-arrow-second" aria-hidden="true">
+                <ArrowRight strokeWidth={2} />
+              </span>
+              <span className="res-sequence-arrow res-sequence-arrow-down" aria-hidden="true">
+                <ArrowDown strokeWidth={2} />
+              </span>
               <figure className="res-project-two-after">
                 <picture>
                   <source srcSet={projectAfterWebp} type="image/webp" />
@@ -192,7 +198,6 @@ export function ResidentialPage() {
       <section className="residential-services">
         <div className="container-site">
           <div className="section-head">
-            <SectionLabel dark>Services</SectionLabel>
             <h2>Our Services</h2>
           </div>
           <div className="residential-service-grid">
@@ -224,7 +229,6 @@ export function ResidentialPage() {
             </picture>
           </figure>
           <div className="residential-coops-copy">
-            <SectionLabel>Co-ops and condos</SectionLabel>
             <h2>Co-ops and condos, handled</h2>
             <p>Board approvals, alteration agreements and building rules are part of the plan from day one.</p>
             <Link className="text-link" to="/contact#estimate">
@@ -237,10 +241,7 @@ export function ResidentialPage() {
       <section className="residential-process">
         <div className="container-site residential-process-grid">
           <div className="residential-process-copy">
-            <div className="section-head">
-              <SectionLabel>Process</SectionLabel>
-              <h2>Our Process</h2>
-            </div>
+            <h2>Our Process</h2>
             <ol className="residential-process-steps">
               {processSteps.map((step, index) => (
                 <li className="process-step" key={step.title}>
@@ -269,7 +270,7 @@ export function ResidentialPage() {
         </div>
       </section>
 
-      <EstimateCta />
+      <EstimateCta variant="light" button="Request an Estimate →" />
     </main>
   );
 }
