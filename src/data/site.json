@@ -1,7 +1,4 @@
 {
-  "utility": {
-    "label": "General contractor · NYC, Yonkers + Westchester"
-  },
   "navigation": [
     { "label": "Residential", "href": "/residential" },
     { "label": "Commercial", "href": "/commercial" },
@@ -12,8 +9,7 @@
   ],
   "hero": {
     "eyebrow": "General contractor · NYC, Yonkers + Westchester",
-    "title": "Premier Residential and Commercial Contractor Serving NYC, Yonkers, and Westchester County",
-    "description": "Where Architectural Vision and Quality Construction Meet"
+    "title": "Excellence in Every Build"
   },
   "featuredProject": {
     "title": "Tuckahoe, New York",

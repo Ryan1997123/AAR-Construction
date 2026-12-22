@@ -2,8 +2,12 @@ import { Link } from "react-router-dom";
 import site from "@/data/site.json";
 import logo from "@/assets/logos/aar-logo-white.webp";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
-import aiaLogo from "@/assets/logos/aia-member.webp";
+import aiaLogo from "@/assets/logos/aia-member.svg";
 import saraLogo from "@/assets/logos/sara.webp";
+import saraFallback from "@/assets/logos/sara.png";
+import chamberLogo from "@/assets/logos/eastchester-tuckahoe-chamber.png";
+import epaLogo from "@/assets/logos/epa-lead-safe.webp";
+import epaFallback from "@/assets/logos/epa-lead-safe.png";
 import facebookIcon from "@/assets/icons/facebook.svg";
 import googleIcon from "@/assets/icons/google.svg";
 import instagramIcon from "@/assets/icons/instagram.svg";
@@ -18,9 +22,11 @@ const socialIcons = {
 } as const;
 
 const membershipLogos = {
-  "aia-member": aiaLogo,
-  sara: saraLogo,
-};
+  "aia-member.svg": { src: aiaLogo },
+  sara: { src: saraFallback, webp: saraLogo },
+  "eastchester-tuckahoe-chamber.png": { src: chamberLogo },
+  "epa-lead-safe": { src: epaFallback, webp: epaLogo },
+} as const;
 const audienceLinks: Record<string, string> = SITE.audienceLinks;
 
 function getAudienceHref(title: string) {
@@ -35,10 +41,10 @@ export function Footer({
   showAudienceLinks?: boolean;
 }) {
   return (
-    <footer className={`site-footer${showAudienceLinks ? "" : " site-footer-compact"}`} id="contact">
-      <div className="site-container">
-        {showAudienceLinks && (
-          <section className="who-we-build" id="who-we-build-for">
+    <>
+      {showAudienceLinks && (
+        <section className="who-we-build" id="who-we-build-for">
+          <div className="site-container">
             <div className="section-rule">
               <p className="eyebrow"><span className="eyebrow-mark" /> Who we build for</p>
               <h2>Who we build for</h2>
@@ -56,9 +62,11 @@ export function Footer({
                 </article>
               ))}
             </div>
-          </section>
-        )}
-
+          </div>
+        </section>
+      )}
+      <footer className={`site-footer${showAudienceLinks ? " site-footer-home" : " site-footer-compact"}`} id="contact">
+        <div className="site-container">
         <div className="footer-main">
           <div className="footer-brand-column">
             <Link className="footer-logo" to="/" aria-label="AAR Construction home">
@@ -103,26 +111,24 @@ export function Footer({
           </section>
 
           <section className="footer-memberships">
-            <p className="eyebrow footer-label">Memberships</p>
+            <p className="eyebrow footer-label">Proud to be a part of</p>
             <div className="membership-logos">
               {SITE.memberships.map((membership) => {
-                const badge = membership.logo
-                  ? <img src={membershipLogos[membership.logo]} alt={membership.name} width="84" height="29" />
-                  : <span className="nhca-logo" aria-label={membership.name}>{membership.name}</span>;
-
-                return membership.href
-                  ? (
-                    <a
-                      href={membership.href}
-                      key={membership.name}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${membership.name} (opens in a new tab)`}
-                    >
-                      {badge}
-                    </a>
-                  )
-                  : <span key={membership.name}>{badge}</span>;
+                const logo = membershipLogos[membership.logo];
+                return (
+                  <a
+                    href={membership.href}
+                    key={membership.name}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${membership.name} (opens in a new tab)`}
+                  >
+                    <picture>
+                      {"webp" in logo && <source type="image/webp" srcSet={logo.webp} />}
+                      <img src={logo.src} alt={membership.name} width="130" height="40" loading="lazy" />
+                    </picture>
+                  </a>
+                );
               })}
             </div>
           </section>
@@ -132,7 +138,8 @@ export function Footer({
           <span>© {new Date().getFullYear()} AAR Construction Corp.</span>
           <span>{site.footer.locationLine}</span>
         </div>
-      </div>
-    </footer>
+        </div>
+      </footer>
+    </>
   );
 }

@@ -20,20 +20,13 @@ function getProjectImages(project: Project) {
   return { webp, jpg };
 }
 
-export function ProjectCard({
-  project,
-  hiddenOnMobile = false,
-}: {
-  project: Project;
-  hiddenOnMobile?: boolean;
-}) {
+export function ProjectCard({ project }: { project: Project }) {
   const { webp, jpg } = getProjectImages(project);
 
   return (
     <Link
       className="project-card"
       to={`/portfolio/${project.slug}`}
-      data-mobile-hidden={hiddenOnMobile ? "true" : undefined}
     >
       <span className="project-card__image">
         <picture>

@@ -8,14 +8,6 @@
     ],
     "portfolioLink": "Request the PDF portfolio"
   },
-  "firmLogos": [
-    { "name": "Firm logo placeholder 1" },
-    { "name": "Firm logo placeholder 2" },
-    { "name": "Firm logo placeholder 3" },
-    { "name": "Firm logo placeholder 4" },
-    { "name": "Firm logo placeholder 5" },
-    { "name": "Firm logo placeholder 6" }
-  ],
   "sections": [
     {
       "title": "How we Work With Professionals",
@@ -34,26 +26,6 @@
         "Discover how we transform architectural visions into beautifully executed spaces."
       ],
       "linkLabel": "Request the PDF portfolio"
-    }
-  ],
-  "testimonials": [
-    {
-      "firm": "D.C. Ranieri Insurance Agency",
-      "quote": "Very responsive and listens to your concerns. Work is excellent.",
-      "byline": "Paul Ranieri · Google Review, 5 stars",
-      "placeholder": false
-    },
-    {
-      "firm": "[TODO: Firm name]",
-      "quote": "[TODO: Google review]",
-      "byline": "[TODO: Name] · Google Review",
-      "placeholder": true
-    },
-    {
-      "firm": "[TODO: Firm name]",
-      "quote": "[TODO: Google review]",
-      "byline": "[TODO: Name] · Google Review",
-      "placeholder": true
     }
   ],
   "testimonialsTitle": "Professionals Who Build With AAR",

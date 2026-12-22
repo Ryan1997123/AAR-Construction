@@ -1,9 +1,11 @@
 import professionals from "@/data/professionals.json";
+import { testimonials, type Testimonial } from "@/data/testimonials";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import downloadIcon from "@/assets/icons/file-download.svg";
-import howWeWorkImage from "@/assets/professionals/pro-how-we-work.webp";
+import howWeWorkImage from "@/assets/images/pro-how-we-work.webp";
+import howWeWorkFallback from "@/assets/images/pro-how-we-work.jpg";
 import higherStandardImage from "@/assets/professionals/pro-higher-standard.webp";
 import portfolioCover from "@/assets/professionals/pdf-portfolio-cover-placeholder.webp";
 
@@ -22,6 +24,30 @@ const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("R
 function Paragraphs({ content }: { content: string | string[] }) {
   const paragraphs = Array.isArray(content) ? content : [content];
   return <>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>;
+}
+
+function TestimonialCard({ firm, quote, reviewer }: Testimonial) {
+  return (
+    <figure className="testimonial-card">
+      <div className="testimonial-card-top">
+        <div className="testimonial-card-rating">
+          <span className="testimonial-card-mark" aria-hidden="true" />
+          <span className="testimonial-stars" role="img" aria-label="5 out of 5 stars">
+            {[0, 1, 2, 3, 4].map((star) => (
+              <svg key={star} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="currentColor" d="m12 2 3.09 6.26 6.91 1-5 4.88 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.26l6.91-1L12 2Z" />
+              </svg>
+            ))}
+          </span>
+        </div>
+        <blockquote>{quote ? `“${quote}”` : "Rated AAR five stars on Google."}</blockquote>
+      </div>
+      <figcaption>
+        <h3>{firm}</h3>
+        <p className="eyebrow">{reviewer}</p>
+      </figcaption>
+    </figure>
+  );
 }
 
 export function ProfessionalsPage() {
@@ -48,36 +74,50 @@ export function ProfessionalsPage() {
         </div>
       </section>
 
-      <section className="firm-logos" aria-label="Firms we've worked with">
+      <section className="professional-testimonials" id="firms" aria-labelledby="professional-testimonials-title">
         <div className="site-container">
-          <p className="eyebrow">Firms we&apos;ve worked with</p>
-          <div className="firm-logo-grid">
-            {professionals.firmLogos.map((firm) => (
-              <div className="firm-logo-placeholder" key={firm.name} aria-label={`TODO: ${firm.name}`}>
-                [TODO: Firm logo]
-              </div>
-            ))}
+          <div className="section-rule">
+            <p className="eyebrow"><span className="eyebrow-mark" />Testimonials</p>
+            <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
           </div>
+          <ul className="testimonial-grid">
+            {testimonials.map((testimonial) => (
+              <li key={testimonial.firm}>
+                <TestimonialCard {...testimonial} />
+              </li>
+            ))}
+          </ul>
+          <a
+            className="text-link google-reviews-link"
+            href={professionals.googleReviewsSearch}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Read what professionals say on Google (opens in a new tab)"
+          >
+            Read what professionals say on Google <MaskIcon src={arrowIcon} />
+          </a>
         </div>
       </section>
 
       <section className="build-confidence" aria-labelledby="build-confidence-title">
         <div className="site-container">
-          <div className="section-rule professionals-section-heading">
-            <p className="eyebrow"><span className="eyebrow-mark" />Why professionals choose AAR</p>
+          <div className="professionals-section-heading">
             <h2 id="build-confidence-title">Build with confidence</h2>
           </div>
 
           <div className="professional-rows">
             <article className="professional-row professional-row-how">
               <figure className="professional-photo">
-                <img
-                  src={howWeWorkImage}
-                  alt="Bright renovated living room with fireplace and custom interior details"
-                  width="822"
-                  height="630"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet={howWeWorkImage} type="image/webp" />
+                  <img
+                    src={howWeWorkFallback}
+                    alt="AAR crew framing a new opening during a renovation in Sleepy Hollow, New York"
+                    width="765"
+                    height="586"
+                    loading="lazy"
+                  />
+                </picture>
               </figure>
               <div className="professional-copy">
                 <h3>{howWeWork.title}</h3>
@@ -126,37 +166,6 @@ export function ProfessionalsPage() {
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section className="professional-testimonials" aria-labelledby="professional-testimonials-title">
-        <div className="site-container">
-          <div className="section-rule">
-            <p className="eyebrow"><span className="eyebrow-mark" />Testimonials</p>
-            <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
-          </div>
-          <div className="testimonial-grid">
-            {professionals.testimonials.map((testimonial) => (
-              <article
-                className={`testimonial-card${testimonial.placeholder ? " testimonial-placeholder" : ""}`}
-                key={testimonial.firm}
-              >
-                {testimonial.placeholder && <span className="todo-badge">TODO</span>}
-                <h3>{testimonial.firm}</h3>
-                <blockquote>“{testimonial.quote}”</blockquote>
-                <p className="eyebrow">{testimonial.byline}</p>
-              </article>
-            ))}
-          </div>
-          <a
-            className="text-link google-reviews-link"
-            href={professionals.googleReviewsSearch}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="TODO: replace this search link with AAR Construction's official Google Reviews URL"
-          >
-            Read what professionals say on Google <MaskIcon src={arrowIcon} />
-          </a>
         </div>
       </section>
 

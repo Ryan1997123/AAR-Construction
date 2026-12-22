@@ -21,7 +21,7 @@ export function PdfDownloadCard() {
         <div className="pdf-download-card__copy">
           <p className="eyebrow">Portfolio <span aria-hidden="true">·</span> PDF</p>
           <h2>Download the full portfolio</h2>
-          <p>Every AAR residential project in one PDF, easy to save and share.</p>
+          <p>Our portfolio in one PDF, easy to save and share.</p>
         </div>
         <Button asChild>
           <a href={portfolioPdfHref} download>

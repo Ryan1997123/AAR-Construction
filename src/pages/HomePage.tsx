@@ -43,7 +43,6 @@ export function HomePage() {
         <div className="site-container hero-content">
           <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" />{site.hero.eyebrow}</p>
           <h1 className="hero-title">{site.hero.title}</h1>
-          <p className="hero-description">{site.hero.description}</p>
         </div>
       </section>
 

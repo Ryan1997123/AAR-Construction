@@ -25,9 +25,10 @@ export const SITE = {
     { name: "Google", icon: "google", href: "https://google.com/maps/place//data=!4m3!3m2!1s0x65f319565d6d9ff3:0x6a8795ead39d9dd3!12e1?source=g.page.m.ia._&laa=nmx-review-solicitation-ia2" },
   ],
   memberships: [
-    { name: "AIA", logo: "aia-member", href: "https://www.aia.org" },
-    { name: "SARA", logo: "sara", href: "https://www.sara-national.org" },
-    { name: "NHCA", logo: null, href: null },
+    { name: "AIA Member", logo: "aia-member.svg", href: "https://www.aia.org" },
+    { name: "Society of American Registered Architects (SARA)", logo: "sara", href: "https://www.sara-national.org" },
+    { name: "Eastchester-Tuckahoe Chamber of Commerce", logo: "eastchester-tuckahoe-chamber.png", href: "https://www.etcoc.com" },
+    { name: "EPA Lead-Safe Certified Firm NAT-F230915-2", logo: "epa-lead-safe", href: "https://www.epa.gov/lead/renovation-repair-and-painting-rrp-program-consumers" },
   ],
   audienceLinks: {
     Residential: "/residential",

@@ -97,16 +97,6 @@ export function SiteHeader() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header-shell">
-        <div className="utility-bar">
-          <div className="utility-content eyebrow">
-            <span>{site.utility.label}</span>
-            <div className="utility-contact">
-              <a href={SITE.phone.href}>{SITE.phone.display}</a>
-              <span aria-hidden="true">·</span>
-              <a href={SITE.email.href}>{SITE.email.display}</a>
-            </div>
-          </div>
-        </div>
         <div className="site-header">
           <div className="header-content">
             <Link className="header-logo" to="/" aria-label="AAR Construction home">
@@ -136,11 +126,14 @@ export function SiteHeader() {
                 )
               ))}
             </nav>
-            <Button asChild className="inquiry-button btn-primary">
-              <Link to="/contact">
-                Inquiries <span className="button-arrow" aria-hidden="true">→</span>
-              </Link>
-            </Button>
+            <div className="header-actions">
+              <a className="header-phone" href={SITE.phone.href}>{SITE.phone.display}</a>
+              <Button asChild className="inquiry-button btn-primary">
+                <Link to="/contact">
+                  Inquiries <span className="button-arrow" aria-hidden="true">→</span>
+                </Link>
+              </Button>
+            </div>
             <button
               ref={menuToggleRef}
               className="mobile-menu-toggle"
