@@ -1,5 +1,7 @@
 import professionals from "@/data/professionals.json";
-import { testimonials, type Testimonial } from "@/data/testimonials";
+import { testimonials } from "@/data/testimonials";
+import { GoogleReviewCard } from "@/components/GoogleReviewCard";
+import { LiveGoogleReviews } from "@/components/LiveGoogleReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
@@ -24,30 +26,6 @@ const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("R
 function Paragraphs({ content }: { content: string | string[] }) {
   const paragraphs = Array.isArray(content) ? content : [content];
   return <>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>;
-}
-
-function TestimonialCard({ firm, quote, reviewer }: Testimonial) {
-  return (
-    <figure className="testimonial-card">
-      <div className="testimonial-card-top">
-        <div className="testimonial-card-rating">
-          <span className="testimonial-card-mark" aria-hidden="true" />
-          <span className="testimonial-stars" role="img" aria-label="5 out of 5 stars">
-            {[0, 1, 2, 3, 4].map((star) => (
-              <svg key={star} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                <path fill="currentColor" d="m12 2 3.09 6.26 6.91 1-5 4.88 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.26l6.91-1L12 2Z" />
-              </svg>
-            ))}
-          </span>
-        </div>
-        <blockquote>{quote ? `“${quote}”` : "Rated AAR five stars on Google."}</blockquote>
-      </div>
-      <figcaption>
-        <h3>{firm}</h3>
-        <p className="eyebrow">{reviewer}</p>
-      </figcaption>
-    </figure>
-  );
 }
 
 export function ProfessionalsPage() {
@@ -83,7 +61,13 @@ export function ProfessionalsPage() {
           <ul className="testimonial-grid">
             {testimonials.map((testimonial) => (
               <li key={testimonial.firm}>
-                <TestimonialCard {...testimonial} />
+                <GoogleReviewCard
+                  name={testimonial.reviewer}
+                  detail={testimonial.firm}
+                  rating={5}
+                  source="Google review"
+                  text={testimonial.quote ?? "Rated AAR five stars on Google."}
+                />
               </li>
             ))}
           </ul>
@@ -96,6 +80,7 @@ export function ProfessionalsPage() {
           >
             Read what professionals say on Google <MaskIcon src={arrowIcon} />
           </a>
+          <LiveGoogleReviews />
         </div>
       </section>
 
