@@ -15,14 +15,10 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <section className="portfolio-projects" aria-label="Portfolio projects">
+      <section className="portfolio-projects" aria-labelledby="portfolio-projects-heading">
         <div className="site-container">
-          <div className="portfolio-filter-row">
-            <div className="portfolio-filter-group" role="group" aria-label="Filter projects">
-              <button className="filter-pill" type="button" aria-pressed="true">
-                All projects
-              </button>
-            </div>
+          <div className="portfolio-projects-header">
+            <h2 id="portfolio-projects-heading">All Projects</h2>
             <p className="eyebrow portfolio-project-count">
               {projectData.length} {projectData.length === 1 ? "project" : "projects"}
             </p>

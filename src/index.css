@@ -627,36 +627,19 @@ img { display: block; max-width: 100%; }
   letter-spacing: -.035em;
 }
 .portfolio-projects { padding: 112px 0; background: hsl(var(--background)); }
-.portfolio-filter-row {
+.portfolio-projects-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
 }
-.portfolio-filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter-pill {
-  min-height: 42px;
-  padding: 12px 20px;
-  border: 1px solid var(--line-strong);
+.portfolio-projects-header h2 {
+  margin: 0;
   color: var(--navy-900);
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.filter-pill[aria-pressed="true"] {
-  border-color: var(--navy-900);
-  color: hsl(var(--background));
-  background: var(--navy-900);
-}
-.filter-pill:focus-visible {
-  outline: 2px solid var(--navy-900);
-  outline-offset: 4px;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 50px;
+  letter-spacing: -.025em;
 }
 .portfolio-project-count { margin: 0; color: var(--ink-muted); }
 .portfolio-grid {
@@ -833,9 +816,8 @@ img { display: block; max-width: 100%; }
   .portfolio-hero-row { margin-top: 24px; }
   .portfolio-hero h1 { font-size: 42px; line-height: 46px; letter-spacing: -.03em; }
   .portfolio-projects { padding: 64px 0; }
-  .portfolio-filter-row { align-items: flex-start; flex-direction: column; gap: 4px; }
-  .portfolio-filter-group { max-width: 100%; gap: 8px; }
-  .filter-pill { min-height: 44px; padding: 10px 12px; font-size: 11px; }
+  .portfolio-projects-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .portfolio-projects-header h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .portfolio-project-count { font-size: 10px; line-height: 14px; }
   .portfolio-grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 28px; }
   .project-card__caption { margin-top: 16px; }
