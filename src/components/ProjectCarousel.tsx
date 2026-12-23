@@ -39,6 +39,7 @@ function ProjectPhoto({
         width={photo.width}
         height={photo.height}
         loading={active ? "eager" : "lazy"}
+        draggable={false}
       />
     </picture>
   );
