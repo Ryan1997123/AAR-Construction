@@ -1,7 +1,6 @@
 import professionals from "@/data/professionals.json";
 import { testimonials } from "@/data/testimonials";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
-import { LiveGoogleReviews } from "@/components/LiveGoogleReviews";
 import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
@@ -86,7 +85,11 @@ export function ProfessionalsPage() {
           >
             Read what professionals say on Google <MaskIcon src={arrowIcon} />
           </a>
-          <LiveGoogleReviews live={live} />
+          {live?.showBranding && (
+            <p className="live-google-reviews__attributions">
+              Powered by <a href="https://featurable.com" target="_blank" rel="noopener noreferrer">Featurable</a>
+            </p>
+          )}
         </div>
       </section>
 
