@@ -76,7 +76,7 @@ export function ProjectDetailPage() {
 
   return (
     <main id="main-content" className="project-detail">
-      <section className={`project-detail-title-band${commercial ? " project-detail-title-band--commercial" : ""}`}>
+      <section className="project-detail-title-band">
         <div className="container-site">
           <p className="eyebrow project-detail-eyebrow"><span className="eyebrow-mark" />Portfolio / {commercial ? "Commercial" : "Residential"}</p>
           <div className="project-detail-title-row">
@@ -140,7 +140,7 @@ export function ProjectDetailPage() {
         </nav>
       </div>
 
-      <section className="project-detail-cta">
+      <section className={`project-detail-cta${commercial ? " project-detail-cta--commercial" : ""}`}>
         <div className="container-site project-detail-cta-inner">
           <div>
             <h2>{commercial ? "Planning a Commercial Project?" : "Ready to Start Your Project?"}</h2>

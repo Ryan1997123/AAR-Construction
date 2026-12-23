@@ -607,7 +607,7 @@
     "slug": "white-plains-ground-up-modular",
     "category": "commercial",
     "title": "White Plains, New York",
-    "subtitle": "Ground-up modular home built as an investment property.",
+    "subtitle": "Ground-up Modular Home",
     "stats": [
       {
         "label": "Months, start to finish",
@@ -647,10 +647,6 @@
       {
         "label": "Schedule",
         "value": "Under 6 months"
-      },
-      {
-        "label": "Completed",
-        "value": "2022"
       }
     ],
     "galleryCaption": "Gallery · Bedroom, kitchen, living spaces, bath",
@@ -713,7 +709,7 @@
     "slug": "riverdale-senior-center-rooftop-terrace",
     "category": "commercial",
     "title": "Riverdale, New York",
-    "subtitle": "Rooftop terrace renovation for a senior community center.",
+    "subtitle": "Senior Center Rooftop Terrace",
     "stats": [
       {
         "label": "Days the center closed",
@@ -749,10 +745,6 @@
       {
         "label": "Schedule",
         "value": "2 weeks"
-      },
-      {
-        "label": "Completed",
-        "value": "2025"
       }
     ],
     "galleryCaption": "Gallery · Roof terrace, entrance, dining room, kitchen",
@@ -815,7 +807,7 @@
     "slug": "riverdale-school-general-remodeling",
     "category": "commercial",
     "title": "Riverdale, New York",
-    "subtitle": "General remodeling for an elementary school.",
+    "subtitle": "School General Remodeling",
     "stats": [
       {
         "label": "Days the school closed",
@@ -851,10 +843,6 @@
       {
         "label": "Schedule",
         "value": "5 weeks"
-      },
-      {
-        "label": "Completed",
-        "value": "2026"
       }
     ],
     "galleryCaption": "Gallery · Classrooms, playground, office, storage",
@@ -917,12 +905,8 @@
     "slug": "bronxville-office-renovation",
     "category": "commercial",
     "title": "Bronxville, New York",
-    "subtitle": "Office workspace renovation.",
+    "subtitle": "Office Renovation",
     "stats": [
-      {
-        "label": "Days the office closed",
-        "value": "0"
-      },
       {
         "label": "Weeks, start to finish",
         "value": "2"
@@ -930,6 +914,10 @@
       {
         "label": "Sq ft renovated",
         "value": "1,100"
+      },
+      {
+        "label": "Days the office closed",
+        "value": "0"
       }
     ],
     "story": [
@@ -952,10 +940,6 @@
       {
         "label": "Schedule",
         "value": "2 weeks"
-      },
-      {
-        "label": "Completed",
-        "value": "2026"
       }
     ],
     "galleryCaption": "Gallery · Offices, lounge, workstations, conference room",

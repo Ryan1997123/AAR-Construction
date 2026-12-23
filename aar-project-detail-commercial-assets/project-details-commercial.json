@@ -1,0 +1,397 @@
+[
+  {
+    "slug": "white-plains-ground-up-modular",
+    "category": "commercial",
+    "title": "White Plains, New York",
+    "subtitle": "Ground-up Modular Home",
+    "stats": [
+      {
+        "label": "Months, start to finish",
+        "value": "<6"
+      },
+      {
+        "label": "Sq ft built",
+        "value": "~2,200"
+      },
+      {
+        "label": "Bedrooms",
+        "value": "4"
+      },
+      {
+        "label": "Bathrooms",
+        "value": "3.5"
+      }
+    ],
+    "story": [
+      "Developed for a client with the intention of bringing a new residence to market, this project introduced AAR Construction to the distinct opportunities and technical demands of modular residential construction. Bringing our perspective as both builders and investors, we approached the development with a comprehensive understanding of construction costs, project coordination, and the financial considerations associated with building a home for resale.",
+      "While the primary residential modules were manufactured off-site, our team prepared the property for their arrival, establishing the foundation and entirely new utility infrastructure. The integration of factory-built components with site-built construction required precise coordination, particularly in aligning structural connections, electrical systems, and plumbing installations. Following the placement of the modules, we completed the remaining structural, interior, and exterior construction, including an expansive two-story outdoor deck.",
+      "From the initial site preparation to the final details, AAR Construction oversaw the on-site construction process, delivering a completed residence in less than six months. The project showcases our adaptability across construction methodologies and our ability to integrate alternative building systems without compromising architectural quality, functionality, or craftsmanship."
+    ],
+    "specs": [
+      {
+        "label": "Location",
+        "value": "White Plains, New York"
+      },
+      {
+        "label": "Type",
+        "value": "Commercial · Ground-up Modular Home"
+      },
+      {
+        "label": "Size",
+        "value": "~2,200 sq ft · 4 bed, 3.5 bath"
+      },
+      {
+        "label": "Schedule",
+        "value": "Under 6 months"
+      }
+    ],
+    "galleryCaption": "Gallery · Bedroom, kitchen, living spaces, bath",
+    "imageFolder": "08-white-plains-ground-up-modular",
+    "images": [
+      {
+        "file": "1",
+        "alt": "New two-story modular home with garage and covered porch",
+        "width": 1920,
+        "height": 1440,
+        "smallWidth": 700
+      },
+      {
+        "file": "2",
+        "alt": "Bedroom with upholstered bed and teal accents",
+        "width": 1563,
+        "height": 1040,
+        "smallWidth": 781
+      },
+      {
+        "file": "3",
+        "alt": "Open kitchen, dining and living area with green velvet chairs",
+        "width": 1563,
+        "height": 1040,
+        "smallWidth": 781
+      },
+      {
+        "file": "4",
+        "alt": "Kitchen with gray cabinets, white stone counters and range hood",
+        "width": 1920,
+        "height": 1278,
+        "smallWidth": 781
+      },
+      {
+        "file": "5",
+        "alt": "Front sitting room with round mirror and entry door",
+        "width": 1142,
+        "height": 760,
+        "smallWidth": 781
+      },
+      {
+        "file": "6",
+        "alt": "Living room with gray sofa and stairs",
+        "width": 1142,
+        "height": 760,
+        "smallWidth": 781
+      },
+      {
+        "file": "7",
+        "alt": "Bathroom with marble-look tile and stone vanity",
+        "width": 1142,
+        "height": 760,
+        "smallWidth": 781
+      }
+    ],
+    "previousSlug": "bronxville-office-renovation",
+    "nextSlug": "riverdale-senior-center-rooftop-terrace"
+  },
+  {
+    "slug": "riverdale-senior-center-rooftop-terrace",
+    "category": "commercial",
+    "title": "Riverdale, New York",
+    "subtitle": "Senior Center Rooftop Terrace",
+    "stats": [
+      {
+        "label": "Days the center closed",
+        "value": "0"
+      },
+      {
+        "label": "Weeks, start to finish",
+        "value": "2"
+      },
+      {
+        "label": "Sq ft of roof terrace",
+        "value": "7,000"
+      }
+    ],
+    "story": [
+      "AAR Construction was approached by Riverdale Senior Services to develop a solution for an expansive rooftop terrace that had remained in a state of disrepair for approximately a decade. Understanding the importance of this outdoor environment to the organization's senior community, we approached the project with an emphasis on safety, accessibility, durability, and the creation of a welcoming recreational space.",
+      "Working alongside the organization, we evaluated several surfacing alternatives, including conventional concrete pavers and artificial turf. Ultimately, we identified rubber rooftop pavers as the most suitable solution for the intended use of the terrace. This less conventional material offered a balance of impact absorption, visual appeal, and practical functionality, addressing the particular needs of the senior population that would occupy the space.",
+      "Beyond the technical accomplishments of the renovation, this project carried a deeper significance for our team. Restoring a previously neglected space into an inviting environment where seniors could gather, socialize, and enjoy the outdoors reinforced our belief that construction can serve a purpose beyond the built environment. It was an opportunity to contribute meaningfully to the community and improve the everyday experiences of those who visit."
+    ],
+    "specs": [
+      {
+        "label": "Location",
+        "value": "Riverdale, Bronx, New York"
+      },
+      {
+        "label": "Type",
+        "value": "Commercial · Senior Center Rooftop Terrace"
+      },
+      {
+        "label": "Size",
+        "value": "7,000 sq ft terrace"
+      },
+      {
+        "label": "Schedule",
+        "value": "2 weeks"
+      }
+    ],
+    "galleryCaption": "Gallery · Roof terrace, entrance, dining room, kitchen",
+    "imageFolder": "09-riverdale-senior-center-rooftop",
+    "images": [
+      {
+        "file": "1",
+        "alt": "Rooftop terrace with gray and white striped rubber pavers",
+        "width": 1920,
+        "height": 1446,
+        "smallWidth": 700
+      },
+      {
+        "file": "2",
+        "alt": "Rooftop terrace with planters and benches",
+        "width": 1381,
+        "height": 1040,
+        "smallWidth": 700
+      },
+      {
+        "file": "3",
+        "alt": "Entrance to Riverdale Senior Services under a black RSS canopy",
+        "width": 1103,
+        "height": 1426,
+        "smallWidth": 700
+      },
+      {
+        "file": "4",
+        "alt": "Rooftop terrace with green benches, planters and city view",
+        "width": 1920,
+        "height": 1446,
+        "smallWidth": 700
+      },
+      {
+        "file": "5",
+        "alt": "Dining room set with tables and chairs",
+        "width": 842,
+        "height": 760,
+        "smallWidth": 700
+      },
+      {
+        "file": "6",
+        "alt": "Rooftop terrace seating with open sky",
+        "width": 1009,
+        "height": 760,
+        "smallWidth": 700
+      },
+      {
+        "file": "7",
+        "alt": "Commercial kitchen with stainless prep tables and refrigerators",
+        "width": 778,
+        "height": 965,
+        "smallWidth": 700
+      }
+    ],
+    "previousSlug": "white-plains-ground-up-modular",
+    "nextSlug": "riverdale-school-general-remodeling"
+  },
+  {
+    "slug": "riverdale-school-general-remodeling",
+    "category": "commercial",
+    "title": "Riverdale, New York",
+    "subtitle": "School General Remodeling",
+    "stats": [
+      {
+        "label": "Days the school closed",
+        "value": "0"
+      },
+      {
+        "label": "Weeks, start to finish",
+        "value": "5"
+      },
+      {
+        "label": "Sq ft remodeled",
+        "value": "10,000"
+      }
+    ],
+    "story": [
+      "AAR Construction was approached by the administration of Kinneret Day School with the objective of revitalizing an aging educational facility and maintaining the quality of its learning environments. Recognizing the school's commitment to providing its students with a welcoming and well-maintained setting, we approached the project with an understanding of the unique responsibilities associated with construction within educational institutions.",
+      "Our work focused on renewing the existing facility while respecting its operational needs and educational purpose. Through attentive craftsmanship and a considered approach to facility improvements, we sought to enhance the appearance, functionality, and longevity of spaces that serve students, educators, and staff every day.",
+      "Working within an educational environment was particularly meaningful to our team. The spaces we help construct and maintain today will influence the experiences of tomorrow's generations. This project reflects our commitment to supporting institutions that invest in their communities and our belief that thoughtfully maintained learning environments are an essential part of that investment."
+    ],
+    "specs": [
+      {
+        "label": "Location",
+        "value": "Riverdale, Bronx, New York"
+      },
+      {
+        "label": "Type",
+        "value": "Commercial · School General Remodeling"
+      },
+      {
+        "label": "Size",
+        "value": "10,000 sq ft"
+      },
+      {
+        "label": "Schedule",
+        "value": "5 weeks"
+      }
+    ],
+    "galleryCaption": "Gallery · Classrooms, playground, office, storage",
+    "imageFolder": "10-riverdale-school-remodel",
+    "images": [
+      {
+        "file": "1",
+        "alt": "School stairwell with colorful silhouettes on the walls",
+        "width": 1920,
+        "height": 1560,
+        "smallWidth": 700
+      },
+      {
+        "file": "2",
+        "alt": "Classroom with blue tables and chairs",
+        "width": 1155,
+        "height": 1362,
+        "smallWidth": 700
+      },
+      {
+        "file": "3",
+        "alt": "Outdoor playground with slide and climbing set",
+        "width": 1184,
+        "height": 1137,
+        "smallWidth": 700
+      },
+      {
+        "file": "4",
+        "alt": "Classroom with long table, whiteboard and cubbies",
+        "width": 1129,
+        "height": 1393,
+        "smallWidth": 700
+      },
+      {
+        "file": "5",
+        "alt": "Staff office with desk and bulletin boards",
+        "width": 780,
+        "height": 760,
+        "smallWidth": 700
+      },
+      {
+        "file": "6",
+        "alt": "Classroom door opening to a hallway",
+        "width": 778,
+        "height": 1033,
+        "smallWidth": 700
+      },
+      {
+        "file": "7",
+        "alt": "Storage lockers in a renovated room",
+        "width": 778,
+        "height": 1033,
+        "smallWidth": 700
+      }
+    ],
+    "previousSlug": "riverdale-senior-center-rooftop-terrace",
+    "nextSlug": "bronxville-office-renovation"
+  },
+  {
+    "slug": "bronxville-office-renovation",
+    "category": "commercial",
+    "title": "Bronxville, New York",
+    "subtitle": "Office Renovation",
+    "stats": [
+      {
+        "label": "Weeks, start to finish",
+        "value": "2"
+      },
+      {
+        "label": "Sq ft renovated",
+        "value": "1,100"
+      },
+      {
+        "label": "Days the office closed",
+        "value": "0"
+      }
+    ],
+    "story": [
+      "Having previously worked with AAR Construction on several real estate projects, our client entrusted us with bringing the vision for his company's new office to life. Having outgrown their existing office, the company needed a workspace that not only accommodated its growing workforce but also reflected its identity, ambitions, and continued growth.",
+      "With this in mind, we were intentional about the spatial functionality, material selections, and final finishes throughout the office. Our objective was to deliver more than a visually appealing commercial space, but rather a professional and inviting work environment that complemented the company's culture, supported its day-to-day operations, and accommodated its future growth."
+    ],
+    "specs": [
+      {
+        "label": "Location",
+        "value": "Bronxville, New York"
+      },
+      {
+        "label": "Type",
+        "value": "Commercial · Office Renovation"
+      },
+      {
+        "label": "Size",
+        "value": "1,100 sq ft"
+      },
+      {
+        "label": "Schedule",
+        "value": "2 weeks"
+      }
+    ],
+    "galleryCaption": "Gallery · Offices, lounge, workstations, conference room",
+    "imageFolder": "11-bronxville-office-renovation",
+    "images": [
+      {
+        "file": "1",
+        "alt": "Open office with shared workstations and a ring chandelier",
+        "width": 1920,
+        "height": 1440,
+        "smallWidth": 700
+      },
+      {
+        "file": "2",
+        "alt": "Private office with red sofa and round mirror",
+        "width": 1381,
+        "height": 1040,
+        "smallWidth": 700
+      },
+      {
+        "file": "3",
+        "alt": "Reception lounge with blue seating and paneled wall",
+        "width": 1184,
+        "height": 1159,
+        "smallWidth": 700
+      },
+      {
+        "file": "4",
+        "alt": "Row of workstations with planters and a white column",
+        "width": 1240,
+        "height": 1269,
+        "smallWidth": 700
+      },
+      {
+        "file": "5",
+        "alt": "Open office workstations by the windows",
+        "width": 1009,
+        "height": 760,
+        "smallWidth": 700
+      },
+      {
+        "file": "6",
+        "alt": "Private office with interior glass window",
+        "width": 1009,
+        "height": 760,
+        "smallWidth": 700
+      },
+      {
+        "file": "7",
+        "alt": "Conference room with long table and black chairs",
+        "width": 1009,
+        "height": 760,
+        "smallWidth": 700
+      }
+    ],
+    "previousSlug": "riverdale-school-general-remodeling",
+    "nextSlug": "white-plains-ground-up-modular"
+  }
+]
