@@ -161,6 +161,16 @@ export function ProfessionalsPage() {
         </div>
       </section>
 
+      <section className="professionals-question">
+        <div className="site-container">
+          <h2>{professionals.question.title}</h2>
+          <p>{professionals.question.description}</p>
+          <a className="text-link" href={SITE.email.href}>
+            {professionals.question.linkLabel} <MaskIcon src={arrowIcon} />
+          </a>
+        </div>
+      </section>
+
       <section className="professionals-cta">
         <div className="site-container">
           <p className="eyebrow"><span className="eyebrow-mark" />{professionals.cta.eyebrow}</p>
@@ -170,16 +180,6 @@ export function ProfessionalsPage() {
             {professionals.cta.buttonLabel}
             <span className="cta-button-arrow" aria-hidden="true">→</span>
           </Link>
-        </div>
-      </section>
-
-      <section className="professionals-question">
-        <div className="site-container">
-          <h2>{professionals.question.title}</h2>
-          <p>{professionals.question.description}</p>
-          <a className="text-link" href={SITE.email.href}>
-            {professionals.question.linkLabel} <MaskIcon src={arrowIcon} />
-          </a>
         </div>
       </section>
     </main>
