@@ -14,7 +14,7 @@ import { ThankYouPage } from "@/pages/ThankYouPage";
 import projectDetails from "@/data/project-details.json";
 
 function SiteLayout() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
   const isCommercialPage = pathname === "/commercial";
@@ -24,6 +24,7 @@ function SiteLayout() {
   const isResidentialPage = pathname === "/residential";
   const projectSlug = matchPath("/portfolio/:slug", pathname)?.params.slug;
   const project = projectDetails.find((item) => item.slug === projectSlug);
+  const portfolioType = isPortfolioPage ? new URLSearchParams(search).get("type") : null;
 
   useEffect(() => {
     const pageMetadata = project
@@ -38,7 +39,11 @@ function SiteLayout() {
         }
       : isPortfolioPage
         ? {
-            title: "Portfolio | AAR Construction",
+            title: portfolioType === "residential"
+              ? "Residential Projects | AAR Construction"
+              : portfolioType === "commercial"
+                ? "Commercial Projects | AAR Construction"
+                : "Portfolio | AAR Construction",
             description: "Explore AAR Construction's residential and commercial projects across New York City, Yonkers, and Westchester.",
           }
       : isAboutPage
@@ -75,13 +80,13 @@ function SiteLayout() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute("content", pageMetadata.description);
-  }, [project, isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
+  }, [project, portfolioType, isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
 
   useEffect(() => {
-    if (projectSlug && !hash) {
+    if (pathname.startsWith("/portfolio") && !hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [projectSlug, hash]);
+  }, [pathname, search, hash]);
 
   useEffect(() => {
     if (!hash || isContactPage) return;

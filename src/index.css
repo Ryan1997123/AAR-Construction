@@ -651,6 +651,29 @@ img { display: block; max-width: 100%; }
   line-height: 84px;
   letter-spacing: -.035em;
 }
+.portfolio-list-hero { padding: 96px 0 88px; border-bottom: 1px solid var(--line-strong); background: var(--paper); }
+.portfolio-list-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink-muted); }
+.portfolio-list-eyebrow .eyebrow-mark { flex: 0 0 8px; margin: 0; }
+.portfolio-list-hero-row { display: flex; gap: 80px; margin-top: 28px; }
+.portfolio-list-hero-row h1 {
+  flex: 1 1 700px;
+  max-width: 700px;
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -.03em;
+}
+.portfolio-list-hero-row p {
+  flex: 1 1 420px;
+  max-width: 420px;
+  margin: 0;
+  padding-top: 12px;
+  color: var(--ink-muted);
+  font-size: 20px;
+  line-height: 30px;
+}
 .portfolio-projects { padding: 112px 0; background: hsl(var(--background)); }
 .portfolio-projects-header {
   display: flex;
@@ -840,6 +863,10 @@ img { display: block; max-width: 100%; }
   .portfolio-hero > .site-container { padding-top: 48px; padding-bottom: 48px; }
   .portfolio-hero-row { margin-top: 24px; }
   .portfolio-hero h1 { font-size: 42px; line-height: 46px; letter-spacing: -.03em; }
+  .portfolio-list-hero { padding: 48px 0; }
+  .portfolio-list-hero-row { flex-direction: column; gap: 24px; }
+  .portfolio-list-hero-row h1 { flex: auto; font-size: 36px; line-height: 40px; letter-spacing: -.025em; }
+  .portfolio-list-hero-row p { flex: auto; padding-top: 0; font-size: 16px; line-height: 25px; }
   .portfolio-projects { padding: 64px 0; }
   .portfolio-projects-header { align-items: flex-start; flex-direction: column; gap: 8px; }
   .portfolio-projects-header h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }

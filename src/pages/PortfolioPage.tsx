@@ -1,32 +1,53 @@
+import { useSearchParams } from "react-router-dom";
 import projectData from "@/data/projects.json";
 import { EstimateCta } from "@/components/EstimateCta";
 import { PdfDownloadCard } from "@/components/PdfDownloadCard";
 import { ProjectCard } from "@/components/ProjectCard";
 
 export function PortfolioPage() {
+  const [searchParams] = useSearchParams();
+  const type = searchParams.get("type");
+  const listType = type === "residential" || type === "commercial" ? type : null;
+  const label = listType === "residential" ? "Residential" : "Commercial";
+  const projects = listType ? projectData.filter((project) => project.type === listType) : projectData;
+
   return (
     <main className="portfolio-page" id="main-content">
-      <section className="portfolio-hero">
-        <div className="site-container">
-          <p className="eyebrow portfolio-eyebrow"><span className="eyebrow-mark" />Portfolio</p>
-          <div className="portfolio-hero-row">
-            <h1>Our Reputation, Built One Project at a Time.</h1>
+      {listType ? (
+        <section className="portfolio-list-hero">
+          <div className="site-container">
+            <p className="eyebrow portfolio-list-eyebrow"><span className="eyebrow-mark" />Portfolio / {label}</p>
+            <div className="portfolio-list-hero-row">
+              <h1>{label} projects across New York City, Yonkers and Westchester.</h1>
+              <p>{listType === "residential"
+                ? "Tailored residential construction driven by precision and lasting quality."
+                : "Delivering Excellence at every scale."}</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="portfolio-hero">
+          <div className="site-container">
+            <p className="eyebrow portfolio-eyebrow"><span className="eyebrow-mark" />Portfolio</p>
+            <div className="portfolio-hero-row">
+              <h1>Our Reputation, Built One Project at a Time.</h1>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="portfolio-projects" aria-labelledby="portfolio-projects-heading">
         <div className="site-container">
           <div className="portfolio-projects-header">
-            <h2 id="portfolio-projects-heading">All Projects</h2>
+            <h2 id="portfolio-projects-heading">{listType ? `All ${label} Projects` : "All Projects"}</h2>
             <p className="eyebrow portfolio-project-count">
-              {projectData.length} {projectData.length === 1 ? "project" : "projects"}
+              {projects.length} {projects.length === 1 ? "project" : "projects"}
             </p>
           </div>
 
           <div className="portfolio-grid">
-            {projectData.map((project) => (
-              <ProjectCard project={project} key={project.slug} />
+            {projects.map((project, index) => (
+              <ProjectCard project={listType ? { ...project, index: String(index + 1).padStart(2, "0") } : project} key={project.slug} />
             ))}
           </div>
 
@@ -34,7 +55,7 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <EstimateCta variant="light" button="Request an Estimate →" />
+      <EstimateCta variant="light" button="Request an Estimate →" title={listType === "commercial" ? "Planning a Commercial Project?" : undefined} />
     </main>
   );
 }
