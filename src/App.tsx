@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomePage } from "@/pages/HomePage";
@@ -7,9 +7,11 @@ import { ContactPage } from "@/pages/ContactPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { CommercialPage } from "@/pages/CommercialPage";
 import { PortfolioPage } from "@/pages/PortfolioPage";
+import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { ProfessionalsPage } from "@/pages/ProfessionalsPage";
 import { ResidentialPage } from "@/pages/ResidentialPage";
 import { ThankYouPage } from "@/pages/ThankYouPage";
+import projectDetails from "@/data/project-details.json";
 
 function SiteLayout() {
   const { pathname, hash } = useLocation();
@@ -20,9 +22,16 @@ function SiteLayout() {
   const isContactPage = pathname === "/contact";
   const isThankYouPage = pathname === "/thank-you";
   const isResidentialPage = pathname === "/residential";
+  const projectSlug = matchPath("/portfolio/:slug", pathname)?.params.slug;
+  const project = projectDetails.find((item) => item.slug === projectSlug);
 
   useEffect(() => {
-    const pageMetadata = isHomePage
+    const pageMetadata = project
+      ? {
+          title: `${project.title}: ${project.subtitle} | AAR Construction`,
+          description: `${project.title}: ${project.subtitle}. ${project.story[0]}`,
+        }
+      : isHomePage
       ? {
           title: "AAR Construction | Residential & Commercial Contractor",
           description: "AAR Construction is a general contractor serving New York City, Yonkers, and Westchester.",
@@ -66,7 +75,13 @@ function SiteLayout() {
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
       ?.setAttribute("content", pageMetadata.description);
-  }, [isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
+  }, [project, isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
+
+  useEffect(() => {
+    if (projectSlug && !hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [projectSlug, hash]);
 
   useEffect(() => {
     if (!hash || isContactPage) return;
@@ -85,6 +100,7 @@ function SiteLayout() {
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />

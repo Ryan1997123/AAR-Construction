@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -66,9 +67,9 @@ export function HomePage() {
             <h2>{site.featuredProject.title}</h2>
             <p className="eyebrow">{site.featuredProject.category}</p>
           </div>
-          <a className="text-link" href={site.featuredProject.href}>
+          <Link className="text-link" to="/portfolio/tuckahoe-single-family-gut-renovation">
             View project <ArrowIcon />
-          </a>
+          </Link>
         </div>
       </section>
 

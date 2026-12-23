@@ -142,7 +142,7 @@ export function ResidentialPage() {
               index="01"
               title="Bronxville, New York"
               meta="Single Family Full Gut Renovation"
-              link={{ to: "/portfolio/bronxville", label: "View project" }}
+              link={{ to: "/portfolio/tuckahoe-single-family-gut-renovation", label: "View project" }}
             />
           </article>
 
