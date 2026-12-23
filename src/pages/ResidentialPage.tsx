@@ -76,6 +76,16 @@ function SectionLabel({ children }: { children: string }) {
   );
 }
 
+function SequenceLabel({ index, title, note }: { index: string; title: string; note: string }) {
+  return (
+    <figcaption className="res-sequence-label">
+      <span className="project-card__index">{index}</span>
+      <span className="res-sequence-label-title">{title}</span>
+      <span className="res-sequence-label-note">· {note}</span>
+    </figcaption>
+  );
+}
+
 export function ResidentialPage() {
   return (
     <main className="residential-page" id="main-content">
@@ -137,6 +147,7 @@ export function ResidentialPage() {
           </article>
 
           <h2 className="residential-craftsmanship">Craftsmanship: Every Step of the Way</h2>
+          <p className="residential-craftsmanship-intro">From demolition to drawings to the finished bath.</p>
 
           <article className="res-project-two">
             <div className="res-project-two-images">
@@ -151,9 +162,11 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                <SequenceLabel index="01" title="Before" note="Gutted to the studs" />
               </figure>
               <span className="res-sequence-arrow res-sequence-arrow-first" aria-hidden="true">
-                <ArrowRight strokeWidth={2} />
+                <ArrowRight className="res-sequence-arrow-horizontal" strokeWidth={2} />
+                <ArrowDown className="res-sequence-arrow-vertical" strokeWidth={2} />
               </span>
               <figure className="res-project-two-floor-plan">
                 <picture>
@@ -166,12 +179,11 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                <SequenceLabel index="02" title="The plan" note="Layout and fixture plan" />
               </figure>
               <span className="res-sequence-arrow res-sequence-arrow-second" aria-hidden="true">
-                <ArrowRight strokeWidth={2} />
-              </span>
-              <span className="res-sequence-arrow res-sequence-arrow-down" aria-hidden="true">
-                <ArrowDown strokeWidth={2} />
+                <ArrowRight className="res-sequence-arrow-horizontal" strokeWidth={2} />
+                <ArrowDown className="res-sequence-arrow-vertical" strokeWidth={2} />
               </span>
               <figure className="res-project-two-after">
                 <picture>
@@ -184,6 +196,7 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                <SequenceLabel index="03" title="After" note="Finished bathroom" />
               </figure>
             </div>
             <ProjectCaption index="02" title="Hyde Park, New York" meta="Single Family Full Gut Renovation" />

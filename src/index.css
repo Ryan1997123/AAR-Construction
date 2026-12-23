@@ -971,6 +971,7 @@ img { display: block; max-width: 100%; }
   line-height: 50px;
   letter-spacing: -.025em;
 }
+.residential-craftsmanship-intro { display: none; }
 .res-project-two-images {
   display: grid;
   height: 501px;
@@ -982,21 +983,21 @@ img { display: block; max-width: 100%; }
 .res-project-two-images figure {
   min-width: 0;
   height: 100%;
-  overflow: hidden;
   margin: 0;
-  border-radius: 12px;
 }
 .res-project-two-images picture,
 .res-project-two-images img { display: block; width: 100%; height: 100%; }
+.res-project-two-images picture { overflow: hidden; border-radius: 12px; }
 .res-project-two-images img { object-fit: cover; }
 .res-project-two-before { grid-area: before; }
-.res-project-two-floor-plan {
-  grid-area: floor;
+.res-project-two-floor-plan { grid-area: floor; }
+.res-project-two-floor-plan picture {
   border: 1px solid var(--line);
   background: hsl(var(--background));
 }
 .res-project-two-floor-plan img { object-fit: contain; }
 .res-project-two-after { grid-area: after; }
+.res-sequence-label { display: none; }
 .res-sequence-arrow {
   display: grid;
   width: 40px;
@@ -1009,7 +1010,7 @@ img { display: block; max-width: 100%; }
 .res-sequence-arrow svg { width: 20px; height: 20px; }
 .res-sequence-arrow-first { grid-area: first; }
 .res-sequence-arrow-second { grid-area: second; }
-.res-sequence-arrow-down { display: none; grid-area: down; }
+.res-sequence-arrow-vertical { display: none; }
 .residential-projects-button { margin-top: 48px; }
 
 .residential-services {
@@ -1148,18 +1149,25 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 1023px) {
+  .residential-craftsmanship { margin-bottom: 12px; }
+  .residential-craftsmanship-intro { display: block; margin: 0 0 32px; color: var(--ink-muted); font-size: 16px; line-height: 25px; }
   .res-project-two-images {
     height: auto;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 160px);
-    grid-template-areas: "before first floor" "down down down" "after after after";
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "before" "first" "floor" "second" "after";
+    gap: 16px;
   }
-  .res-project-two-images figure { height: 216px; }
-  .res-project-two-images .res-project-two-after { height: auto; aspect-ratio: 350 / 467; }
-  .res-sequence-arrow { width: 28px; height: 28px; }
-  .res-sequence-arrow svg { width: 14px; height: 14px; }
-  .res-sequence-arrow-second { display: none; }
-  .res-sequence-arrow-down { display: grid; justify-self: center; }
+  .res-project-two-images figure { height: auto; }
+  .res-project-two-images picture { height: 300px; }
+  .res-project-two-images .res-project-two-after picture { height: 380px; }
+  .res-sequence-label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+  .res-sequence-label-title { color: var(--navy-900); font-size: 18px; font-weight: 600; line-height: 24px; }
+  .res-sequence-label-note { color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+  .res-sequence-arrow { width: 36px; height: 36px; justify-self: center; }
+  .res-sequence-arrow svg { width: 18px; height: 18px; }
+  .res-sequence-arrow-horizontal { display: none; }
+  .res-sequence-arrow-vertical { display: block; }
+  .res-project-two > .res-project-caption { margin-top: 28px; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -1197,7 +1205,7 @@ img { display: block; max-width: 100%; }
   .res-project-caption__details h3 { font-size: 22px; line-height: 28px; letter-spacing: -.01em; }
   .res-project-caption__details p { font-size: 10px; line-height: 16px; }
   .res-project-caption__link { flex-basis: calc(100% - 46px); align-self: flex-start; margin: 4px 0 0 46px; }
-  .residential-craftsmanship { margin: 48px 0 32px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
+  .residential-craftsmanship { margin: 48px 0 12px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .residential-projects-button { width: 100%; margin-top: 48px; }
   .residential-services .section-head h2 { font-size: 30px; line-height: 35px; }
   .residential-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
