@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { MotionCarousel } from "@/components/MotionCarousel";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -8,7 +9,6 @@ import featured2400 from "@/assets/images/home-featured-tuckahoe-kitchen-2400.we
 import intro700 from "@/assets/images/home-intro-white-plains-700.webp";
 import intro1200 from "@/assets/images/home-intro-white-plains-1200.webp";
 import nycMapPng from "@/assets/maps/map-new-york-city.png";
-import nycMapSvg from "@/assets/maps/map-new-york-city.svg";
 import westchesterMapPng from "@/assets/maps/map-westchester.png";
 import westchesterMapSvg from "@/assets/maps/map-westchester.svg";
 import yonkersMapPng from "@/assets/maps/map-yonkers.png";
@@ -16,10 +16,27 @@ import yonkersMapSvg from "@/assets/maps/map-yonkers.svg";
 import yonkersLines from "@/assets/maps/map-yonkers-tract-lines.svg";
 
 const areaMaps = [
-  { desktop: nycMapPng, mobile: nycMapSvg },
+  { desktop: nycMapPng, mobile: nycMapPng },
   { desktop: westchesterMapPng, mobile: westchesterMapSvg },
   { desktop: yonkersMapPng, mobile: yonkersMapSvg, overlay: yonkersLines },
 ];
+
+const areaItems = site.areas.map((area, index) => {
+  const map = areaMaps[index];
+  if (!map) throw new Error(`Missing map for "${area.name}"`);
+
+  return (
+    <div className="area-map" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${site.areas.length}: ${area.name}`} key={area.shortName}>
+      <picture>
+        <source media="(max-width: 767px)" srcSet={map.mobile} />
+        <img src={map.desktop} alt={`${area.name} service area map`} loading="lazy" draggable={false} />
+      </picture>
+      {map.overlay && (
+        <img className="area-map-overlay" src={map.overlay} alt="" aria-hidden="true" draggable={false} />
+      )}
+    </div>
+  );
+});
 
 function ArrowIcon() {
   return <img className="arrow-icon" src={arrowIcon} alt="" aria-hidden="true" />;
@@ -28,15 +45,9 @@ function ArrowIcon() {
 export function HomePage() {
   const [activeAreaIndex, setActiveAreaIndex] = useState(0);
   const activeArea = site.areas[activeAreaIndex];
-  const activeMap = areaMaps[activeAreaIndex];
-
-  if (!activeArea || !activeMap) {
+  if (!activeArea) {
     throw new Error("The selected service area does not exist");
   }
-
-  const changeArea = (direction: -1 | 1) => {
-    setActiveAreaIndex((index) => (index + direction + site.areas.length) % site.areas.length);
-  };
 
   return (
     <main id="main-content">
@@ -118,33 +129,16 @@ export function HomePage() {
           <div className="areas-heading">
             <h2>Areas of Service</h2>
           </div>
-          <div className="area-map-frame">
-            <div className="area-map">
-              <picture>
-                <source media="(max-width: 767px)" srcSet={activeMap.mobile} />
-                <img src={activeMap.desktop} alt={`${activeArea.name} service area map`} loading="lazy" />
-              </picture>
-              {activeMap.overlay && (
-                <img className="area-map-overlay" src={activeMap.overlay} alt="" aria-hidden="true" />
-              )}
-            </div>
-            <button
-              className="area-control area-control-previous"
-              type="button"
-              aria-label="Previous service area"
-              onClick={() => changeArea(-1)}
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <button
-              className="area-control area-control-next"
-              type="button"
-              aria-label="Next service area"
-              onClick={() => changeArea(1)}
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
+          <MotionCarousel
+            label="Service areas"
+            className="area-map-frame"
+            items={areaItems}
+            onChange={setActiveAreaIndex}
+            previousLabel="Previous service area"
+            nextLabel="Next service area"
+            previousClassName="area-control area-control-previous"
+            nextClassName="area-control area-control-next"
+          />
           <div className="area-caption">
             <div>
               <h3>{activeArea.name}</h3>
@@ -152,21 +146,9 @@ export function HomePage() {
                 ? activeArea.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
                 : <p>{activeArea.description}</p>}
             </div>
-            <p className="eyebrow area-counter">
+            <p className="eyebrow area-counter" aria-live="polite">
               0{activeAreaIndex + 1} / 03 <span>·</span> NYC <span>·</span> Westchester <span>·</span> Yonkers
             </p>
-          </div>
-          <div className="area-progress" aria-label="Select service area">
-            {site.areas.map((area, index) => (
-              <button
-                type="button"
-                key={area.shortName}
-                className={index === activeAreaIndex ? "is-active" : ""}
-                aria-label={`Show ${area.name}`}
-                aria-current={index === activeAreaIndex ? "true" : undefined}
-                onClick={() => setActiveAreaIndex(index)}
-              />
-            ))}
           </div>
         </div>
       </section>

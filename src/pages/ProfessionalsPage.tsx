@@ -1,6 +1,8 @@
 import professionals from "@/data/professionals.json";
 import { testimonials } from "@/data/testimonials";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
+import { FirmLogos } from "@/components/FirmLogos";
+import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
@@ -53,40 +55,7 @@ export function ProfessionalsPage() {
         </div>
       </section>
 
-      <section className="professional-testimonials" id="firms" aria-labelledby="professional-testimonials-title">
-        <div className="site-container">
-          <div className="section-rule">
-            <p className="eyebrow"><span className="eyebrow-mark" />Testimonials</p>
-            <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
-          </div>
-          <ul className="testimonial-grid">
-            {testimonials.map((testimonial) => {
-              const match = live?.reviews.find((review) => sameReviewer(testimonial.reviewer, review.name));
-              return (
-                <li key={testimonial.firm}>
-                  <GoogleReviewCard
-                    name={testimonial.reviewer}
-                    detail={testimonial.firm}
-                    photo={match?.photo}
-                    rating={5}
-                    source="Google review"
-                    text={testimonial.quote ?? "Rated AAR five stars on Google."}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          <a
-            className="text-link google-reviews-link"
-            href={professionals.googleReviewsSearch}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Read what professionals say on Google (opens in a new tab)"
-          >
-            Read what professionals say on Google <MaskIcon src={arrowIcon} />
-          </a>
-        </div>
-      </section>
+      <FirmLogos />
 
       <section className="build-confidence" aria-labelledby="build-confidence-title">
         <div className="site-container">
@@ -155,6 +124,40 @@ export function ProfessionalsPage() {
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="professional-testimonials" aria-labelledby="professional-testimonials-title">
+        <div className="site-container">
+          <div className="section-rule">
+            <p className="eyebrow"><span className="eyebrow-mark" />Testimonials</p>
+            <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
+          </div>
+          <ReviewCarousel>
+            {testimonials.map((testimonial) => {
+              const match = live?.reviews.find((review) => sameReviewer(testimonial.reviewer, review.name));
+              return (
+                <GoogleReviewCard
+                  key={testimonial.firm}
+                  name={testimonial.reviewer}
+                  detail={testimonial.firm}
+                  photo={match?.photo}
+                  rating={5}
+                  source="Google review"
+                  text={testimonial.quote ?? "Rated AAR five stars on Google."}
+                />
+              );
+            })}
+          </ReviewCarousel>
+          <a
+            className="text-link google-reviews-link"
+            href={professionals.googleReviewsSearch}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Read what professionals say on Google (opens in a new tab)"
+          >
+            Read what professionals say on Google <MaskIcon src={arrowIcon} />
+          </a>
         </div>
       </section>
 

@@ -230,7 +230,6 @@ img { display: block; max-width: 100%; }
 .area-caption > div > p { max-width: 760px; margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 24px; }
 .area-caption > div > p + p { margin-top: 12px; }
 .area-counter { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; margin: 4px 0 0; color: var(--ink-muted); font-size: 10px; white-space: nowrap; }
-.area-progress { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 .site-footer { padding: 112px 0 40px; color: #fff; background: var(--navy-900); }
 .who-we-build { padding: 112px 0 80px; color: var(--navy-900); background: hsl(var(--background)); }
@@ -1293,24 +1292,13 @@ img { display: block; max-width: 100%; }
 
 .commercial-projects { padding: 112px 0; background: hsl(var(--background)); }
 .commercial-carousel { min-width: 0; }
-.commercial-carousel:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 4px; }
 .commercial-carousel-stage {
   position: relative;
   height: 700px;
   overflow: hidden;
   touch-action: pan-y;
 }
-.commercial-slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 200ms ease;
-}
-.commercial-slide.is-active { opacity: 1; pointer-events: auto; }
+.commercial-slide { width: 100%; height: 700px; }
 .commercial-slide picture,
 .commercial-slide img { display: block; width: 100%; height: 100%; }
 .commercial-slide img { object-fit: cover; object-position: center; }
@@ -1446,7 +1434,8 @@ img { display: block; max-width: 100%; }
   .commercial-hero-aside p { margin-bottom: 24px; font-size: 18px; line-height: 27px; }
   .commercial-hero-aside .btn { width: 100%; }
   .commercial-projects { padding: 64px 0; }
-  .commercial-carousel-stage { height: 280px; }
+  .commercial-carousel-stage,
+  .commercial-slide { height: 280px; }
   .carousel-arrow { width: 40px; height: 40px; font-size: 18px; }
   .carousel-arrow--previous { left: 12px; }
   .carousel-arrow--next { right: 12px; }
@@ -2143,4 +2132,49 @@ img { display: block; max-width: 100%; }
   .project-detail-cta h2 { font-size: 32px; line-height: 36px; }
   .project-detail-cta-actions { margin-top: 24px; text-align: left; }
   .project-detail-cta-actions .btn { width: 100%; }
+}
+
+/* Shared Motion+ carousel */
+.motion-carousel { cursor: grab; }
+.motion-carousel:active { cursor: grabbing; }
+.motion-carousel:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 4px; }
+.motion-carousel__track { width: 100%; }
+.motion-carousel__track img { user-select: none; -webkit-user-drag: none; }
+
+/* The desktop Yonkers map already includes these lines */
+@media (min-width: 768px) {
+  .area-map .area-map-overlay { display: none; }
+}
+
+/* Professionals: firm logo scroller */
+.firms { padding: 56px 0 64px; background: hsl(var(--background)); }
+.firms-heading { display: flex; min-height: 44px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.firms-heading h2 { margin: 0; color: var(--ink-muted); }
+.firms-heading button { display: grid; width: 44px; height: 44px; margin-right: -14px; place-items: center; border: 0; padding: 0; color: var(--navy-900); background: transparent; cursor: pointer; }
+.firms-heading button:focus-visible { outline: 2px solid var(--navy-900); outline-offset: -4px; }
+.firms-ticker { border: 1px solid var(--line); }
+.firms-static { display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
+.firm-logo { display: grid; width: 220px; height: 120px; place-items: center; border-right: 1px solid var(--line); padding: 16px 24px; background: #fff; }
+.firm-logo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 88px; }
+
+/* Professionals: Google reviews on one line */
+.professional-testimonials { overflow-x: clip; }
+.review-carousel { margin-top: 56px; }
+.review-carousel ul { align-items: stretch !important; }
+.review-carousel .ticker-item { display: grid; height: auto !important; }
+.review-carousel__item { width: min(384px, calc(100vw - 88px)); }
+.review-carousel__controls { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.review-carousel__counter { margin: 0; color: var(--navy-900); font-size: 12px; line-height: 16px; }
+.review-carousel__buttons { display: flex; gap: 8px; }
+.review-carousel__buttons button { display: grid; width: 48px; height: 48px; place-items: center; border: 0; padding: 0; color: #fff; background: var(--navy-900); cursor: pointer; font-size: 20px; line-height: 1; }
+.review-carousel__buttons button:hover { background: var(--navy-700); }
+.review-carousel__buttons button:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .firms { padding: 40px 0; }
+  .firm-logo { width: 176px; height: 100px; padding: 14px 18px; }
+  .firm-logo img { max-height: 72px; }
+  .firms-static .firm-logo { width: 50%; }
+  .review-carousel { margin-top: 32px; }
+  .review-carousel .google-review-card { padding: 24px; }
 }

@@ -1,4 +1,5 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useState } from "react";
+import { MotionCarousel } from "@/components/MotionCarousel";
 import projectDetails from "@/data/project-details.json";
 
 const slides = projectDetails.filter((project) => project.category === "commercial");
@@ -45,85 +46,35 @@ function ProjectPhoto({
   );
 }
 
+const slideItems = slides.map((slide, index) => (
+  <div
+    className="commercial-slide"
+    role="group"
+    aria-roledescription="slide"
+    aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
+    key={slide.slug}
+  >
+    <ProjectPhoto project={slide} active={index === 0} />
+  </div>
+));
+
 export function ProjectCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0]));
-  const pointerStartX = useRef<number | null>(null);
-
-  const goTo = (index: number) => {
-    const nextIndex = (index + slides.length) % slides.length;
-    setLoadedSlides((loaded) => new Set(loaded).add(nextIndex));
-    setActiveIndex(nextIndex);
-  };
-
-  const goPrevious = () => goTo(activeIndex - 1);
-  const goNext = () => goTo(activeIndex + 1);
   const activeSlide = slides[activeIndex];
   if (!activeSlide) throw new Error(`Commercial slide index is out of range: ${activeIndex}`);
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goPrevious();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goNext();
-    }
-  };
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.target instanceof Element && event.target.closest("button")) return;
-    pointerStartX.current = event.clientX;
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const startX = pointerStartX.current;
-    pointerStartX.current = null;
-    if (startX === null) return;
-
-    const distance = event.clientX - startX;
-    if (distance <= -40) goNext();
-    if (distance >= 40) goPrevious();
-  };
-
   return (
-    <div
-      className="commercial-carousel"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Commercial projects"
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={() => { pointerStartX.current = null; }}
-    >
-      <div className="commercial-carousel-stage">
-        {slides.map((slide, index) => {
-          const active = index === activeIndex;
-          const loaded = loadedSlides.has(index);
-
-          return (
-            <div
-              className={`commercial-slide${active ? " is-active" : ""}`}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
-              aria-hidden={!active}
-              key={slide.slug}
-            >
-              {loaded && <ProjectPhoto project={slide} active={active} />}
-            </div>
-          );
-        })}
-        <button className="carousel-arrow carousel-arrow--previous" type="button" aria-label="Previous project" onClick={goPrevious}>
-          ←
-        </button>
-        <button className="carousel-arrow carousel-arrow--next" type="button" aria-label="Next project" onClick={goNext}>
-          →
-        </button>
-      </div>
+    <div className="commercial-carousel">
+      <MotionCarousel
+        label="Commercial projects"
+        className="commercial-carousel-stage"
+        items={slideItems}
+        onChange={setActiveIndex}
+        previousLabel="Previous project"
+        nextLabel="Next project"
+        previousClassName="carousel-arrow carousel-arrow--previous"
+        nextClassName="carousel-arrow carousel-arrow--next"
+      />
       <div className="commercial-carousel-caption">
         <div>
           <h3>{activeSlide.title}</h3>
