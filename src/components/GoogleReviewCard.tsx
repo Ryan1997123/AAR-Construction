@@ -1,4 +1,4 @@
-import googleIcon from "@/assets/icons/google.svg";
+import googleLogo from "@/assets/icons/google-logo-color.png";
 
 type GoogleReviewCardProps = {
   name: string;
@@ -34,11 +34,7 @@ export function GoogleReviewCard({ name, detail, photo, profileUrl, rating, sour
           </h3>
           {detail && <p>{detail}</p>}
         </div>
-        <span
-          className="mask-icon google-review-card__google"
-          style={{ maskImage: `url("${googleIcon}")`, WebkitMaskImage: `url("${googleIcon}")` }}
-          aria-hidden="true"
-        />
+        <img className="google-review-card__google" src={googleLogo} alt="" width={20} height={20} />
       </div>
       <div className="google-review-card__rating">
         {rating != null && (

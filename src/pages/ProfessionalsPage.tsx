@@ -85,11 +85,6 @@ export function ProfessionalsPage() {
           >
             Read what professionals say on Google <MaskIcon src={arrowIcon} />
           </a>
-          {live?.showBranding && (
-            <p className="live-google-reviews__attributions">
-              Powered by <a href="https://featurable.com" target="_blank" rel="noopener noreferrer">Featurable</a>
-            </p>
-          )}
         </div>
       </section>
 
