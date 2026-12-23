@@ -68,7 +68,7 @@ function ProjectLink({ slug, direction }: { slug: string; direction: "previous" 
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
-  const project = projectDetails.find ( (item) => item.slug === slug);
+  const project = projectDetails.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/portfolio" replace />;
   const mainPhoto = project.images[0];
   if (!mainPhoto) throw new Error(`Missing main image for "${project.slug}"`);
