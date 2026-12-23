@@ -29,7 +29,7 @@ export function PdfDownloadCard() {
           </a>
         </Button>
       </div>
-      <a className="pdf-download-mobile text-link" href={portfolioPdfHref} download>
+      <a className="pdf-download-mobile text-link" data-button="" href={portfolioPdfHref} download>
         Download the portfolio PDF <span aria-hidden="true">↓</span>
       </a>
     </div>
