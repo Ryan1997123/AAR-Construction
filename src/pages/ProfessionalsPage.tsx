@@ -2,6 +2,7 @@ import professionals from "@/data/professionals.json";
 import { testimonials } from "@/data/testimonials";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { LiveGoogleReviews } from "@/components/LiveGoogleReviews";
+import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
@@ -29,6 +30,7 @@ function Paragraphs({ content }: { content: string | string[] }) {
 }
 
 export function ProfessionalsPage() {
+  const live = useLiveReviews();
   const [howWeWork, higherStandard, portfolio] = professionals.sections;
 
   if (!howWeWork || !higherStandard || !portfolio) {
@@ -59,17 +61,21 @@ export function ProfessionalsPage() {
             <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
           </div>
           <ul className="testimonial-grid">
-            {testimonials.map((testimonial) => (
-              <li key={testimonial.firm}>
-                <GoogleReviewCard
-                  name={testimonial.reviewer}
-                  detail={testimonial.firm}
-                  rating={5}
-                  source="Google review"
-                  text={testimonial.quote ?? "Rated AAR five stars on Google."}
-                />
-              </li>
-            ))}
+            {testimonials.map((testimonial) => {
+              const match = live?.reviews.find((review) => sameReviewer(testimonial.reviewer, review.name));
+              return (
+                <li key={testimonial.firm}>
+                  <GoogleReviewCard
+                    name={testimonial.reviewer}
+                    detail={testimonial.firm}
+                    photo={match?.photo}
+                    rating={5}
+                    source="Google review"
+                    text={testimonial.quote ?? "Rated AAR five stars on Google."}
+                  />
+                </li>
+              );
+            })}
           </ul>
           <a
             className="text-link google-reviews-link"
@@ -80,7 +86,7 @@ export function ProfessionalsPage() {
           >
             Read what professionals say on Google <MaskIcon src={arrowIcon} />
           </a>
-          <LiveGoogleReviews />
+          <LiveGoogleReviews live={live} />
         </div>
       </section>
 

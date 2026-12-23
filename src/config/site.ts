@@ -1,5 +1,4 @@
 export const SITE = {
-  googlePlaceId: "ChIJ859tXVYZ82UR052d0-qVh2o",
   phone: { display: "917-412-2007", href: "tel:+19174122007" },
   email: { display: "info@aarconstructioncorp.com", href: "mailto:info@aarconstructioncorp.com" },
   officeEmails: [
