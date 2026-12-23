@@ -67,10 +67,11 @@ export function ScrollParallax() {
 
     each(HEROES, (element) => {
       const section = element.parentElement ?? element;
+      const top = Math.round(section.getBoundingClientRect().top + window.scrollY);
       return scroll((progress: number) => {
         element.style.translate = `0 ${(progress * section.offsetHeight * HERO_DEPTH).toFixed(1)}px`;
         element.style.opacity = String(Math.max(0, 1 - progress * 1.1));
-      }, { target: section, offset: ["start 96px", "end start"] });
+      }, { target: section, offset: [`start ${top}px`, "end start"] });
     });
 
     each(PHOTOS, (element) => {

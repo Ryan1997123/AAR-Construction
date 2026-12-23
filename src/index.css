@@ -2224,3 +2224,31 @@ img { display: block; max-width: 100%; }
 .commercial-how-we-work-photo,
 .professional-row-how .professional-photo,
 .professional-row-quality .professional-photo { overflow: clip; }
+
+/* Motion: light that runs around the main buttons */
+.btn-primary,
+.btn-dark { position: relative; --stroke-color: var(--navy-900); }
+.residential-hero .btn-primary,
+.commercial-hero .btn-primary,
+.professionals-cta .btn-primary,
+.estimate-cta:not(.estimate-cta--light) .btn-primary,
+.project-detail-cta--commercial .btn-primary { --stroke-color: #fff; }
+
+.btn-primary::after,
+.btn-dark::after {
+  position: absolute;
+  inset: -6px;
+  padding: 2px;
+  background: conic-gradient(from var(--stroke-from, 0deg), transparent 0deg, var(--stroke-color) var(--stroke-span, 0deg), transparent var(--stroke-span, 0deg));
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.btn-primary[data-stroke]::after,
+.btn-dark[data-stroke]::after { opacity: 1; }
+.btn-primary:focus-visible::after,
+.btn-dark:focus-visible::after { opacity: 0; }

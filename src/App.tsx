@@ -3,6 +3,7 @@ import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from "
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ButtonMotion } from "@/components/ButtonMotion";
+import { ButtonStroke } from "@/components/ButtonStroke";
 import { ScrollParallax } from "@/components/ScrollParallax";
 import { HomePage } from "@/pages/HomePage";
 import { ContactPage } from "@/pages/ContactPage";
@@ -85,7 +86,7 @@ function SiteLayout() {
   }, [project, portfolioType, isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
 
   useEffect(() => {
-    if (pathname.startsWith("/portfolio") && !hash) {
+    if (!hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, [pathname, search, hash]);
@@ -117,6 +118,7 @@ function SiteLayout() {
       </Routes>
       <Footer showAudienceLinks={isHomePage} />
       <ButtonMotion />
+      <ButtonStroke />
       <ScrollParallax />
     </>
   );
