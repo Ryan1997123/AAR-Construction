@@ -188,7 +188,7 @@ img { display: block; max-width: 100%; }
 .section-rule { border-top: 1px solid var(--line); padding-top: 20px; }
 .contact-promise .eyebrow { margin: 0 0 12px; color: var(--ink-muted); }
 .contact-promise h2 { margin: 0 0 12px; font-size: 44px; font-weight: 600; line-height: 50px; letter-spacing: -.025em; }
-.contact-promise .section-rule > p:not(.eyebrow) { max-width: 760px; margin: 0 auto 12px; color: var(--ink-muted); font-size: 17px; line-height: 25px; }
+.contact-promise .section-rule > p:not(.eyebrow) { margin: 0 auto 12px; color: var(--ink-muted); font-size: 17px; line-height: 25px; }
 .contact-promise .text-link { font-size: 14px; line-height: 20px; }
 .areas-heading { margin-bottom: 56px; }
 .areas-heading h2 { margin: 0; font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -.025em; }
@@ -237,7 +237,7 @@ img { display: block; max-width: 100%; }
 .who-we-build .section-rule .eyebrow { margin: 0 0 16px; color: var(--ink-muted); }
 .who-we-build h2 { margin: 0; font-size: 44px; font-weight: 600; line-height: 50px; letter-spacing: -.025em; }
 .audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
-.audience-card { min-height: 190px; border-top: 1px solid var(--line-strong); padding-top: 18px; }
+.audience-card { min-height: 190px; padding-top: 18px; }
 .audience-mark { display: block; width: 40px; height: 4px; margin-bottom: 12px; background: var(--yellow-500); }
 .audience-index { display: block; margin-bottom: 10px; color: var(--ink-muted); font-size: 10px; }
 .audience-card h3 { margin: 0 0 8px; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -.015em; }
@@ -808,6 +808,9 @@ img { display: block; max-width: 100%; }
 }
 .btn-secondary:hover { background: var(--sand); }
 .btn-secondary:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 3px; }
+.btn-dark { color: #fff; background: var(--navy-900); }
+.btn-dark:hover { background: var(--navy-700); }
+.btn-dark:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 3px; }
 .estimate-cta .btn-primary:focus-visible,
 .professionals-cta .btn-primary:focus-visible { outline-color: hsl(var(--background)); }
 .estimate-cta .container-site { display: flex; flex-direction: column; align-items: center; }
@@ -1370,8 +1373,7 @@ img { display: block; max-width: 100%; }
 }
 .commercial-intro p { margin: 0; }
 .text-intro { font-size: 18px; line-height: 1.55; }
-.commercial-see-projects-link { margin-top: 56px; color: var(--navy-900); }
-.commercial-see-projects-button { display: none; }
+.commercial-see-projects-button { margin-top: 56px; }
 
 .commercial-services {
   padding: 112px 0;
@@ -1453,8 +1455,7 @@ img { display: block; max-width: 100%; }
   .commercial-carousel-caption .eyebrow { font-size: 10px; line-height: 16px; }
   .commercial-carousel-counter { margin-top: 2px !important; }
   .commercial-intro { margin-top: 44px; font-size: 16px; line-height: 1.55; }
-  .commercial-see-projects-link { display: none; }
-  .commercial-see-projects-button { display: flex; width: 100%; margin-top: 40px; }
+  .commercial-see-projects-button { width: 100%; margin-top: 40px; }
   .commercial-services,
   .commercial-how-we-work { padding: 64px 0; }
   .commercial-services .section-head { padding-top: 14px; }

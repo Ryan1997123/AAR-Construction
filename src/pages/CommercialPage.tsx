@@ -67,10 +67,7 @@ export function CommercialPage() {
           <div className="text-intro commercial-intro">
             {intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <Link className="text-link commercial-see-projects-link" to="/portfolio?type=commercial">
-            See projects <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="btn btn-secondary commercial-see-projects-button" to="/portfolio?type=commercial">
+          <Link className="btn btn-dark commercial-see-projects-button" to="/portfolio?type=commercial">
             See projects <span aria-hidden="true">→</span>
           </Link>
         </div>

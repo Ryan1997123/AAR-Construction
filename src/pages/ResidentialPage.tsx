@@ -202,7 +202,7 @@ export function ResidentialPage() {
             <ProjectCaption index="02" title="Hyde Park, New York" meta="Single Family Full Gut Renovation" />
           </article>
 
-          <Link className="btn btn-secondary residential-projects-button" to="/portfolio?type=residential">
+          <Link className="btn btn-dark residential-projects-button" to="/portfolio?type=residential">
             See all residential projects <span aria-hidden="true">→</span>
           </Link>
         </div>
