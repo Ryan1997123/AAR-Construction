@@ -2152,7 +2152,7 @@ img { display: block; max-width: 100%; }
 .firms-heading h2 { margin: 0; color: var(--ink-muted); }
 .firms-heading button { display: grid; width: 44px; height: 44px; margin-right: -14px; place-items: center; border: 0; padding: 0; color: var(--navy-900); background: transparent; cursor: pointer; }
 .firms-heading button:focus-visible { outline: 2px solid var(--navy-900); outline-offset: -4px; }
-.firms-ticker { border: 1px solid var(--line); }
+.firms-ticker { border-block: 1px solid var(--line); }
 .firms-static { display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
 .firm-logo { display: grid; width: 220px; height: 120px; place-items: center; border-right: 1px solid var(--line); padding: 16px 24px; background: #fff; }
 .firm-logo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 88px; }

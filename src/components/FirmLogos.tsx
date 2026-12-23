@@ -27,10 +27,11 @@ export function FirmLogos() {
             </button>
           )}
         </div>
-        {reducedMotion
-          ? <div className="firms-static">{logos}</div>
-          : <Ticker className="firms-ticker" items={logos} gap={0} velocity={paused ? 0 : SPEED} hoverFactor={0} />}
+        {reducedMotion && <div className="firms-static">{logos}</div>}
       </div>
+      {!reducedMotion && (
+        <Ticker className="firms-ticker" items={logos} gap={0} velocity={paused ? 0 : SPEED} hoverFactor={0} />
+      )}
     </section>
   );
 }
