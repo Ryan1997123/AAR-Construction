@@ -259,7 +259,7 @@ export function ResidentialPage() {
               <source srcSet={processDesktopWebp} type="image/webp" />
               <img
                 src={processDesktopJpg}
-                alt="Tuckahoe home with a landscaped patio and garden"
+                alt="Wooden deck with flower planters at a Tuckahoe home"
                 width="600"
                 height="690"
                 loading="lazy"
