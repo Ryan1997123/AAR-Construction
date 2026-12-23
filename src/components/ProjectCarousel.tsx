@@ -1,150 +1,46 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import projectDetails from "@/data/project-details.json";
 
-type Photo = {
-  name: string;
-  mobileName?: string;
-  alt: string;
-  width: number;
-  height: number;
-};
-
-type ProjectSlide = {
-  title: string;
-  meta: string;
-  layout: "single-contain" | "senior-center" | "school" | "office";
-  photos: Photo[];
-};
-
-const slides: ProjectSlide[] = [
-  {
-    title: "White Plains, New York",
-    meta: "Single Family Home Investment Property",
-    layout: "single-contain",
-    photos: [
-      {
-        name: "com-01-white-plains-investment",
-        alt: "White Plains single family investment property under construction",
-        width: 1200,
-        height: 700,
-      },
-    ],
-  },
-  {
-    title: "Riverdale, New York",
-    meta: "Senior Service Center Patio Roof",
-    layout: "senior-center",
-    photos: [
-      {
-        name: "com-02-riverdale-senior-a",
-        alt: "Riverdale senior service center patio roof construction",
-        width: 389,
-        height: 260,
-      },
-      {
-        name: "com-02-riverdale-senior-b",
-        alt: "Patio roof framing at the Riverdale senior service center",
-        width: 389,
-        height: 260,
-      },
-      {
-        name: "com-02-riverdale-senior-c",
-        alt: "Completed patio roof at the Riverdale senior service center",
-        width: 389,
-        height: 260,
-      },
-    ],
-  },
-  {
-    title: "Riverdale, New York",
-    meta: "Elementary School General Remodeling",
-    layout: "school",
-    photos: [
-      {
-        name: "com-03-riverdale-school-a",
-        mobileName: "com-03-riverdale-school-a-mobile",
-        alt: "Riverdale elementary school remodeling project",
-        width: 389,
-        height: 480,
-      },
-      {
-        name: "com-03-riverdale-school-b",
-        mobileName: "com-03-riverdale-school-b-mobile",
-        alt: "Renovation work inside a Riverdale elementary school",
-        width: 389,
-        height: 480,
-      },
-      {
-        name: "com-03-riverdale-school-c",
-        mobileName: "com-03-riverdale-school-c-mobile",
-        alt: "Finished interior space at a Riverdale elementary school",
-        width: 389,
-        height: 480,
-      },
-    ],
-  },
-  {
-    title: "Bronxville, New York",
-    meta: "Office Workspace",
-    layout: "office",
-    photos: [
-      {
-        name: "com-04-bronxville-office",
-        mobileName: "com-04-bronxville-office-mobile",
-        alt: "Office workspace in Bronxville, New York",
-        width: 1200,
-        height: 400,
-      },
-    ],
-  },
-];
+const slides = projectDetails.filter((project) => project.category === "commercial");
 
 const imageFiles = import.meta.glob<string>(
-  "/src/assets/images/com-*.*",
+  "/src/assets/images/project-details/*/1-*.{webp,jpg}",
   { eager: true, query: "?url", import: "default" },
 );
 
-function imageUrl(name: string, extension: "jpg" | "webp") {
-  const url = imageFiles[`/src/assets/images/${name}.${extension}`];
-  if (!url) {
-    throw new Error(`Missing commercial carousel image: ${name}.${extension}`);
-  }
-  return url;
-}
-
 function ProjectPhoto({
-  photo,
+  project,
   active,
-  loaded,
 }: {
-  photo: Photo;
+  project: (typeof projectDetails)[number];
   active: boolean;
-  loaded: boolean;
 }) {
+  const photo = project.images.find((image) => image.file === "1");
+  if (!photo) throw new Error(`Missing main image for "${project.slug}"`);
+
+  const path = `/src/assets/images/project-details/${project.imageFolder}/1`;
+  const small = imageFiles[`${path}-sm.webp`];
+  const large = imageFiles[`${path}-lg.webp`];
+  const fallback = imageFiles[`${path}-lg.jpg`];
+  if (!small || !large || !fallback) {
+    throw new Error(`Missing image formats for "${project.slug}" photo 1`);
+  }
+
   return (
-    <figure className="commercial-slide__photo">
-      {loaded && (
-        <picture>
-          {photo.mobileName && (
-            <>
-              <source
-                media="(max-width: 767px)"
-                srcSet={imageUrl(photo.mobileName, "webp")}
-                type="image/webp"
-              />
-              <source media="(max-width: 767px)" srcSet={imageUrl(photo.mobileName, "jpg")} />
-            </>
-          )}
-          <source srcSet={imageUrl(photo.name, "webp")} type="image/webp" />
-          <img
-            src={imageUrl(photo.name, "jpg")}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading={active ? "eager" : "lazy"}
-          />
-        </picture>
-      )}
-    </figure>
+    <picture>
+      <source
+        type="image/webp"
+        srcSet={`${small} ${photo.smallWidth}w, ${large} ${photo.width}w`}
+        sizes="(max-width: 767px) 100vw, 1200px"
+      />
+      <img
+        src={fallback}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        loading={active ? "eager" : "lazy"}
+      />
+    </picture>
   );
 }
 
@@ -202,32 +98,21 @@ export function ProjectCarousel() {
       onPointerUp={handlePointerUp}
       onPointerCancel={() => { pointerStartX.current = null; }}
     >
-      <div className="commercial-carousel-stage" data-active-slide={activeIndex + 1}>
+      <div className="commercial-carousel-stage">
         {slides.map((slide, index) => {
           const active = index === activeIndex;
           const loaded = loadedSlides.has(index);
 
           return (
             <div
-              className={`commercial-slide commercial-slide--${slide.layout}${active ? " is-active" : ""}`}
+              className={`commercial-slide${active ? " is-active" : ""}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
               aria-hidden={!active}
-              key={slide.title + slide.meta}
+              key={slide.slug}
             >
-              <div className="commercial-slide__content">
-                <div className="commercial-slide__photos">
-                  {slide.photos.map((photo) => (
-                    <ProjectPhoto
-                      photo={photo}
-                      active={active}
-                      loaded={loaded}
-                      key={photo.name}
-                    />
-                  ))}
-                </div>
-              </div>
+              {loaded && <ProjectPhoto project={slide} active={active} />}
             </div>
           );
         })}
@@ -241,7 +126,7 @@ export function ProjectCarousel() {
       <div className="commercial-carousel-caption">
         <div>
           <h3>{activeSlide.title}</h3>
-          <p className="eyebrow">{activeSlide.meta}</p>
+          <p className="eyebrow">{activeSlide.subtitle}</p>
         </div>
         <p className="eyebrow commercial-carousel-counter" aria-live="polite">
           {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}

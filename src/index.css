@@ -1281,38 +1281,9 @@ img { display: block; max-width: 100%; }
   transition: opacity 200ms ease;
 }
 .commercial-slide.is-active { opacity: 1; pointer-events: auto; }
-.commercial-slide__content { width: 100%; height: 100%; }
-.commercial-slide__photos {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: 16px;
-}
-.commercial-slide__photo {
-  min-width: 0;
-  overflow: hidden;
-  margin: 0;
-}
-.commercial-slide__photo picture,
-.commercial-slide__photo img { display: block; width: 100%; height: 100%; }
-.commercial-slide__photo img { object-fit: cover; }
-.commercial-slide--single-contain .commercial-slide__photos { display: block; }
-.commercial-slide--single-contain .commercial-slide__photo {
-  width: 100%;
-  height: 100%;
-  background: var(--sand);
-}
-.commercial-slide--single-contain .commercial-slide__photo img { object-fit: contain; }
-.commercial-slide--senior-center .commercial-slide__photo { aspect-ratio: 389 / 260; }
-.commercial-slide--school .commercial-slide__photo { aspect-ratio: 389 / 480; }
-.commercial-slide--office .commercial-slide__photos { display: flex; justify-content: center; }
-.commercial-slide--office .commercial-slide__photo {
-  width: 100%;
-  max-width: 1200px;
-  aspect-ratio: 3 / 1;
-}
+.commercial-slide picture,
+.commercial-slide img { display: block; width: 100%; height: 100%; }
+.commercial-slide img { object-fit: cover; object-position: center; }
 .carousel-arrow {
   position: absolute;
   z-index: 2;
@@ -1447,19 +1418,6 @@ img { display: block; max-width: 100%; }
   .commercial-hero-aside .btn { width: 100%; }
   .commercial-projects { padding: 64px 0; }
   .commercial-carousel-stage { height: 280px; }
-  .commercial-carousel-stage[data-active-slide="2"] { height: 355px; }
-  .commercial-carousel-stage[data-active-slide="3"] { height: 408px; }
-  .commercial-carousel-stage[data-active-slide="4"] { height: 233px; }
-  .commercial-slide__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .commercial-slide--single-contain .commercial-slide__photo { width: 100%; height: 100%; }
-  .commercial-slide--senior-center .commercial-slide__photo:first-child,
-  .commercial-slide--school .commercial-slide__photo:first-child { grid-column: 1 / -1; }
-  .commercial-slide--senior-center .commercial-slide__photo:first-child { aspect-ratio: 350 / 233; }
-  .commercial-slide--senior-center .commercial-slide__photo:not(:first-child) { aspect-ratio: 171 / 114; }
-  .commercial-slide--school .commercial-slide__photo:first-child { aspect-ratio: 350 / 260; }
-  .commercial-slide--school .commercial-slide__photo:not(:first-child) { aspect-ratio: 171 / 140; }
-  .commercial-slide--office .commercial-slide__photos { display: flex; }
-  .commercial-slide--office .commercial-slide__photo { aspect-ratio: 3 / 2; }
   .carousel-arrow { width: 40px; height: 40px; font-size: 18px; }
   .carousel-arrow--previous { left: 12px; }
   .carousel-arrow--next { right: 12px; }
