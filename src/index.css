@@ -839,9 +839,6 @@ img { display: block; max-width: 100%; }
   line-height: 30px;
 }
 .estimate-cta-button { width: auto; }
-.cta-button-arrow { display: inline-block; transition: transform 150ms ease; }
-.estimate-cta-button:hover .cta-button-arrow,
-.professionals-estimate-button:hover .cta-button-arrow { transform: translateX(3px); }
 .estimate-cta .cta-call { display: inline-block; margin-top: 16px; color: hsl(var(--background)); }
 .estimate-cta--light { color: var(--navy-900); background: var(--paper); }
 .estimate-cta--light .container-site > p:not(.eyebrow),
@@ -2178,3 +2175,52 @@ img { display: block; max-width: 100%; }
   .review-carousel { margin-top: 32px; }
   .review-carousel .google-review-card { padding: 24px; }
 }
+
+/* Motion: every button */
+.btn > span[aria-hidden="true"],
+[data-button] > span[aria-hidden="true"] { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active,
+  .btn:not(:disabled):active,
+  [data-button]:not(:disabled):active,
+  .field-file-button:active { scale: .96; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover > span[aria-hidden="true"],
+  [data-button]:hover > span[aria-hidden="true"] { animation: arrow-pass 420ms cubic-bezier(.3, .7, .2, 1); }
+  a[download]:hover > span[aria-hidden="true"] { animation-name: arrow-drop; }
+}
+
+@keyframes arrow-pass {
+  0% { opacity: 1; transform: translateX(0); }
+  45% { opacity: 0; transform: translateX(12px); }
+  46% { opacity: 0; transform: translateX(-12px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes arrow-drop {
+  0% { opacity: 1; transform: translateY(0); }
+  45% { opacity: 0; transform: translateY(12px); }
+  46% { opacity: 0; transform: translateY(-12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Motion: keep scrolling layers inside their sections */
+.hero,
+.professionals-hero,
+.residential-hero,
+.commercial-hero,
+.portfolio-hero,
+.portfolio-list-hero,
+.project-detail-title-band,
+.estimate-cta,
+.professionals-cta,
+.site-footer,
+.featured-image,
+.about-photo picture,
+.residential-coops-photo,
+.residential-process-photo,
+.commercial-how-we-work-photo,
+.professional-row-how .professional-photo,
+.professional-row-quality .professional-photo { overflow: clip; }

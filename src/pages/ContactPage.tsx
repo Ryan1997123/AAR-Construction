@@ -601,7 +601,7 @@ function InquiryForm() {
               aria-describedby={errors.drawings ? "drawings-error" : undefined}
               onChange={handleFilesChange}
             />
-            <label className="field-file-button" htmlFor="contact-drawings">Attach PDF or DWG +</label>
+            <label className="field-file-button" data-cursor="pointer" htmlFor="contact-drawings">Attach PDF or DWG +</label>
             {files.length > 0 && (
               <ul className="uploaded-file-list">
                 {files.map((file, index) => (

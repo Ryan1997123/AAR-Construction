@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ButtonMotion } from "@/components/ButtonMotion";
+import { ScrollParallax } from "@/components/ScrollParallax";
 import { HomePage } from "@/pages/HomePage";
 import { ContactPage } from "@/pages/ContactPage";
 import { AboutPage } from "@/pages/AboutPage";
@@ -114,6 +116,8 @@ function SiteLayout() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer showAudienceLinks={isHomePage} />
+      <ButtonMotion />
+      <ScrollParallax />
     </>
   );
 }
