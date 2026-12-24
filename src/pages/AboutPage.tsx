@@ -9,6 +9,10 @@ import armandoJrPhoto from "@/assets/images/about-armando-rodriguez-jr.jpg";
 import armandoJrPhotoWebp from "@/assets/images/about-armando-rodriguez-jr.webp";
 import armandoJrPhotoMobile from "@/assets/images/about-armando-rodriguez-jr-mobile.jpg";
 import armandoJrPhotoMobileWebp from "@/assets/images/about-armando-rodriguez-jr-mobile.webp";
+import teamPhoto from "@/assets/images/about/team-2400.jpg";
+import teamPhotoWebp from "@/assets/images/about/team-2400.webp";
+import teamPhotoMobile from "@/assets/images/about/team-1000.jpg";
+import teamPhotoMobileWebp from "@/assets/images/about/team-1000.webp";
 
 const founders = [
   {
@@ -76,9 +80,19 @@ export function AboutPage() {
             <PersonRow key={founder.name} {...founder} />
           ))}
           <figure className="about-team-photo">
-            <figcaption className="media-placeholder about-team-photo__placeholder">
-              [Team photo · caption TBD]
-            </figcaption>
+            <picture>
+              <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
+              <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
+              <source media="(max-width: 768px)" srcSet={teamPhotoMobile} type="image/jpeg" />
+              <img
+                src={teamPhoto}
+                alt="AAR Construction crew member working on a home's exterior"
+                width="1120"
+                height="520"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption className="photo-tag about-team-photo__caption">Our team on the job</figcaption>
           </figure>
         </div>
       </section>
