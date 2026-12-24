@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import projectData from "@/data/projects.json";
 import { EstimateCta } from "@/components/EstimateCta";
 import { PdfDownloadCard } from "@/components/PdfDownloadCard";
@@ -6,6 +7,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/motion/Reveal";
 
 export function PortfolioPage() {
+  const [columns, setColumns] = useState(() => window.innerWidth >= 1101 ? 3 : window.innerWidth >= 768 ? 2 : 1);
+  useEffect(() => {
+    const update = () => setColumns(window.innerWidth >= 1101 ? 3 : window.innerWidth >= 768 ? 2 : 1);
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
   const [searchParams] = useSearchParams();
   const type = searchParams.get("type");
   const listType = type === "residential" || type === "commercial" ? type : null;
@@ -48,7 +55,7 @@ export function PortfolioPage() {
 
           <div className="portfolio-grid">
             {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={(index % 3) * 0.08}>
+              <Reveal key={project.slug} delay={(index % columns) * 0.08}>
                 <ProjectCard project={listType ? { ...project, index: String(index + 1).padStart(2, "0") } : project} />
               </Reveal>
             ))}
