@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createBrowserRouter, matchPath, Navigate, Route, Routes, useLocation, useViewTransitionState } from "react-router-dom";
+import { createBrowserRouter, matchPath, Navigate, useLocation, useOutlet, useViewTransitionState } from "react-router-dom";
 import { RouterProvider } from "react-router/dom";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -22,6 +22,7 @@ import projectDetails from "@/data/project-details.json";
 
 function SiteLayout() {
   const location = useLocation();
+  const outlet = useOutlet();
   const { pathname, search } = location;
   const routeKey = `${pathname}${search}`;
   const [readyRoute, setReadyRoute] = useState(routeKey);
@@ -119,20 +120,7 @@ function SiteLayout() {
           transition={{ duration: reducedMotion ? 0 : 0.4, ease: EASE }}
           onAnimationComplete={() => setReadyRoute(routeKey)}
         >
-      <Routes location={location}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/professionals" element={<ProfessionalsPage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
-        <Route path="/portfolio/residential" element={<Navigate to="/portfolio?type=residential" replace />} />
-        <Route path="/portfolio/commercial" element={<Navigate to="/portfolio?type=commercial" replace />} />
-        <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/thank-you" element={<ThankYouPage />} />
-        <Route path="/commercial" element={<CommercialPage />} />
-        <Route path="/residential" element={<ResidentialPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          {outlet}
         <ButtonStroke />
         <ScrollParallax />
         </motion.div>
@@ -143,7 +131,24 @@ function SiteLayout() {
   );
 }
 
-const router = createBrowserRouter([{ path: "*", element: <SiteLayout /> }]);
+const router = createBrowserRouter([{
+  path: "/",
+  element: <SiteLayout />,
+  children: [
+    { index: true, element: <HomePage /> },
+    { path: "professionals", element: <ProfessionalsPage /> },
+    { path: "portfolio", element: <PortfolioPage /> },
+    { path: "portfolio/residential", element: <Navigate to="/portfolio?type=residential" replace /> },
+    { path: "portfolio/commercial", element: <Navigate to="/portfolio?type=commercial" replace /> },
+    { path: "portfolio/:slug", element: <ProjectDetailPage /> },
+    { path: "about", element: <AboutPage /> },
+    { path: "contact", element: <ContactPage /> },
+    { path: "thank-you", element: <ThankYouPage /> },
+    { path: "commercial", element: <CommercialPage /> },
+    { path: "residential", element: <ResidentialPage /> },
+    { path: "*", element: <Navigate to="/" replace /> },
+  ],
+}]);
 
 export default function App() {
   return (
