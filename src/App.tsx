@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { createBrowserRouter, matchPath, Navigate, Route, Routes, useLocation, useViewTransitionState } from "react-router-dom";
+import { RouterProvider } from "react-router/dom";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ButtonMotion } from "@/components/ButtonMotion";
@@ -24,6 +25,15 @@ function SiteLayout() {
   const { pathname, search } = location;
   const routeKey = `${pathname}${search}`;
   const [readyRoute, setReadyRoute] = useState(routeKey);
+  const isViewTransitioning = useViewTransitionState(location);
+  const [pageTransition, setPageTransition] = useState({ routeKey, generation: 0, skipFade: false });
+  if (pageTransition.routeKey !== routeKey) {
+    setPageTransition({
+      routeKey,
+      generation: pageTransition.generation + (isViewTransitioning ? 1 : 0),
+      skipFade: isViewTransitioning,
+    });
+  }
   const reducedMotion = useReducedMotionPreference();
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
@@ -35,6 +45,10 @@ function SiteLayout() {
   const projectSlug = matchPath("/portfolio/:slug", pathname)?.params.slug;
   const project = projectDetails.find((item) => item.slug === projectSlug);
   const portfolioType = isPortfolioPage ? new URLSearchParams(search).get("type") : null;
+
+  useEffect(() => {
+    if (pageTransition.skipFade) setReadyRoute(routeKey);
+  }, [pageTransition.skipFade, routeKey]);
 
   useEffect(() => {
     const pageMetadata = project
@@ -96,10 +110,10 @@ function SiteLayout() {
     <>
       <SmoothScroll readyRoute={readyRoute} />
       <SiteHeader />
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence key={pageTransition.generation} mode="wait" initial={false}>
         <motion.div
           key={routeKey}
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={reducedMotion || pageTransition.skipFade ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.2 } }}
           transition={{ duration: reducedMotion ? 0 : 0.4, ease: EASE }}
@@ -129,12 +143,12 @@ function SiteLayout() {
   );
 }
 
+const router = createBrowserRouter([{ path: "*", element: <SiteLayout /> }]);
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: EASE }}>
-      <BrowserRouter>
-        <SiteLayout />
-      </BrowserRouter>
+      <RouterProvider router={router} />
     </MotionConfig>
   );
 }

@@ -1,6 +1,9 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, Navigate, useParams, useViewTransitionState } from "react-router-dom";
 import { SITE } from "@/config/site";
 import projectDetails from "@/data/project-details.json";
+import projectCards from "@/data/projects.json";
+import { getProjectImages } from "@/lib/projectImages";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { CountUp } from "@/components/motion/CountUp";
@@ -23,6 +26,8 @@ function ProjectPhoto({
   thumbnail = false,
   eager = false,
   delay = 0,
+  transitioning = false,
+  transitionImage,
 }: {
   project: Project;
   photo: Photo;
@@ -31,6 +36,8 @@ function ProjectPhoto({
   thumbnail?: boolean;
   eager?: boolean;
   delay?: number;
+  transitioning?: boolean;
+  transitionImage?: string;
 }) {
   const path = `/src/assets/images/project-details/${project.imageFolder}/${photo.file}`;
   const small = images[`${path}-sm.webp`];
@@ -54,7 +61,22 @@ function ProjectPhoto({
       />
     </picture>
   );
-  return thumbnail ? picture : <ImageReveal className={className} delay={delay} onLoad={eager} scale={eager ? 1.06 : 1.08} duration={eager ? 1.6 : 1}>{picture}</ImageReveal>;
+  return thumbnail ? picture : (
+    <ImageReveal
+      className={className}
+      delay={delay}
+      onLoad={eager}
+      scale={eager ? 1.06 : 1.08}
+      duration={eager ? 1.6 : 1}
+      immediate={transitioning}
+      style={eager ? {
+        viewTransitionName: `project-${project.slug}`,
+        ...(transitionImage ? { backgroundImage: `url("${transitionImage}")`, backgroundSize: "cover", backgroundPosition: "center" } : {}),
+      } : undefined}
+    >
+      {picture}
+    </ImageReveal>
+  );
 }
 
 function ProjectLink({ slug, direction }: { slug: string; direction: "previous" | "next" }) {
@@ -76,11 +98,15 @@ function ProjectLink({ slug, direction }: { slug: string; direction: "previous" 
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
+  const isViewTransitioning = useViewTransitionState(`/portfolio/${slug ?? ""}`);
+  const [enteredWithViewTransition] = useState(isViewTransitioning);
   const project = projectDetails.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/portfolio" replace />;
   const mainPhoto = project.images[0];
   if (!mainPhoto) throw new Error(`Missing main image for "${project.slug}"`);
   const commercial = project.category === "commercial";
+  const projectCard = projectCards.find((item) => item.slug === project.slug);
+  if (!projectCard) throw new Error(`Missing card for project "${project.slug}"`);
 
   return (
     <main id="main-content" className="project-detail">
@@ -95,7 +121,7 @@ export function ProjectDetailPage() {
       </section>
 
       <div className="container-site">
-        <ProjectPhoto project={project} photo={mainPhoto} sizes="(max-width: 1239px) calc(100vw - 40px), 1200px" className="project-detail-main-photo" eager />
+        <ProjectPhoto project={project} photo={mainPhoto} sizes="(max-width: 1239px) calc(100vw - 40px), 1200px" className="project-detail-main-photo" eager transitioning={isViewTransitioning} transitionImage={enteredWithViewTransition ? getProjectImages(projectCard).webp : undefined} />
 
         {project.stats && project.stats.length > 0 && (
           <div className="project-detail-stats">

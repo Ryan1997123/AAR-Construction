@@ -2,25 +2,9 @@ import { Link } from "react-router-dom";
 import projectData from "@/data/projects.json";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Photo } from "@/components/motion/Photo";
+import { getProjectImages } from "@/lib/projectImages";
 
 type Project = (typeof projectData)[number];
-
-const projectImages = import.meta.glob<string>(
-  "/src/assets/images/projects/*.{webp,jpg}",
-  { eager: true, query: "?url", import: "default" },
-);
-
-function getProjectImages(project: Project) {
-  const path = `/src/assets/images/projects/${project.image}`;
-  const webp = projectImages[`${path}.webp`];
-  const jpg = projectImages[`${path}.jpg`];
-
-  if (!webp || !jpg) {
-    throw new Error(`Missing project image formats for "${project.slug}"`);
-  }
-
-  return { webp, jpg };
-}
 
 export function ProjectCard({ project }: { project: Project }) {
   const { webp, jpg } = getProjectImages(project);
@@ -29,8 +13,9 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link
       className="project-card"
       to={`/portfolio/${project.slug}`}
+      viewTransition
     >
-      <ImageReveal as="span" className="project-card__image">
+      <ImageReveal as="span" className="project-card__image" style={{ viewTransitionName: `project-${project.slug}` }}>
         <picture>
           <source srcSet={webp} type="image/webp" />
           <Photo

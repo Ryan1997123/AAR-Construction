@@ -58,6 +58,11 @@ main :is(.featured-image, .image-reveal-fill, .project-card__image, .project-det
 img[data-content-photo] { opacity: 0; }
 img[data-content-photo="loaded"], img[data-content-photo="cached"], img[data-content-photo="error"] { opacity: 1; }
 img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--navy-900);
   outline-offset: 3px;

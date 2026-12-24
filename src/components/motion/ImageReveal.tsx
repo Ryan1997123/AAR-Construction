@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DUR, EASE, VIEWPORT, useReducedMotionPreference } from "@/lib/motion";
 
-export function ImageReveal({ children, className, as = "div", delay = 0, x = 0, onLoad = false, scale = 1.08, duration = DUR.image }: {
+export function ImageReveal({ children, className, as = "div", delay = 0, x = 0, onLoad = false, scale = 1.08, duration = DUR.image, immediate = false, style }: {
   children: ReactNode;
   className?: string;
   as?: "div" | "span";
@@ -11,16 +11,18 @@ export function ImageReveal({ children, className, as = "div", delay = 0, x = 0,
   onLoad?: boolean;
   scale?: number;
   duration?: number;
+  immediate?: boolean;
+  style?: CSSProperties;
 }) {
   const reducedMotion = useReducedMotionPreference();
   const Container = as === "span" ? motion.span : motion.div;
   return (
     <Container
       className={className}
-      style={{ overflow: "hidden" }}
-      initial={reducedMotion ? false : "hidden"}
-      whileInView={reducedMotion || onLoad ? undefined : "visible"}
-      animate={reducedMotion || onLoad ? "visible" : undefined}
+      style={{ ...style, overflow: "hidden" }}
+      initial={reducedMotion || immediate ? false : "hidden"}
+      whileInView={reducedMotion || immediate || onLoad ? undefined : "visible"}
+      animate={reducedMotion || immediate || onLoad ? "visible" : undefined}
       viewport={VIEWPORT}
     >
       <motion.span
