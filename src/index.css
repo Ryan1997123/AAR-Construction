@@ -110,8 +110,10 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 }
 .text-link::after { position: absolute; right: 0; bottom: -3px; left: 0; height: 1px; background: currentColor; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
 .text-link:hover::after, .text-link:focus-visible::after { transform: scaleX(1); }
-.text-link > img, .text-link > .mask-icon, .text-link > span[aria-hidden="true"] { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
-.text-link:hover > img, .text-link:hover > .mask-icon, .text-link:hover > span[aria-hidden="true"] { transform: translateX(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .text-link > img, .text-link > .mask-icon, .text-link > span[aria-hidden="true"] { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .text-link:hover > img, .text-link:hover > .mask-icon, .text-link:hover > span[aria-hidden="true"] { transform: translateX(3px); }
+}
 .arrow-icon { width: 14px; height: 14px; }
 
 .site-header-shell { position: sticky; top: 0; z-index: 50; }
@@ -720,6 +722,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   object-fit: cover;
   transition: transform 300ms ease-out;
 }
+.project-card__photo[data-content-photo="loaded"] { transition: transform 300ms ease-out, opacity .6s cubic-bezier(.22, 1, .36, 1); }
 .project-card:hover .project-card__photo,
 .project-card:focus-visible .project-card__photo { transform: scale(1.03); }
 .project-card__caption {
