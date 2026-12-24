@@ -97,16 +97,16 @@ export function CommercialPage() {
         <div className="container-site commercial-how-we-work-grid">
           <figure className="commercial-how-we-work-photo">
             <ImageReveal className="image-reveal-fill">
-            <picture>
-              <source srcSet={ownersPhotoWebp} type="image/webp" />
-              <img
-                src={ownersPhotoJpg}
-                alt="AAR crew and truck on a job site"
-                width="480"
-                height="638"
-                loading="lazy"
-              />
-            </picture>
+              <picture>
+                <source srcSet={ownersPhotoWebp} type="image/webp" />
+                <img
+                  src={ownersPhotoJpg}
+                  alt="AAR crew and truck on a job site"
+                  width="480"
+                  height="638"
+                  loading="lazy"
+                />
+              </picture>
             </ImageReveal>
           </figure>
           <div className="commercial-how-we-work-copy">

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
@@ -232,18 +232,18 @@ export function ResidentialPage() {
         <div className="container-site residential-coops-grid">
           <figure className="residential-coops-photo">
             <ImageReveal className="image-reveal-fill">
-            <picture>
-              <source media="(max-width: 767px)" srcSet={coopsMobileWebp} type="image/webp" />
-              <source media="(max-width: 767px)" srcSet={coopsMobileJpg} />
-              <source srcSet={coopsDesktopWebp} type="image/webp" />
-              <img
-                src={coopsDesktopJpg}
-                alt="Co-op building entrance in New York City"
-                width="600"
-                height="460"
-                loading="lazy"
-              />
-            </picture>
+              <picture>
+                <source media="(max-width: 767px)" srcSet={coopsMobileWebp} type="image/webp" />
+                <source media="(max-width: 767px)" srcSet={coopsMobileJpg} />
+                <source srcSet={coopsDesktopWebp} type="image/webp" />
+                <img
+                  src={coopsDesktopJpg}
+                  alt="Co-op building entrance in New York City"
+                  width="600"
+                  height="460"
+                  loading="lazy"
+                />
+              </picture>
             </ImageReveal>
           </figure>
           <div className="residential-coops-copy">
@@ -260,15 +260,15 @@ export function ResidentialPage() {
         <div className="container-site residential-process-grid">
           <div className="residential-process-copy">
             <h2>Our Process</h2>
-            <ol className="residential-process-steps">
+            <RevealGroup as="ol" className="residential-process-steps">
               {processSteps.map((step, index) => (
-                <li className="process-step" key={step.title}>
+                <Reveal as="li" className="process-step" key={step.title}>
                   <p className="eyebrow process-step__number">Step 0{index + 1}</p>
                   <h3>{step.title}</h3>
                   <p className="process-step__description">{step.description}</p>
-                </li>
+                </Reveal>
               ))}
-            </ol>
+            </RevealGroup>
           </div>
           <figure className="residential-process-photo">
             <picture>

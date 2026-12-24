@@ -4,6 +4,7 @@ import { DUR, EASE, VIEWPORT, useReducedMotionPreference } from "@/lib/motion";
 
 const GroupContext = createContext(false);
 const tags = { div: motion.div, h1: motion.h1, h2: motion.h2, p: motion.p, li: motion.li };
+const groupTags = { div: motion.div, ul: motion.ul, ol: motion.ol };
 
 type RevealProps = {
   as?: keyof typeof tags;
@@ -35,15 +36,17 @@ export function Reveal({ as = "div", delay = 0, children, ...props }: RevealProp
   );
 }
 
-export function RevealGroup({ children, stagger = 0.08, className }: {
+export function RevealGroup({ children, stagger = 0.08, className, as = "div" }: {
   children: ReactNode;
   stagger?: number;
   className?: string;
+  as?: keyof typeof groupTags;
 }) {
   const reducedMotion = useReducedMotionPreference();
+  const Component = groupTags[as];
   return (
     <GroupContext.Provider value={!reducedMotion}>
-      <motion.div
+      <Component
         className={className}
         initial={reducedMotion ? false : "hidden"}
         whileInView={reducedMotion ? undefined : "visible"}
@@ -51,7 +54,7 @@ export function RevealGroup({ children, stagger = 0.08, className }: {
         variants={{ visible: { transition: { staggerChildren: stagger } } }}
       >
         {children}
-      </motion.div>
+      </Component>
     </GroupContext.Provider>
   );
 }

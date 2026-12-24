@@ -70,16 +70,16 @@ export function ProfessionalsPage() {
             <article className="professional-row professional-row-how">
               <figure className="professional-photo">
                 <ImageReveal className="image-reveal-fill">
-                <picture>
-                  <source srcSet={howWeWorkImage} type="image/webp" />
-                  <img
-                    src={howWeWorkFallback}
-                    alt="AAR crew framing a new opening during a renovation in Sleepy Hollow, New York"
-                    width="765"
-                    height="586"
-                    loading="lazy"
-                  />
-                </picture>
+                  <picture>
+                    <source srcSet={howWeWorkImage} type="image/webp" />
+                    <img
+                      src={howWeWorkFallback}
+                      alt="AAR crew framing a new opening during a renovation in Sleepy Hollow, New York"
+                      width="765"
+                      height="586"
+                      loading="lazy"
+                    />
+                  </picture>
                 </ImageReveal>
               </figure>
               <div className="professional-copy">

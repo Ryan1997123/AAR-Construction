@@ -84,18 +84,18 @@ export function AboutPage() {
           ))}
           <figure className="about-team-photo">
             <ImageReveal className="image-reveal-fill">
-            <picture>
-              <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
-              <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
-              <source media="(max-width: 768px)" srcSet={teamPhotoMobile} type="image/jpeg" />
-              <img
-                src={teamPhoto}
-                alt="AAR Construction crew member working on a home's exterior"
-                width="1120"
-                height="520"
-                loading="lazy"
-              />
-            </picture>
+              <picture>
+                <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
+                <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
+                <source media="(max-width: 768px)" srcSet={teamPhotoMobile} type="image/jpeg" />
+                <img
+                  src={teamPhoto}
+                  alt="AAR Construction crew member working on a home's exterior"
+                  width="1120"
+                  height="520"
+                  loading="lazy"
+                />
+              </picture>
             </ImageReveal>
           </figure>
         </div>
