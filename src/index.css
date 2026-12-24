@@ -2150,6 +2150,11 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 .project-detail-cta-actions .eyebrow { margin: 16px 0 0; color: var(--navy-200); }
 .project-detail-cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
+@media (min-width: 768px) {
+  .project-detail-stats { justify-content: space-between; }
+  .project-detail-stat:last-child { text-align: right; }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .project-detail-story { gap: 40px; }
 }
