@@ -2106,7 +2106,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 .project-lightbox .yarl__button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 @media (hover: hover) {
   .project-lightbox :is(.yarl__slide, .yarl__slide_wrapper) { cursor: zoom-out; }
-  .project-lightbox .yarl__slide_image { cursor: default; }
+  .project-lightbox :is(.yarl__slide_image, .yarl__slide_captions_container, .yarl__slide_placeholder) { cursor: default; }
   .project-lightbox .yarl__button:not(:disabled):hover { color: var(--navy-900); background: #fff; }
 }
 .project-lightbox-counter { position: absolute; top: 20px; left: 24px; color: #fff; font: 500 12px/16px var(--font-mono); text-transform: uppercase; }
