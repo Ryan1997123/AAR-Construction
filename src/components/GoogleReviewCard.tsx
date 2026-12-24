@@ -30,7 +30,7 @@ export function GoogleReviewCard({ name, detail, photo, profileUrl, rating, sour
         </span>
         <div className="google-review-card__identity">
           <h3>
-            {profileUrl ? <a href={profileUrl} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+            {profileUrl ? <a href={profileUrl} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a> : name}
           </h3>
           {detail && <p>{detail}</p>}
         </div>

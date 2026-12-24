@@ -469,6 +469,7 @@ function InquiryForm() {
               value={values.name}
               onChange={(event) => updateValue("name", event.currentTarget.value)}
               required
+              aria-required="true"
             />
             <ErrorMessage id="name-error" message={errors.name} />
           </div>
@@ -503,6 +504,7 @@ function InquiryForm() {
               value={values.email}
               onChange={(event) => updateValue("email", event.currentTarget.value)}
               required
+              aria-required="true"
             />
             <ErrorMessage id="email-error" message={errors.email} />
           </div>
@@ -521,6 +523,7 @@ function InquiryForm() {
               value={values.phone}
               onChange={(event) => updateValue("phone", event.currentTarget.value)}
               required
+              aria-required="true"
             />
             <ErrorMessage id="phone-error" message={errors.phone} />
           </div>
@@ -538,6 +541,7 @@ function InquiryForm() {
               value={values.projectAddress}
               onChange={(event) => updateValue("projectAddress", event.currentTarget.value)}
               required
+              aria-required="true"
             />
             <ErrorMessage id="projectAddress-error" message={errors.projectAddress} />
           </div>
@@ -559,6 +563,7 @@ function InquiryForm() {
                   }
                 }}
                 required
+                aria-required="true"
               >
                 <option value="" disabled>Residential or commercial</option>
                 <option value="residential">Residential</option>
@@ -643,6 +648,7 @@ function InquiryForm() {
               value={values.message}
               onChange={(event) => updateValue("message", event.currentTarget.value)}
               required
+              aria-required="true"
             />
             <ErrorMessage id="message-error" message={errors.message} />
           </div>
@@ -687,6 +693,7 @@ function ContactDetailsPanel() {
           <DetailRow label={office.label} key={office.label}>
             <a href={office.maps} target="_blank" rel="noopener noreferrer">
               {office.lines[0]}<br />{office.lines[1]}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </DetailRow>
         ))}

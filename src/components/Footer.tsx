@@ -82,8 +82,8 @@ export function Footer({
                   key={social.name}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`AAR Construction on ${social.name} (opens in a new tab)`}
                 >
+                  <span className="sr-only">AAR Construction on {social.name} (opens in a new tab)</span>
                   <span
                     className="mask-icon"
                     style={{
@@ -106,6 +106,7 @@ export function Footer({
                 <span className="footer-office-label">{office.label}:</span>{" "}
                 <a href={office.maps} target="_blank" rel="noopener noreferrer">
                   {office.lines[0]}<br />{office.lines[1]}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </address>
             ))}
@@ -123,12 +124,12 @@ export function Footer({
                     key={membership.name}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${membership.name} (opens in a new tab)`}
                   >
                     <picture>
                       {"webp" in logo && <source type="image/webp" srcSet={logo.webp} />}
                       <img src={logo.src} alt={membership.name} width="130" height="40" loading="lazy" />
                     </picture>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 );
               })}

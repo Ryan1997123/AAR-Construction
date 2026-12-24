@@ -153,10 +153,10 @@ export function ProfessionalsPage() {
             className="text-link google-reviews-link"
             href={professionals.googleReviewsSearch}
             target="_blank"
-            rel="noreferrer"
-            aria-label="Read what professionals say on Google (opens in a new tab)"
+            rel="noopener noreferrer"
           >
             Read what professionals say on Google <MaskIcon src={arrowIcon} />
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </section>

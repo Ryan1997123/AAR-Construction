@@ -62,6 +62,7 @@ export function CommercialPage() {
 
       <section className="commercial-projects">
         <div className="container-site">
+          <h2 className="sr-only">Featured commercial projects</h2>
           <ProjectCarousel />
           <div className="text-intro commercial-intro">
             {intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

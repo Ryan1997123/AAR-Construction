@@ -75,7 +75,8 @@ export function AboutPage() {
 
       <section className="about-founders">
         <div className="container-site about-founders__content">
-          <h2>About</h2>
+          <h1>About</h1>
+          <h2 className="sr-only">Our founders</h2>
           {founders.map((founder) => (
             <PersonRow key={founder.name} {...founder} />
           ))}

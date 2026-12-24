@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Ticker } from "motion-plus/react";
 import { firms } from "@/data/firms";
 
@@ -12,7 +12,15 @@ const logos = firms.map((firm) => (
 
 export function FirmLogos() {
   const [paused, setPaused] = useState(false);
-  const [reducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    preference.addEventListener("change", update);
+    update();
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   return (
     <section className="firms" id="firms" aria-labelledby="firms-title">

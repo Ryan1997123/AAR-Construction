@@ -7,6 +7,7 @@ type VideoHeroProps = {
   poster?: string;
   posterWebp?: string;
   caption?: string;
+  captionsSrc?: string;
 };
 
 function getEmbedSource(src: string) {
@@ -44,7 +45,7 @@ function getEmbedSource(src: string) {
   return null;
 }
 
-export function VideoHero({ src, mobileSrc, poster, posterWebp, caption }: VideoHeroProps) {
+export function VideoHero({ src, mobileSrc, poster, posterWebp, caption, captionsSrc }: VideoHeroProps) {
   const [activeSrc, setActiveSrc] = useState<string | null>(null);
   const embedSource = activeSrc ? getEmbedSource(activeSrc) : null;
 
@@ -70,7 +71,9 @@ export function VideoHero({ src, mobileSrc, poster, posterWebp, caption }: Video
               playsInline
               preload="none"
               aria-label="AAR Construction about video"
-            />
+            >
+              {captionsSrc && <track kind="captions" src={captionsSrc} srcLang="en" label="English" default />}
+            </video>
           )
         ) : (
           <div className="video-hero__poster">

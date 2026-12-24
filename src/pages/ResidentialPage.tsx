@@ -104,6 +104,7 @@ export function ResidentialPage() {
 
       <section className="residential-homes">
         <div className="container-site">
+          <h2 className="sr-only">Featured residential project</h2>
           <article className="res-project-one">
             <div className="res-project-one-row">
               <figure className="res-project-one-photo">
