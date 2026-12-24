@@ -35,21 +35,27 @@ export function ThankYouPage() {
           <RevealGroup as="ol" className="thank-you-steps">
             <Reveal as="li" className="process-step">
               <LineDraw className="process-step__bar" />
-              <p className="eyebrow process-step__number">Step 01</p>
-              <h3>We review your inquiry</h3>
-              <p className="process-step__description">Our team goes through your project details, drawings and timeline.</p>
+              <Reveal className="process-step__content" delay={0.8}>
+                <p className="eyebrow process-step__number">Step 01</p>
+                <h3>We review your inquiry</h3>
+                <p className="process-step__description">Our team goes through your project details, drawings and timeline.</p>
+              </Reveal>
             </Reveal>
             <Reveal as="li" className="process-step">
               <LineDraw className="process-step__bar" />
-              <p className="eyebrow process-step__number">Step 02</p>
-              <h3>We get back to you shortly</h3>
-              <p className="process-step__description">By phone or email, from <a href={SITE.email.href}>{SITE.email.display}</a>.</p>
+              <Reveal className="process-step__content" delay={0.8}>
+                <p className="eyebrow process-step__number">Step 02</p>
+                <h3>We get back to you shortly</h3>
+                <p className="process-step__description">By phone or email, from <a href={SITE.email.href}>{SITE.email.display}</a>.</p>
+              </Reveal>
             </Reveal>
             <Reveal as="li" className="process-step">
               <LineDraw className="process-step__bar" />
-              <p className="eyebrow process-step__number">Step 03</p>
-              <h3>Consultation and site walkthrough</h3>
-              <p className="process-step__description">Meet with one of our team members to discuss existing conditions, scope of work, and timeline requirements.</p>
+              <Reveal className="process-step__content" delay={0.8}>
+                <p className="eyebrow process-step__number">Step 03</p>
+                <h3>Consultation and site walkthrough</h3>
+                <p className="process-step__description">Meet with one of our team members to discuss existing conditions, scope of work, and timeline requirements.</p>
+              </Reveal>
             </Reveal>
           </RevealGroup>
           <div className="thank-you-call">

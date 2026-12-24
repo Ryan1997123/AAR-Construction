@@ -244,9 +244,11 @@ export function ResidentialPage() {
             {services.map((service, index) => (
               <Reveal as="article" className="service-item" key={service.name} delay={(index % 3) * 0.08}>
                 <LineDraw className="service-item__bar" />
-                <p className="eyebrow service-item__number">0{index + 1}</p>
-                <h3>{service.name}</h3>
-                <p className="service-item__description">{service.description}</p>
+                <Reveal delay={0.8}>
+                  <p className="eyebrow service-item__number">0{index + 1}</p>
+                  <h3>{service.name}</h3>
+                  <p className="service-item__description">{service.description}</p>
+                </Reveal>
               </Reveal>
             ))}
           </div>
@@ -289,9 +291,11 @@ export function ResidentialPage() {
               {processSteps.map((step, index) => (
                 <Reveal as="li" className="process-step" key={step.title}>
                   <LineDraw className="process-step__bar" />
-                  <p className="eyebrow process-step__number">Step 0{index + 1}</p>
-                  <h3>{step.title}</h3>
-                  <p className="process-step__description">{step.description}</p>
+                  <Reveal className="process-step__content" delay={0.8}>
+                    <p className="eyebrow process-step__number">Step 0{index + 1}</p>
+                    <h3>{step.title}</h3>
+                    <p className="process-step__description">{step.description}</p>
+                  </Reveal>
                 </Reveal>
               ))}
             </RevealGroup>

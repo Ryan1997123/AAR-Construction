@@ -90,9 +90,11 @@ export function CommercialPage() {
             {services.map((service, index) => (
               <Reveal as="article" className="service-item" key={service.name} delay={(index % 3) * 0.08}>
                 <LineDraw className="service-item__bar" />
-                <p className="eyebrow service-item__number">0{index + 1}</p>
-                <h3>{service.name}</h3>
-                <p className="service-item__description">{service.description}</p>
+                <Reveal delay={0.8}>
+                  <p className="eyebrow service-item__number">0{index + 1}</p>
+                  <h3>{service.name}</h3>
+                  <p className="service-item__description">{service.description}</p>
+                </Reveal>
               </Reveal>
             ))}
           </div>
