@@ -256,6 +256,7 @@
     "category": "residential",
     "title": "White Plains, New York",
     "subtitle": "Ground-up Build",
+    "year": 2025,
     "story": [
       "Approaching this project as both builders and investors, AAR Construction participated in the development of an existing parcel of land into three independent residential lots. Our involvement extended beyond conventional construction services, allowing us to navigate the financial considerations, development costs, and logistical complexities associated with ground-up residential development. This dual perspective informed our approach to efficiency, resource allocation, and long-term property value.",
       "Beginning with undeveloped land, we established entirely new utility infrastructure, including electrical and plumbing systems, while overseeing every stage of construction. From laying the foundation to installing the final mailbox, our team coordinated the numerous disciplines required to deliver a complete, move-in-ready residence. Through detailed planning and efficient construction management, the home was completed in less than six months.",
@@ -277,10 +278,6 @@
       {
         "label": "Size",
         "value": "2,300 sq ft · 4 bed, 3.5 bath"
-      },
-      {
-        "label": "Completed",
-        "value": "2025"
       }
     ],
     "galleryCaption": "Gallery · Bedroom, dining, living room, bath, backyard, kitchen",
@@ -344,6 +341,7 @@
     "category": "residential",
     "title": "Tuckahoe, New York",
     "subtitle": "Multi Family Home Full Gut Renovation",
+    "year": 2025,
     "story": [
       "Developed with the property owner's investment objectives in mind, this renovation consisted of transforming an existing residence into a two-family home. Every detail was intentional from layouts to material selections in order to accommodate the demands of long-term residential use.",
       "The reconfiguration of the residence required extensive interior demolition and significant structural modifications, including the installation of new structural beams to accommodate the proposed two-family layout. Beyond the interior finishes, we invested in the property's durability, fully replacing the electrical and plumbing systems while carrying out extensive interior and exterior renovations.",
@@ -365,10 +363,6 @@
       {
         "label": "Size",
         "value": "3,512 sq ft · 4 bed, 4 bath"
-      },
-      {
-        "label": "Completed",
-        "value": "2025"
       }
     ],
     "galleryCaption": "Gallery · Kitchen, bedrooms, living room, bath, patio",
@@ -432,6 +426,7 @@
     "category": "residential",
     "title": "Hyde Park, New York",
     "subtitle": "Single Family Home Full Gut Renovation",
+    "year": 2024,
     "story": [
       "From the initial acquisition to the moment we handed the keys to its new owner, AAR Construction oversaw every phase of this property's development. Situated in the Hudson Valley, this single-story ranch residence with a fully finished basement presented an opportunity to express our own architectural taste while reimagining the traditional ranch home. With complete creative control, we were intentional about every detail, from the reconfiguration of the interior layout to the selection of materials and finishes, creating a home that felt open, warm, and timeless.",
       "We carried out significant structural modifications that allowed us to create an expansive living area centered around a fireplace. An open-concept kitchen with a generously sized island was installed. Our work transformed the previously dated interior into an inviting living space.",
@@ -453,10 +448,6 @@
       {
         "label": "Size",
         "value": "2,300 sq ft · 4 bed, 2.5 bath"
-      },
-      {
-        "label": "Completed",
-        "value": "2024"
       }
     ],
     "galleryCaption": "Gallery · Kitchen, fireplace, exterior, living spaces, bath",
@@ -520,6 +511,7 @@
     "category": "residential",
     "title": "White Plains, New York",
     "subtitle": "Single Family Home Interior Renovation",
+    "year": 2024,
     "story": [
       "When the homeowners approached AAR Construction, their vision was to breathe new life into a home whose interiors had become outdated over the years. Rather than completely reconfiguring the interior layout, we sought to maximize the potential of the existing spaces.",
       "The scope of the renovation consisted of full painting and plasterwork, rejuvenating the hardwood floors hidden by carpet, and the introduction of a new kitchen designed to complement the home's renewed interior. Through thoughtful design choices and quality craftsmanship, these improvements transformed the previously dated interior into a more cohesive, comfortable, and inviting living environment.",
@@ -541,10 +533,6 @@
       {
         "label": "Size",
         "value": "2,500 sq ft · 4 bed, 3 bath"
-      },
-      {
-        "label": "Completed",
-        "value": "2024"
       }
     ],
     "galleryCaption": "Gallery · Bedroom, dining, kitchen, bath, living room",
@@ -608,6 +596,7 @@
     "category": "commercial",
     "title": "White Plains, New York",
     "subtitle": "Ground-up Modular Home",
+    "year": 2022,
     "stats": [
       {
         "label": "Start to finish",
@@ -710,6 +699,7 @@
     "category": "commercial",
     "title": "Riverdale, New York",
     "subtitle": "Senior Center Rooftop Terrace",
+    "year": 2025,
     "stats": [
       {
         "label": "Center closed",
@@ -808,6 +798,7 @@
     "category": "commercial",
     "title": "Riverdale, New York",
     "subtitle": "School General Remodeling",
+    "year": 2026,
     "stats": [
       {
         "label": "School closed",
@@ -906,6 +897,7 @@
     "category": "commercial",
     "title": "Bronxville, New York",
     "subtitle": "Office Renovation",
+    "year": 2026,
     "stats": [
       {
         "label": "Start to finish",

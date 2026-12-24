@@ -108,6 +108,8 @@ function SiteLayout() {
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/residential" element={<Navigate to="/portfolio?type=residential" replace />} />
+        <Route path="/portfolio/commercial" element={<Navigate to="/portfolio?type=commercial" replace />} />
         <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

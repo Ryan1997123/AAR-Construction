@@ -112,6 +112,12 @@ export function ProjectDetailPage() {
                 <dd>{spec.value}</dd>
               </div>
             ))}
+            {project.year && (
+              <div className="project-detail-spec">
+                <dt className="eyebrow">Year</dt>
+                <dd>{project.year}</dd>
+              </div>
+            )}
           </dl>
         </section>
 
