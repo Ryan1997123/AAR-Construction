@@ -1464,12 +1464,20 @@ img { display: block; max-width: 100%; }
   place-items: center;
   background: var(--navy-900);
 }
-.video-hero__poster > img {
+.video-hero__poster > picture,
+.video-hero__poster::after {
   position: absolute;
   inset: 0;
+}
+.video-hero__poster > picture > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.video-hero__poster::after {
+  background: rgb(0 12 65 / 20%);
+  content: "";
+  pointer-events: none;
 }
 .video-hero__media { border: 0; }
 .video-hero__caption {
@@ -1591,11 +1599,8 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 767px) {
-  .about-video-section { padding-top: 24px; }
-  .video-hero__frame { aspect-ratio: 350 / 240; }
+  .video-hero__frame { aspect-ratio: 16 / 9; }
   .video-hero__caption { margin-top: 16px; font-size: 10px; line-height: 16px; }
-  .play-button { width: 60px; height: 60px; }
-  .play-button__icon { width: 18px; height: 18px; }
   .about-founders { padding: 40px 0 64px; }
   .about-founders__content { gap: 40px; }
   .about-founders h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }

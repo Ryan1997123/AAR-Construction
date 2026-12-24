@@ -60,7 +60,12 @@ export function AboutPage() {
     <main className="about-page" id="main-content">
       <section className="about-video-section">
         <div className="container-site">
-          <VideoHero />
+          <VideoHero
+            src="/videos/about-hero-1080.mp4"
+            mobileSrc="/videos/about-hero-720.mp4"
+            poster="/videos/about-hero-poster.jpg"
+            posterWebp="/videos/about-hero-poster.webp"
+          />
         </div>
       </section>
 

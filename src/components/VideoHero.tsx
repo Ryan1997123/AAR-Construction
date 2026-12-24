@@ -3,7 +3,9 @@ import playIcon from "@/assets/icons/play.svg";
 
 type VideoHeroProps = {
   src?: string;
+  mobileSrc?: string;
   poster?: string;
+  posterWebp?: string;
   caption?: string;
 };
 
@@ -42,14 +44,14 @@ function getEmbedSource(src: string) {
   return null;
 }
 
-export function VideoHero({ src, poster, caption }: VideoHeroProps) {
-  const [playing, setPlaying] = useState(false);
-  const embedSource = src && playing ? getEmbedSource(src) : null;
+export function VideoHero({ src, mobileSrc, poster, posterWebp, caption }: VideoHeroProps) {
+  const [activeSrc, setActiveSrc] = useState<string | null>(null);
+  const embedSource = activeSrc ? getEmbedSource(activeSrc) : null;
 
   return (
     <figure className="video-hero">
       <div className="video-hero__frame">
-        {src && playing ? (
+        {activeSrc ? (
           embedSource ? (
             <iframe
               className="video-hero__media"
@@ -61,25 +63,33 @@ export function VideoHero({ src, poster, caption }: VideoHeroProps) {
           ) : (
             <video
               className="video-hero__media"
-              src={src}
+              src={activeSrc}
               poster={poster}
               controls
               autoPlay
               playsInline
+              preload="none"
               aria-label="AAR Construction about video"
             />
           )
         ) : (
           <div className="video-hero__poster">
             {src && poster && (
-              <img src={poster} alt="" width="1200" height="640" />
+              <picture>
+                {posterWebp && <source srcSet={posterWebp} type="image/webp" />}
+                <img src={poster} alt="" width="1200" height="640" />
+              </picture>
             )}
             <button
               className="play-button"
               type="button"
-              aria-label="Play video"
+              aria-label="Play the AAR Construction video"
               disabled={!src}
-              onClick={() => setPlaying(true)}
+              onClick={() => {
+                if (src) {
+                  setActiveSrc(mobileSrc && window.matchMedia("(max-width: 768px)").matches ? mobileSrc : src);
+                }
+              }}
             >
               <span
                 className="play-button__icon"
