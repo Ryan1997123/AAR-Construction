@@ -1035,7 +1035,7 @@ img { display: block; max-width: 100%; }
   color: hsl(var(--background));
   background: var(--navy-900);
 }
-.residential-services .section-head { border-color: var(--navy-700); }
+.residential-services .section-head { border-top: 0; }
 .residential-services .section-head h2 { margin-top: 0; color: hsl(var(--background)); }
 .residential-service-grid {
   display: grid;
@@ -1047,6 +1047,15 @@ img { display: block; max-width: 100%; }
 .service-item {
   border-top: 1px solid var(--navy-700);
   padding-top: 20px;
+}
+.residential-service-grid .service-item { border-top: 0; padding-top: 0; }
+.residential-service-grid .service-item::before {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-bottom: 12px;
+  background: var(--yellow-500);
+  content: "";
 }
 .service-item__number { margin: 0 0 12px; color: var(--navy-200); }
 .service-item h3 {
