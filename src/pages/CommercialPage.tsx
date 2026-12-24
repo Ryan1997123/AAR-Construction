@@ -3,6 +3,7 @@ import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Photo } from "@/components/motion/Photo";
 import ownersPhotoJpg from "@/assets/images/com-owners-developers.jpg";
 import ownersPhotoWebp from "@/assets/images/com-owners-developers.webp";
 
@@ -99,7 +100,7 @@ export function CommercialPage() {
             <ImageReveal className="image-reveal-fill">
               <picture>
                 <source srcSet={ownersPhotoWebp} type="image/webp" />
-                <img
+                <Photo
                   src={ownersPhotoJpg}
                   alt="AAR crew and truck on a job site"
                   width="480"

@@ -4,6 +4,7 @@ import projectDetails from "@/data/project-details.json";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { CountUp } from "@/components/motion/CountUp";
+import { Photo as ContentPhoto } from "@/components/motion/Photo";
 
 type Project = (typeof projectDetails)[number];
 type Photo = Project["images"][number];
@@ -40,7 +41,7 @@ function ProjectPhoto({
   const picture = (
     <picture className={thumbnail ? className : undefined}>
       <source type="image/webp" srcSet={`${small} ${photo.smallWidth}w, ${large} ${photo.width}w`} sizes={sizes} />
-      <img
+      <ContentPhoto
         src={fallback}
         alt={thumbnail ? "" : photo.alt}
         width={photo.width}

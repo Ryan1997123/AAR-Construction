@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import projectData from "@/data/projects.json";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Photo } from "@/components/motion/Photo";
 
 type Project = (typeof projectData)[number];
 
@@ -32,7 +33,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <ImageReveal as="span" className="project-card__image">
         <picture>
           <source srcSet={webp} type="image/webp" />
-          <img
+          <Photo
             className="project-card__photo"
             src={jpg}
             alt={`${project.title} — ${project.meta}`}

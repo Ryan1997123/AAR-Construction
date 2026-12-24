@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MotionCarousel } from "@/components/MotionCarousel";
 import projectDetails from "@/data/project-details.json";
+import { Photo } from "@/components/motion/Photo";
 
 const slides = projectDetails.filter((project) => project.category === "commercial");
 
@@ -34,12 +35,13 @@ function ProjectPhoto({
         srcSet={`${small} ${photo.smallWidth}w, ${large} ${photo.width}w`}
         sizes="(max-width: 767px) 100vw, 1200px"
       />
-      <img
+      <Photo
         src={fallback}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
         loading={active ? "eager" : "lazy"}
+        fetchPriority={active ? "high" : undefined}
         draggable={false}
       />
     </picture>

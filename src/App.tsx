@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -6,8 +6,8 @@ import { ButtonMotion } from "@/components/ButtonMotion";
 import { ButtonStroke } from "@/components/ButtonStroke";
 import { ScrollParallax } from "@/components/ScrollParallax";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { MotionConfig } from "motion/react";
-import { EASE } from "@/lib/motion";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import { HomePage } from "@/pages/HomePage";
 import { ContactPage } from "@/pages/ContactPage";
 import { AboutPage } from "@/pages/AboutPage";
@@ -20,7 +20,11 @@ import { ThankYouPage } from "@/pages/ThankYouPage";
 import projectDetails from "@/data/project-details.json";
 
 function SiteLayout() {
-  const { pathname, search } = useLocation();
+  const location = useLocation();
+  const { pathname, search } = location;
+  const routeKey = `${pathname}${search}`;
+  const [readyRoute, setReadyRoute] = useState(routeKey);
+  const reducedMotion = useReducedMotionPreference();
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
   const isCommercialPage = pathname === "/commercial";
@@ -90,9 +94,18 @@ function SiteLayout() {
 
   return (
     <>
-      <SmoothScroll />
+      <SmoothScroll readyRoute={readyRoute} />
       <SiteHeader />
-      <Routes>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={routeKey}
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 1, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.2 } }}
+          transition={{ duration: reducedMotion ? 0 : 0.4, ease: EASE }}
+          onAnimationComplete={() => setReadyRoute(routeKey)}
+        >
+      <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/professionals" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
@@ -106,10 +119,12 @@ function SiteLayout() {
         <Route path="/residential" element={<ResidentialPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+        <ButtonStroke />
+        <ScrollParallax />
+        </motion.div>
+      </AnimatePresence>
       <Footer showAudienceLinks={isHomePage} />
       <ButtonMotion />
-      <ButtonStroke />
-      <ScrollParallax />
     </>
   );
 }

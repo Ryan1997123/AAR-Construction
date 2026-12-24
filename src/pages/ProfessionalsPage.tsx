@@ -6,6 +6,7 @@ import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { LineDraw } from "@/components/motion/LineDraw";
+import { Photo } from "@/components/motion/Photo";
 import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
@@ -72,7 +73,7 @@ export function ProfessionalsPage() {
                 <ImageReveal className="image-reveal-fill">
                   <picture>
                     <source srcSet={howWeWorkImage} type="image/webp" />
-                    <img
+                    <Photo
                       src={howWeWorkFallback}
                       alt="AAR crew framing a new opening during a renovation in Sleepy Hollow, New York"
                       width="765"
@@ -93,7 +94,7 @@ export function ProfessionalsPage() {
 
             <article className="professional-row professional-row-quality">
               <figure className="professional-photo">
-                <img
+                <Photo
                   src={higherStandardImage}
                   alt="Renovated home interior with brick fireplace, kitchen, and wood flooring"
                   width="734"
@@ -112,7 +113,7 @@ export function ProfessionalsPage() {
 
             <article className="professional-row professional-row-portfolio" id="portfolio">
               <figure className="professional-photo professional-portfolio-cover">
-                <img
+                <Photo
                   src={portfolioCover}
                   alt="Placeholder cover for AAR Construction's selected projects portfolio"
                   width="1264"

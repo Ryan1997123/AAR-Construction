@@ -4,6 +4,7 @@ import { MotionCarousel } from "@/components/MotionCarousel";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import { LineDraw } from "@/components/motion/LineDraw";
+import { Photo } from "@/components/motion/Photo";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -69,7 +70,7 @@ export function HomePage() {
               srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
               sizes="(max-width: 767px) calc(100vw - 40px), min(1200px, calc(100vw - 240px))"
             />
-            <img
+            <Photo
               src={featured1200}
               alt={site.featuredProject.imageAlt}
               width="1200"
@@ -106,7 +107,7 @@ export function HomePage() {
               srcSet={`${intro700} 700w, ${intro1200} 1200w`}
               sizes="(max-width: 767px) calc(100vw - 40px), 576px"
             />
-            <img
+            <Photo
               src={intro1200}
               alt={site.about.imageAlt}
               width="576"

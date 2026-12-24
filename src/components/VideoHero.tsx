@@ -1,5 +1,6 @@
 import { useState } from "react";
 import playIcon from "@/assets/icons/play.svg";
+import { Photo } from "@/components/motion/Photo";
 
 type VideoHeroProps = {
   src?: string;
@@ -80,7 +81,7 @@ export function VideoHero({ src, mobileSrc, poster, posterWebp, caption, caption
             {src && poster && (
               <picture>
                 {posterWebp && <source srcSet={posterWebp} type="image/webp" />}
-                <img src={poster} alt="" width="1200" height="640" />
+                <Photo src={poster} alt="" width="1200" height="640" fetchPriority="high" />
               </picture>
             )}
             <button

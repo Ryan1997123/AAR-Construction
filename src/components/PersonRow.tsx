@@ -1,3 +1,5 @@
+import { Photo } from "@/components/motion/Photo";
+
 type PersonRowProps = {
   photo?: string;
   photoWebp?: string;
@@ -43,7 +45,7 @@ export function PersonRow({
             {photoWebp && (
               <source srcSet={photoWebp} type="image/webp" />
             )}
-            <img src={photo} alt={alt} width="400" height="520" loading="lazy" />
+            <Photo src={photo} alt={alt} width="400" height="520" loading="lazy" />
           </picture>
         ) : (
           <div className="media-placeholder person-row__placeholder">

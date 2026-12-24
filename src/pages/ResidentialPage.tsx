@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Photo } from "@/components/motion/Photo";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCaption } from "@/components/ProjectCaption";
@@ -116,14 +117,14 @@ export function ResidentialPage() {
                     srcSet={`${livingRoom800Webp} 800w, ${livingRoom1600Webp} 1600w`}
                     sizes="(max-width: 767px) 350px, (max-width: 1023px) 60vw, 784px"
                   />
-                  <img
+                  <Photo
                     src={livingRoom1600Jpg}
                     srcSet={`${livingRoom800Jpg} 800w, ${livingRoom1600Jpg} 1600w`}
                     sizes="(max-width: 767px) 350px, (max-width: 1023px) 60vw, 784px"
                     alt="Renovated Bronxville living room with stone fireplace and custom interior details"
                     width="784"
                     height="523"
-                    loading="lazy"
+                    fetchPriority="high"
                   />
                 </picture>
               </figure>
@@ -157,7 +158,7 @@ export function ResidentialPage() {
               <figure className="res-project-two-before">
                 <picture>
                   <source srcSet={projectBeforeWebp} type="image/webp" />
-                  <img
+                  <Photo
                     src={projectBeforeJpg}
                     alt="Before demolition"
                     width="376"
@@ -174,7 +175,7 @@ export function ResidentialPage() {
               <figure className="res-project-two-floor-plan">
                 <picture>
                   <source srcSet={floorPlanWebp} type="image/webp" />
-                  <img
+                  <Photo
                     src={floorPlanPng}
                     alt="Floor plan"
                     width="414"
@@ -191,7 +192,7 @@ export function ResidentialPage() {
               <figure className="res-project-two-after">
                 <picture>
                   <source srcSet={projectAfterWebp} type="image/webp" />
-                  <img
+                  <Photo
                     src={projectAfterJpg}
                     alt="Finished bathroom"
                     width="376"
@@ -236,7 +237,7 @@ export function ResidentialPage() {
                 <source media="(max-width: 767px)" srcSet={coopsMobileWebp} type="image/webp" />
                 <source media="(max-width: 767px)" srcSet={coopsMobileJpg} />
                 <source srcSet={coopsDesktopWebp} type="image/webp" />
-                <img
+                <Photo
                   src={coopsDesktopJpg}
                   alt="Co-op building entrance in New York City"
                   width="600"
@@ -275,7 +276,7 @@ export function ResidentialPage() {
               <source media="(max-width: 767px)" srcSet={processMobileWebp} type="image/webp" />
               <source media="(max-width: 767px)" srcSet={processMobileJpg} />
               <source srcSet={processDesktopWebp} type="image/webp" />
-              <img
+              <Photo
                 src={processDesktopJpg}
                 alt="Wooden deck with flower planters at a Tuckahoe home"
                 width="600"

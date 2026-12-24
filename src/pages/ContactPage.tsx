@@ -14,6 +14,7 @@ import contactPhotoWebp from "@/assets/images/contact-on-site.webp";
 import { SITE } from "@/config/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Photo } from "@/components/motion/Photo";
 
 const CONTACT = {
   businessName: "AAR Construction Corp.",
@@ -698,7 +699,7 @@ function ContactDetailsPanel() {
       <ImageReveal className="contact-photo">
         <picture>
           <source srcSet={contactPhotoWebp} type="image/webp" />
-          <img src={contactPhoto} alt="AAR Construction crew working on a rooftop" width="1200" height="1304" loading="lazy" />
+          <Photo src={contactPhoto} alt="AAR Construction crew working on a rooftop" width="1200" height="1304" loading="lazy" />
         </picture>
       </ImageReveal>
     </aside>

@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useReducedMotionPreference } from "@/lib/motion";
 
-export function SmoothScroll() {
+export function SmoothScroll({ readyRoute }: { readyRoute: string }) {
   const lenisRef = useRef<Lenis | null>(null);
   const previousRoute = useRef("");
   const { pathname, search, hash } = useLocation();
@@ -49,7 +49,10 @@ export function SmoothScroll() {
       else window.scrollTo({ top: 0, behavior: "instant" });
     }
     previousRoute.current = route;
-    if (!hash || hash === "#main-content") return;
+  }, [pathname, search, hash]);
+
+  useEffect(() => {
+    if (readyRoute !== `${pathname}${search}` || !hash || hash === "#main-content") return;
 
     let active = true;
     let frame = 0;
@@ -70,7 +73,7 @@ export function SmoothScroll() {
       active = false;
       cancelAnimationFrame(frame);
     };
-  }, [pathname, search, hash]);
+  }, [pathname, search, hash, readyRoute]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {

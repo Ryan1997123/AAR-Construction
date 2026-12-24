@@ -3,6 +3,7 @@ import { PersonRow } from "@/components/PersonRow";
 import { VideoHero } from "@/components/VideoHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Photo } from "@/components/motion/Photo";
 import albertoPhoto from "@/assets/images/about-alberto-rodriguez.jpg";
 import albertoPhotoWebp from "@/assets/images/about-alberto-rodriguez.webp";
 import albertoPhotoMobile from "@/assets/images/about-alberto-rodriguez-mobile.jpg";
@@ -88,7 +89,7 @@ export function AboutPage() {
                 <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
                 <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
                 <source media="(max-width: 768px)" srcSet={teamPhotoMobile} type="image/jpeg" />
-                <img
+                <Photo
                   src={teamPhoto}
                   alt="AAR Construction crew member working on a home's exterior"
                   width="1120"
