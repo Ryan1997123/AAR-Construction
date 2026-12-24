@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link, Navigate, useParams, useViewTransitionState } from "react-router-dom";
 import { SITE } from "@/config/site";
 import projectDetails from "@/data/project-details.json";
@@ -107,6 +107,8 @@ export function ProjectDetailPage() {
   const commercial = project.category === "commercial";
   const projectCard = projectCards.find((item) => item.slug === project.slug);
   if (!projectCard) throw new Error(`Missing card for project "${project.slug}"`);
+  const stats = project.stats?.filter((stat) => stat.label && stat.value) ?? [];
+  const statsStyle: CSSProperties & { "--stat-count": number } = { "--stat-count": stats.length };
 
   return (
     <main id="main-content" className="project-detail">
@@ -123,9 +125,9 @@ export function ProjectDetailPage() {
       <div className="container-site">
         <ProjectPhoto project={project} photo={mainPhoto} sizes="(max-width: 1239px) calc(100vw - 40px), 1200px" className="project-detail-main-photo" eager transitioning={isViewTransitioning} transitionImage={enteredWithViewTransition ? getProjectImages(projectCard).webp : undefined} />
 
-        {project.stats && project.stats.length > 0 && (
-          <div className="project-detail-stats">
-            {project.stats.filter((stat) => stat.label && stat.value).map((stat) => (
+        {stats.length > 0 && (
+          <div className="project-detail-stats" style={statsStyle}>
+            {stats.map((stat) => (
               <div className="project-detail-stat" key={stat.label}>
                 <p className="eyebrow">{stat.label}</p>
                 <p className="project-detail-stat-value"><CountUp value={stat.value} /></p>
