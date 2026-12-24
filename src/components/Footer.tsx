@@ -12,6 +12,7 @@ import facebookIcon from "@/assets/icons/facebook.svg";
 import googleIcon from "@/assets/icons/google.svg";
 import instagramIcon from "@/assets/icons/instagram.svg";
 import linkedInIcon from "@/assets/icons/linkedin.svg";
+import { EstimateCta } from "@/components/EstimateCta";
 import { SITE } from "@/config/site";
 
 const socialIcons = {
@@ -65,6 +66,7 @@ export function Footer({
           </div>
         </section>
       )}
+      {showAudienceLinks && <EstimateCta />}
       <footer className={`site-footer${showAudienceLinks ? " site-footer-home" : " site-footer-compact"}`} id="contact">
         <div className="site-container">
         <div className="footer-main">
