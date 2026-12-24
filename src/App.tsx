@@ -7,6 +7,7 @@ import { ButtonMotion } from "@/components/ButtonMotion";
 import { ButtonStroke } from "@/components/ButtonStroke";
 import { ScrollParallax } from "@/components/ScrollParallax";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ViewCursor } from "@/components/motion/ViewCursor";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import { HomePage } from "@/pages/HomePage";
@@ -127,6 +128,7 @@ function SiteLayout() {
       </AnimatePresence>
       <Footer showAudienceLinks={isHomePage} />
       <ButtonMotion />
+      <ViewCursor />
     </>
   );
 }

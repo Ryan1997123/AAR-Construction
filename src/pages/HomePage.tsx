@@ -35,7 +35,7 @@ const areaItems = site.areas.map((area, index) => {
 
   return (
     <div className="area-map" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${site.areas.length}: ${area.name}`} key={area.shortName}>
-      <picture>
+      <picture data-cursor="view">
         <source media="(max-width: 767px)" srcSet={map.mobile} />
         <img src={map.desktop} alt={`${area.name} service area map`} loading="lazy" draggable={false} />
       </picture>
