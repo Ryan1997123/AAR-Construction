@@ -33,8 +33,8 @@ const founders = [
     reverse: true,
     bio: [
       "Sharing a similar upbringing with his younger brother Armando, Alberto began his construction career at a young age after immigrating to the United States in search of the American Dream. Alberto shared the same ambition and perseverance that would ultimately shape AAR Construction into a successful business.",
-      "Beginning his career as a subcontractor, he developed an extensive understanding of construction techniques while gaining firsthand insight into the managerial and operational responsibilities of the industry.",
-      "Through these experiences, Alberto recognized business ownership as his path toward financial independence and long-term success. Today, he combines his years of hands-on construction experience with a composed and disciplined approach to leadership, playing an integral role in the management and continued growth of AAR Construction.",
+      "Beginning his career as a subcontractor, he developed an extensive understanding of construction techniques while gaining firsthand insight into the managerial and operational responsibilities of the industry. Through these experiences, Alberto recognized business ownership as his path toward financial independence and long-term success.",
+      "Today, he combines his years of hands-on construction experience with a composed and disciplined approach to leadership, playing an integral role in the management and continued growth of AAR Construction.",
     ],
   },
   {
