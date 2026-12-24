@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/motion/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCaption } from "@/components/ProjectCaption";
@@ -230,6 +231,7 @@ export function ResidentialPage() {
       <section className="residential-coops">
         <div className="container-site residential-coops-grid">
           <figure className="residential-coops-photo">
+            <ImageReveal className="image-reveal-fill">
             <picture>
               <source media="(max-width: 767px)" srcSet={coopsMobileWebp} type="image/webp" />
               <source media="(max-width: 767px)" srcSet={coopsMobileJpg} />
@@ -242,6 +244,7 @@ export function ResidentialPage() {
                 loading="lazy"
               />
             </picture>
+            </ImageReveal>
           </figure>
           <div className="residential-coops-copy">
             <h2>Co-ops and condos, handled</h2>

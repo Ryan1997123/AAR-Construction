@@ -194,6 +194,10 @@ img { display: block; max-width: 100%; }
 .service-areas { padding: 112px 0; background: var(--paper); }
 .contact-promise { margin-bottom: 56px; text-align: center; }
 .section-rule { border-top: 1px solid var(--line); padding-top: 20px; }
+.section-rule.section-rule--draw { position: relative; border-top-color: transparent; }
+.section-rule__line { position: absolute; top: -1px; left: 0; display: block; width: 100%; height: 1px; background: var(--line); }
+.image-reveal-fill { position: relative; width: 100%; height: 100%; }
+.about-team-photo > .image-reveal-fill { position: absolute; inset: 0; }
 .contact-promise .eyebrow { margin: 0 0 12px; color: var(--ink-muted); }
 .contact-promise h2 { margin: 0 0 12px; font-size: 44px; font-weight: 600; line-height: 50px; letter-spacing: -.025em; }
 .contact-promise .section-rule > p:not(.eyebrow) { margin: 0 auto 12px; color: var(--ink-muted); font-size: 17px; line-height: 25px; }
@@ -421,7 +425,7 @@ img { display: block; max-width: 100%; }
 .professional-portfolio-cover { box-shadow: 0 12px 32px rgb(0 13 64 / 18%); }
 
 .professional-testimonials { padding: 112px 0; background: var(--paper); }
-.professional-testimonials .section-rule { border-color: var(--line); }
+.professional-testimonials .section-rule:not(.section-rule--draw) { border-color: var(--line); }
 .professional-testimonials .section-rule .eyebrow { margin: 0 0 16px; color: var(--ink-muted); }
 .professional-testimonials .section-rule h2 {
   margin: 0;

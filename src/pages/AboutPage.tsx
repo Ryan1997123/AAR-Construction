@@ -2,6 +2,7 @@ import { EstimateCta } from "@/components/EstimateCta";
 import { PersonRow } from "@/components/PersonRow";
 import { VideoHero } from "@/components/VideoHero";
 import { Reveal } from "@/components/motion/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import albertoPhoto from "@/assets/images/about-alberto-rodriguez.jpg";
 import albertoPhotoWebp from "@/assets/images/about-alberto-rodriguez.webp";
 import albertoPhotoMobile from "@/assets/images/about-alberto-rodriguez-mobile.jpg";
@@ -82,6 +83,7 @@ export function AboutPage() {
             <PersonRow key={founder.name} {...founder} />
           ))}
           <figure className="about-team-photo">
+            <ImageReveal className="image-reveal-fill">
             <picture>
               <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
               <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
@@ -94,6 +96,7 @@ export function AboutPage() {
                 loading="lazy"
               />
             </picture>
+            </ImageReveal>
           </figure>
         </div>
       </section>

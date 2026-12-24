@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { Reveal } from "@/components/motion/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import ownersPhotoJpg from "@/assets/images/com-owners-developers.jpg";
 import ownersPhotoWebp from "@/assets/images/com-owners-developers.webp";
 
@@ -95,6 +96,7 @@ export function CommercialPage() {
       <section className="commercial-how-we-work">
         <div className="container-site commercial-how-we-work-grid">
           <figure className="commercial-how-we-work-photo">
+            <ImageReveal className="image-reveal-fill">
             <picture>
               <source srcSet={ownersPhotoWebp} type="image/webp" />
               <img
@@ -105,6 +107,7 @@ export function CommercialPage() {
                 loading="lazy"
               />
             </picture>
+            </ImageReveal>
           </figure>
           <div className="commercial-how-we-work-copy">
             <h2>How we work with owners and developers</h2>

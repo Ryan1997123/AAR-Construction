@@ -4,6 +4,8 @@ import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { FirmLogos } from "@/components/FirmLogos";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { Reveal } from "@/components/motion/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { LineDraw } from "@/components/motion/LineDraw";
 import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
@@ -67,6 +69,7 @@ export function ProfessionalsPage() {
           <div className="professional-rows">
             <article className="professional-row professional-row-how">
               <figure className="professional-photo">
+                <ImageReveal className="image-reveal-fill">
                 <picture>
                   <source srcSet={howWeWorkImage} type="image/webp" />
                   <img
@@ -77,6 +80,7 @@ export function ProfessionalsPage() {
                     loading="lazy"
                   />
                 </picture>
+                </ImageReveal>
               </figure>
               <div className="professional-copy">
                 <h3>{howWeWork.title}</h3>
@@ -130,7 +134,8 @@ export function ProfessionalsPage() {
 
       <section className="professional-testimonials" aria-labelledby="professional-testimonials-title">
         <div className="site-container">
-          <div className="section-rule">
+          <div className="section-rule section-rule--draw">
+            <LineDraw className="section-rule__line" />
             <p className="eyebrow"><span className="eyebrow-mark" />Testimonials</p>
             <h2 id="professional-testimonials-title">{professionals.testimonialsTitle}</h2>
           </div>

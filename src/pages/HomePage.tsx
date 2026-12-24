@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { MotionCarousel } from "@/components/MotionCarousel";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal, RevealGroup } from "@/components/motion/Reveal";
+import { LineDraw } from "@/components/motion/LineDraw";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -62,20 +63,20 @@ export function HomePage() {
 
       <section className="featured-project site-container" id="featured-project">
         <ImageReveal className="featured-image">
-        <picture>
-          <source
-            type="image/webp"
-            srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
-            sizes="(max-width: 767px) calc(100vw - 40px), min(1200px, calc(100vw - 240px))"
-          />
-          <img
-            src={featured1200}
-            alt={site.featuredProject.imageAlt}
-            width="1200"
-            height="704"
-            fetchPriority="high"
-          />
-        </picture>
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
+              sizes="(max-width: 767px) calc(100vw - 40px), min(1200px, calc(100vw - 240px))"
+            />
+            <img
+              src={featured1200}
+              alt={site.featuredProject.imageAlt}
+              width="1200"
+              height="704"
+              fetchPriority="high"
+            />
+          </picture>
         </ImageReveal>
         <div className="featured-caption">
           <div>
@@ -120,7 +121,8 @@ export function HomePage() {
       <section className="service-areas">
         <div className="site-container">
           <div className="contact-promise">
-            <div className="section-rule">
+            <div className="section-rule section-rule--draw">
+              <LineDraw className="section-rule__line" />
               <p className="eyebrow"><span className="eyebrow-mark" />{site.areasIntro.eyebrow}</p>
               <h2>{site.areasIntro.title}</h2>
               <p>{site.areasIntro.description}</p>

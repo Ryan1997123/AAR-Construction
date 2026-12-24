@@ -24,5 +24,5 @@ export function CountUp({ value }: { value: string }) {
   });
   const visible = !match || reducedMotion ? value : value.replace(numberText, formatted);
 
-  return <span ref={ref} aria-label={value}><span aria-hidden="true">{visible}</span></span>;
+  return <span ref={ref} aria-label={value}><span className="sr-only">{value}</span><span aria-hidden="true">{visible}</span></span>;
 }
