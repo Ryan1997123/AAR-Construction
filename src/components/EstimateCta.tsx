@@ -7,7 +7,7 @@ type EstimateCtaProps = {
   button?: string;
   call?: string;
   showCall?: boolean;
-  variant?: "light" | "dark";
+  showLabel?: boolean;
 };
 
 export function EstimateCta({
@@ -16,14 +16,14 @@ export function EstimateCta({
   button = "Request an Estimate Today! →",
   call = `Or call us today: ${SITE.phone.display}`,
   showCall = true,
-  variant = "dark",
+  showLabel = true,
 }: EstimateCtaProps) {
   const buttonLabel = button.replace(/\s*→\s*$/, "");
 
   return (
-    <section className={`estimate-cta${variant === "light" ? " estimate-cta--light" : ""}`}>
+    <section className="estimate-cta">
       <div className="container-site">
-        {variant === "dark" && (
+        {showLabel && (
           <p className="eyebrow estimate-cta-eyebrow">
             <span className="eyebrow-mark" />
             {label}

@@ -55,7 +55,7 @@ export function PortfolioPage() {
         </div>
       </section>
 
-      <EstimateCta variant="light" button="Request an Estimate →" title={listType === "commercial" ? "Planning a Commercial Project?" : undefined} />
+      <EstimateCta showLabel={false} button="Request an Estimate →" title={listType === "commercial" ? "Planning a Commercial Project?" : undefined} />
     </main>
   );
 }

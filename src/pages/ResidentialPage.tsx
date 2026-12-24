@@ -283,7 +283,7 @@ export function ResidentialPage() {
         </div>
       </section>
 
-      <EstimateCta variant="light" button="Request an Estimate →" />
+      <EstimateCta showLabel={false} button="Request an Estimate →" />
     </main>
   );
 }

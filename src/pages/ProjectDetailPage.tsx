@@ -140,7 +140,7 @@ export function ProjectDetailPage() {
         </nav>
       </div>
 
-      <section className={`project-detail-cta${commercial ? " project-detail-cta--commercial" : ""}`}>
+      <section className="project-detail-cta">
         <div className="container-site project-detail-cta-inner">
           <div>
             <h2>{commercial ? "Planning a Commercial Project?" : "Ready to Start Your Project?"}</h2>
