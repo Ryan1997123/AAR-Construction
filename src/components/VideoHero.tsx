@@ -4,7 +4,7 @@ import playIcon from "@/assets/icons/play.svg";
 type VideoHeroProps = {
   src?: string;
   poster?: string;
-  caption: string;
+  caption?: string;
 };
 
 function getEmbedSource(src: string) {
@@ -90,7 +90,7 @@ export function VideoHero({ src, poster, caption }: VideoHeroProps) {
           </div>
         )}
       </div>
-      <figcaption className="eyebrow video-hero__caption">{caption}</figcaption>
+      {caption && <figcaption className="eyebrow video-hero__caption">{caption}</figcaption>}
     </figure>
   );
 }

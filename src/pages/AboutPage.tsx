@@ -60,7 +60,7 @@ export function AboutPage() {
     <main className="about-page" id="main-content">
       <section className="about-video-section">
         <div className="container-site">
-          <VideoHero caption="[Video caption TBD · filmed by Armando]" />
+          <VideoHero />
         </div>
       </section>
 
