@@ -2070,7 +2070,7 @@ img { display: block; max-width: 100%; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .project-detail-story { gap: 40px; }
-  .project-detail-stat-value { font-size: 48px; line-height: 52px; }
+  .project-detail-stat-value { font-size: clamp(47px, 6.2vw, 48px); line-height: 52px; }
 }
 
 @media (max-width: 767px) {
@@ -2080,7 +2080,7 @@ img { display: block; max-width: 100%; }
   .project-detail-subtitle { font-size: 13px; line-height: 20px; }
   .project-detail-main-photo { margin-top: 24px; aspect-ratio: 350 / 260; }
   .project-detail-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 32px 16px; margin-top: 40px; }
-  .project-detail-stat-value { font-size: 44px; line-height: 44px; }
+  .project-detail-stat-value { font-size: clamp(39px, 12.3vw, 44px); line-height: 44px; }
   .project-detail-story { grid-template-columns: minmax(0, 1fr); gap: 40px; margin: 64px 0; }
   .project-detail-story-copy > p:not(.eyebrow) { font-size: 18px; line-height: 27px; }
   .project-detail-spec dd { font-size: 14px; line-height: 21px; }
@@ -2100,10 +2100,6 @@ img { display: block; max-width: 100%; }
   .project-detail-cta h2 { font-size: 32px; line-height: 36px; }
   .project-detail-cta-actions { margin-top: 24px; text-align: left; }
   .project-detail-cta-actions .btn { width: 100%; }
-}
-
-@media (max-width: 329px) {
-  .project-detail-stat-value { font-size: 42px; }
 }
 
 /* Shared Motion+ carousel */
