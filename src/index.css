@@ -1926,6 +1926,41 @@ img { display: block; max-width: 100%; }
   font-size: 20px;
   line-height: 30px;
 }
+.thank-you-next { padding: 64px 0 112px; background: #fff; }
+.thank-you-next .section-label { margin: 0 0 14px; color: var(--ink-muted); }
+.thank-you-next h2 {
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 50px;
+}
+.thank-you-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.thank-you-steps .process-step { border-top: 1px solid var(--line-strong); }
+.thank-you-steps .process-step h3 { font-size: 20px; line-height: 26px; }
+.thank-you-steps a { text-decoration: underline; text-underline-offset: 3px; }
+.thank-you-next a:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 3px; }
+.thank-you-call {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 48px;
+  border: 1px solid var(--line-strong);
+  padding: 28px 32px;
+  color: var(--navy-900);
+  background: var(--paper);
+}
+.thank-you-call p { margin: 0; font-size: 26px; font-weight: 600; line-height: 32px; }
+.thank-you-call-link { flex: 0 0 auto; font-size: 16px; font-weight: 600; line-height: 22px; }
+.thank-you-call a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
   .contact-layout { gap: 40px; }
@@ -1967,6 +2002,11 @@ img { display: block; max-width: 100%; }
   .thank-you-page { padding: 64px 0; }
   .thank-you-page h1 { font-size: 36px; line-height: 40px; }
   .thank-you-page > .container-site > p:not(.section-label) { font-size: 18px; line-height: 27px; }
+  .thank-you-next { padding: 40px 0 64px; }
+  .thank-you-next h2 { font-size: 30px; line-height: 35px; }
+  .thank-you-steps { grid-template-columns: 1fr; margin-top: 28px; }
+  .thank-you-call { align-items: flex-start; flex-direction: column; }
+  .thank-you-call p { font-size: 20px; line-height: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
