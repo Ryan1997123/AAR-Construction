@@ -51,18 +51,26 @@ export function SmoothScroll() {
     previousRoute.current = route;
     if (!hash || hash === "#main-content") return;
 
-    const frame = requestAnimationFrame(() => {
-      const id = pathname === "/contact" && (hash === "#estimate" || hash === "#bid") ? "inquiry" : hash.slice(1);
-      const target = document.getElementById(id);
-      if (!target) return;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target.getBoundingClientRect().top + window.scrollY, { offset: -96 });
-      } else {
-        target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
-      }
+    let active = true;
+    let frame = 0;
+    void document.fonts.ready.then(() => {
+      if (!active) return;
+      frame = requestAnimationFrame(() => {
+        const id = pathname === "/contact" && (hash === "#estimate" || hash === "#bid") ? "inquiry" : hash.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(target.getBoundingClientRect().top + window.scrollY, { offset: -96 });
+        } else {
+          target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+        }
+      });
     });
-    return () => cancelAnimationFrame(frame);
-  }, [pathname, search, hash, reducedMotion]);
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname, search, hash]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -80,12 +88,12 @@ export function SmoothScroll() {
       } else if (lenisRef.current) {
         lenisRef.current.scrollTo(target.getBoundingClientRect().top + window.scrollY, { offset: -96 });
       } else {
-        target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+        target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       }
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, [pathname, search, hash, navigate, reducedMotion]);
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [pathname, search, hash, navigate]);
 
   return null;
 }

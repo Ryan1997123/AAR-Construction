@@ -8,21 +8,27 @@ export function ImageReveal({ children, className }: { children: ReactNode; clas
     <motion.div
       className={className}
       style={{ overflow: "hidden" }}
-      initial={reducedMotion ? false : { clipPath: "inset(100% 0 0 0)" }}
-      whileInView={reducedMotion ? undefined : { clipPath: "inset(0 0 0 0)" }}
-      animate={reducedMotion ? { clipPath: "inset(0 0 0 0)", transition: { duration: 0 } } : undefined}
+      initial={reducedMotion ? false : "hidden"}
+      whileInView={reducedMotion ? undefined : "visible"}
+      animate={reducedMotion ? "visible" : undefined}
       viewport={VIEWPORT}
-      transition={{ duration: DUR.image, ease: EASE }}
     >
       <motion.div
         style={{ width: "100%", height: "100%" }}
-        initial={reducedMotion ? false : { scale: 1.08 }}
-        whileInView={reducedMotion ? undefined : { scale: 1 }}
-        animate={reducedMotion ? { scale: 1, transition: { duration: 0 } } : undefined}
-        viewport={VIEWPORT}
-        transition={{ duration: DUR.image, ease: EASE }}
+        variants={{
+          hidden: { clipPath: "inset(100% 0 0 0)" },
+          visible: { clipPath: "inset(0 0 0 0)", transition: { duration: reducedMotion ? 0 : DUR.image, ease: EASE } },
+        }}
       >
-        {children}
+        <motion.div
+          style={{ width: "100%", height: "100%" }}
+          variants={{
+            hidden: { scale: 1.08 },
+            visible: { scale: 1, transition: { duration: reducedMotion ? 0 : DUR.image, ease: EASE } },
+          }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
     </motion.div>
   );

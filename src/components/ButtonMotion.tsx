@@ -42,9 +42,13 @@ export function ButtonMotion() {
       stopX();
       stopY();
       animation?.stop();
-      void moveTo(0, 0).then(() => {
-        if (!button.matches(":hover")) button.style.translate = "";
-      });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        button.style.translate = "";
+      } else {
+        void moveTo(0, 0).then(() => {
+          if (!button.matches(":hover")) button.style.translate = "";
+        });
+      }
     };
   }, [button, pointer.x, pointer.y, reducedMotion]);
 
