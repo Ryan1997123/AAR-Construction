@@ -379,7 +379,7 @@ img { display: block; max-width: 100%; }
 .professionals-hero-copy .text-link { color: #fff; }
 .professionals-hero-copy .text-link > span { color: var(--yellow-500); }
 
-.build-confidence { padding: 112px 0; background: #fff; }
+.build-confidence { padding: 48px 0 112px; background: #fff; }
 .professionals-section-heading { text-align: center; }
 .professionals-section-heading h2 {
   margin: 0;
@@ -486,7 +486,7 @@ img { display: block; max-width: 100%; }
   .professionals-hero-copy { margin-top: 24px; }
   .professionals-hero-copy p { margin-bottom: 20px; font-size: 18px; line-height: 27px; }
   .professionals-hero-copy .text-link { font-size: 14px; line-height: 20px; }
-  .build-confidence { padding: 64px 0; }
+  .build-confidence { padding: 32px 0 64px; }
   .professionals-section-heading h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .professional-rows { gap: 56px; margin-top: 48px; }
   .professional-row, .professional-row-quality { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
