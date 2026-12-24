@@ -1591,7 +1591,6 @@ img { display: block; max-width: 100%; }
 }
 .about-team-photo picture { position: absolute; inset: 0; }
 .about-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 85%; }
-.about-team-photo__caption { bottom: 24px; left: 24px; }
 
 @media (min-width: 1024px) {
   .about-team-photo { width: 100%; max-width: 1120px; aspect-ratio: 1120 / 520; margin-inline: auto; }
@@ -1621,7 +1620,6 @@ img { display: block; max-width: 100%; }
   .person-row__copy h3 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .person-row__bio { font-size: 16px; line-height: 25px; }
   .about-team-photo { aspect-ratio: 350 / 240; }
-  .about-team-photo__caption { bottom: 12px; left: 12px; }
 }
 
 .contact-main {

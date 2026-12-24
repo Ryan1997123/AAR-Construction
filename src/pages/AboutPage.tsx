@@ -92,7 +92,6 @@ export function AboutPage() {
                 loading="lazy"
               />
             </picture>
-            <figcaption className="photo-tag about-team-photo__caption">Our team on the job</figcaption>
           </figure>
         </div>
       </section>
