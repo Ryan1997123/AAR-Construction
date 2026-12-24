@@ -111,14 +111,14 @@
         "value": "2,563 sq ft · 4 bed, 2.5 bath"
       }
     ],
-    "galleryCaption": "Gallery · Bedroom, stairs, kitchen, office, bath, dining",
+    "galleryCaption": "Gallery · Bedroom, stairs, living room, office, bath, dining",
     "imageFolder": "02-scarsdale-single-family-gut-renovation",
     "images": [
       {
-        "file": "1",
-        "alt": "Living room with exposed wood beams, stone fireplace and piano",
+        "file": "4",
+        "alt": "Open kitchen with long stone island and brass pendants",
         "width": 1920,
-        "height": 1446,
+        "height": 2551,
         "smallWidth": 700
       },
       {
@@ -136,10 +136,10 @@
         "smallWidth": 700
       },
       {
-        "file": "4",
-        "alt": "Open kitchen with long stone island and brass pendants",
+        "file": "1",
+        "alt": "Living room with exposed wood beams, stone fireplace and piano",
         "width": 1920,
-        "height": 2551,
+        "height": 1446,
         "smallWidth": 700
       },
       {
@@ -610,12 +610,12 @@
     "subtitle": "Ground-up Modular Home",
     "stats": [
       {
-        "label": "Months, start to finish",
-        "value": "<6"
+        "label": "Start to finish",
+        "value": "<6 months"
       },
       {
-        "label": "Sq ft built",
-        "value": "~2,200"
+        "label": "Home size",
+        "value": "~2,200 sqft"
       },
       {
         "label": "Bedrooms",
@@ -712,16 +712,16 @@
     "subtitle": "Senior Center Rooftop Terrace",
     "stats": [
       {
-        "label": "Days the center closed",
-        "value": "0"
+        "label": "Center closed",
+        "value": "0 days"
       },
       {
-        "label": "Weeks, start to finish",
-        "value": "2"
+        "label": "Start to finish",
+        "value": "14 days"
       },
       {
-        "label": "Sq ft of roof terrace",
-        "value": "7,000"
+        "label": "Rooftop terrace coverage",
+        "value": "7,000 sqft"
       }
     ],
     "story": [
@@ -810,16 +810,16 @@
     "subtitle": "School General Remodeling",
     "stats": [
       {
-        "label": "Days the school closed",
-        "value": "0"
+        "label": "School closed",
+        "value": "0 days"
       },
       {
-        "label": "Weeks, start to finish",
-        "value": "5"
+        "label": "Start to finish",
+        "value": "5 weeks"
       },
       {
-        "label": "Sq ft remodeled",
-        "value": "10,000"
+        "label": "Space remodeled",
+        "value": "10,000 sqft"
       }
     ],
     "story": [
@@ -845,7 +845,7 @@
         "value": "5 weeks"
       }
     ],
-    "galleryCaption": "Gallery · Classrooms, playground, office, storage",
+    "galleryCaption": "Gallery · Stairwell, classrooms, office, playground, hallway, storage",
     "imageFolder": "10-riverdale-school-remodel",
     "images": [
       {
@@ -908,16 +908,16 @@
     "subtitle": "Office Renovation",
     "stats": [
       {
-        "label": "Weeks, start to finish",
-        "value": "2"
+        "label": "Start to finish",
+        "value": "2 weeks"
       },
       {
-        "label": "Sq ft renovated",
-        "value": "1,100"
+        "label": "Office renovated",
+        "value": "1,100 sqft"
       },
       {
-        "label": "Days the office closed",
-        "value": "0"
+        "label": "Office closed",
+        "value": "0 days"
       }
     ],
     "story": [
