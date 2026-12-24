@@ -191,6 +191,7 @@ export function ProjectGallery({ project, transitioning, transitionImage, childr
         index={index}
         slides={slides}
         plugins={[Zoom, Counter, Captions]}
+        controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
         counter={{ container: { style: { display: "none" } } }}
         animation={reducedMotion ? { fade: 0, swipe: 0, navigation: 0, zoom: 0 } : undefined}
         on={{ exited: () => opener.current?.focus() }}
