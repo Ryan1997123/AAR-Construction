@@ -454,7 +454,7 @@ function InquiryForm() {
         </div>
 
         <div className="contact-form-grid">
-          <div className="field">
+          <Reveal className="field">
             <FieldLabel htmlFor="contact-name" required>Name</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.name = node; }}
@@ -470,9 +470,9 @@ function InquiryForm() {
               aria-required="true"
             />
             <ErrorMessage id="name-error" message={errors.name} />
-          </div>
+          </Reveal>
 
-          <div className="field">
+          <Reveal className="field" delay={0.05}>
             <FieldLabel htmlFor="contact-company" optional>Company / firm</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.company = node; }}
@@ -486,9 +486,9 @@ function InquiryForm() {
               onChange={(event) => updateValue("company", event.currentTarget.value)}
             />
             <ErrorMessage id="company-error" message={errors.company} />
-          </div>
+          </Reveal>
 
-          <div className="field">
+          <Reveal className="field" delay={0.1}>
             <FieldLabel htmlFor="contact-email" required>Email</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.email = node; }}
@@ -505,9 +505,9 @@ function InquiryForm() {
               aria-required="true"
             />
             <ErrorMessage id="email-error" message={errors.email} />
-          </div>
+          </Reveal>
 
-          <div className="field">
+          <Reveal className="field" delay={0.15}>
             <FieldLabel htmlFor="contact-phone" required>Phone</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.phone = node; }}
@@ -524,9 +524,9 @@ function InquiryForm() {
               aria-required="true"
             />
             <ErrorMessage id="phone-error" message={errors.phone} />
-          </div>
+          </Reveal>
 
-          <div className="field contact-field--full">
+          <Reveal className="field contact-field--full" delay={0.2}>
             <FieldLabel htmlFor="contact-project-address" required>Project address</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.projectAddress = node; }}
@@ -542,9 +542,9 @@ function InquiryForm() {
               aria-required="true"
             />
             <ErrorMessage id="projectAddress-error" message={errors.projectAddress} />
-          </div>
+          </Reveal>
 
-          <div className="field">
+          <Reveal className="field" delay={0.25}>
             <FieldLabel htmlFor="contact-project-type" required>Project type</FieldLabel>
             <span className="select-wrap">
               <select
@@ -574,9 +574,9 @@ function InquiryForm() {
               />
             </span>
             <ErrorMessage id="projectType-error" message={errors.projectType} />
-          </div>
+          </Reveal>
 
-          <div className="field">
+          <Reveal className="field" delay={0.3}>
             <FieldLabel htmlFor="contact-timeline" optional>Timeline</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.timeline = node; }}
@@ -590,9 +590,9 @@ function InquiryForm() {
               onChange={(event) => updateValue("timeline", event.currentTarget.value)}
             />
             <ErrorMessage id="timeline-error" message={errors.timeline} />
-          </div>
+          </Reveal>
 
-          <div className="field contact-field--full contact-drawings-field">
+          <Reveal className="field contact-field--full contact-drawings-field" delay={0.35}>
             <FieldLabel htmlFor="contact-drawings" optional>Drawings / Photos</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.drawings = node; }}
@@ -631,9 +631,9 @@ function InquiryForm() {
               </ul>
             )}
             <ErrorMessage id="drawings-error" message={errors.drawings} />
-          </div>
+          </Reveal>
 
-          <div className="field contact-field--full">
+          <Reveal className="field contact-field--full" delay={0.4}>
             <FieldLabel htmlFor="contact-message" required>Message</FieldLabel>
             <textarea
               ref={(node) => { fieldRefs.current.message = node; }}
@@ -649,7 +649,7 @@ function InquiryForm() {
               aria-required="true"
             />
             <ErrorMessage id="message-error" message={errors.message} />
-          </div>
+          </Reveal>
         </div>
 
         {TURNSTILE_SITE_KEY && <div className="turnstile-slot" ref={turnstileContainerRef} />}
@@ -659,7 +659,7 @@ function InquiryForm() {
         <div className="contact-form-actions">
           <Button className="btn btn-primary contact-submit-button" type="submit" disabled={sending}>
             {sending ? "Sending…" : "Send inquiry"}
-            {!sending && <span aria-hidden="true">→</span>}
+            {sending ? <span className="sending-dots" aria-hidden="true"><i /><i /><i /></span> : <span aria-hidden="true">→</span>}
           </Button>
           <p>Someone from our team will get back to you shortly.</p>
         </div>

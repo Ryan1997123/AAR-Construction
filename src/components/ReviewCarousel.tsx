@@ -2,6 +2,7 @@ import { Children, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Carousel, useCarousel } from "motion-plus/react";
 import { useReducedMotionPreference } from "@/lib/motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 function Controls() {
   const { currentPage, totalPages, nextPage, prevPage } = useCarousel();
@@ -23,7 +24,7 @@ export function ReviewCarousel({ children }: { children: ReactNode }) {
   const [controlsSlot, setControlsSlot] = useState<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotionPreference();
   const items = Children.toArray(children).map((card, index) => (
-    <div className="review-carousel__item" key={index}>{card}</div>
+    <Reveal className="review-carousel__item" delay={index * 0.08} key={index}>{card}</Reveal>
   ));
 
   return (

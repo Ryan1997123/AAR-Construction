@@ -32,10 +32,10 @@ export function EstimateCta({
         )}
         <Reveal as="h2">{title}</Reveal>
         <p>Tell us more and someone from our team will get back to you shortly.</p>
-        <Link className="btn btn-primary estimate-cta-button" to="/contact#estimate">
+        <Reveal delay={0.1}><Link className="btn btn-primary estimate-cta-button" to="/contact#estimate">
           {buttonLabel}
           <span className="cta-button-arrow" aria-hidden="true">→</span>
-        </Link>
+        </Link></Reveal>
         {showCall && (
           <a className="cta-call" href={SITE.phone.href}>
             {call}

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { DUR, EASE, VIEWPORT, useReducedMotionPreference } from "@/lib/motion";
 
 const GroupContext = createContext(false);
-const tags = { div: motion.div, h1: motion.h1, h2: motion.h2, p: motion.p, li: motion.li };
+const tags = { div: motion.div, article: motion.article, h1: motion.h1, h2: motion.h2, h3: motion.h3, p: motion.p, li: motion.li };
 const groupTags = { div: motion.div, ul: motion.ul, ol: motion.ol };
 
 type RevealProps = {

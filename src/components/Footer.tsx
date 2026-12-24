@@ -15,6 +15,7 @@ import linkedInIcon from "@/assets/icons/linkedin.svg";
 import { EstimateCta } from "@/components/EstimateCta";
 import { SITE } from "@/config/site";
 import { LineDraw } from "@/components/motion/LineDraw";
+import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 
 const socialIcons = {
   instagram: instagramIcon,
@@ -52,9 +53,9 @@ export function Footer({
               <p className="eyebrow"><span className="eyebrow-mark" /> Who we build for</p>
               <h2>Who we build for</h2>
             </div>
-            <div className="audience-grid">
+            <RevealGroup className="audience-grid">
               {site.audiences.map((audience, index) => (
-                <article className="audience-card" key={audience.title}>
+                <Reveal as="article" className="audience-card" key={audience.title}>
                   <LineDraw className="audience-mark" />
                   <span className="eyebrow audience-index">0{index + 1}</span>
                   <h3>{audience.title}</h3>
@@ -62,17 +63,17 @@ export function Footer({
                   <Link to={getAudienceHref(audience.title)}>
                     {audience.title} <img src={arrowIcon} alt="" />
                   </Link>
-                </article>
+                </Reveal>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </section>
       )}
       {showAudienceLinks && <EstimateCta />}
       <footer className={`site-footer${showAudienceLinks ? " site-footer-home" : " site-footer-compact"}`} id="contact">
         <div className="site-container">
-        <div className="footer-main">
-          <div className="footer-brand-column">
+        <RevealGroup className="footer-main">
+          <Reveal className="footer-brand-column">
             <Link className="footer-logo" to="/" aria-label="AAR Construction home">
               <img src={logo} alt="AAR Construction" width="164" height="77" />
             </Link>
@@ -97,9 +98,9 @@ export function Footer({
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <section className="footer-contact">
+          <Reveal className="footer-contact">
             <p className="eyebrow footer-label">Contact</p>
             <a href={SITE.phone.href}>{SITE.phone.display}</a>
             <a href={SITE.email.href}>{SITE.email.display}</a>
@@ -113,9 +114,9 @@ export function Footer({
               </address>
             ))}
             <p>{SITE.hours}</p>
-          </section>
+          </Reveal>
 
-          <section className="footer-memberships">
+          <Reveal className="footer-memberships">
             <p className="eyebrow footer-label">Proud to be a part of</p>
             <div className="membership-logos">
               {SITE.memberships.map((membership) => {
@@ -136,8 +137,8 @@ export function Footer({
                 );
               })}
             </div>
-          </section>
-        </div>
+          </Reveal>
+        </RevealGroup>
 
         <div className="footer-bottom eyebrow">
           <span>© {new Date().getFullYear()} AAR Construction Corp.</span>

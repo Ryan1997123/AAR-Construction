@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Photo } from "@/components/motion/Photo";
+import { LineDraw } from "@/components/motion/LineDraw";
+import { Parallax } from "@/components/motion/Parallax";
 import ownersPhotoJpg from "@/assets/images/com-owners-developers.jpg";
 import ownersPhotoWebp from "@/assets/images/com-owners-developers.webp";
 
@@ -49,6 +52,7 @@ function SectionLabel({ children, dark = false }: { children: string; dark?: boo
 }
 
 export function CommercialPage() {
+  const workRef = useRef<HTMLElement>(null);
   return (
     <main className="commercial-page" id="main-content">
       <section className="commercial-hero">
@@ -84,20 +88,22 @@ export function CommercialPage() {
           </div>
           <div className="commercial-service-grid">
             {services.map((service, index) => (
-              <article className="service-item" key={service.name}>
+              <Reveal as="article" className="service-item" key={service.name} delay={(index % 3) * 0.08}>
+                <LineDraw className="service-item__bar" />
                 <p className="eyebrow service-item__number">0{index + 1}</p>
                 <h3>{service.name}</h3>
                 <p className="service-item__description">{service.description}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="commercial-how-we-work">
+      <section className="commercial-how-we-work" ref={workRef}>
         <div className="container-site commercial-how-we-work-grid">
           <figure className="commercial-how-we-work-photo">
             <ImageReveal className="image-reveal-fill">
+              <Parallax target={workRef} distance={30}>
               <picture>
                 <source srcSet={ownersPhotoWebp} type="image/webp" />
                 <Photo
@@ -108,6 +114,7 @@ export function CommercialPage() {
                   loading="lazy"
                 />
               </picture>
+              </Parallax>
             </ImageReveal>
           </figure>
           <div className="commercial-how-we-work-copy">

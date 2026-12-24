@@ -1,4 +1,6 @@
 import { Photo } from "@/components/motion/Photo";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 
 type PersonRowProps = {
   photo?: string;
@@ -34,6 +36,7 @@ export function PersonRow({
   return (
     <article className={className}>
       <figure className="person-row__photo">
+        <ImageReveal className="image-reveal-fill" x={reverse ? 24 : -24}>
         {photo ? (
           <picture>
             {photoMobileWebp && (
@@ -52,17 +55,18 @@ export function PersonRow({
             <span>[Photo: {name}]</span>
           </div>
         )}
+        </ImageReveal>
       </figure>
-      <div className="person-row__copy">
-        <p className="eyebrow section-label">
+      <RevealGroup className="person-row__copy">
+        <Reveal as="p" className="eyebrow section-label">
           <span className="eyebrow-mark" />
           {label}
-        </p>
-        <h3>{name}</h3>
-        <div className="person-row__bio">
+        </Reveal>
+        <Reveal as="h3">{name}</Reveal>
+        <Reveal className="person-row__bio">
           {bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-      </div>
+        </Reveal>
+      </RevealGroup>
     </article>
   );
 }

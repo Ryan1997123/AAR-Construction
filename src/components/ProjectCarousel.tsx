@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MotionCarousel } from "@/components/MotionCarousel";
+import { FadeCarousel } from "@/components/FadeCarousel";
 import projectDetails from "@/data/project-details.json";
 import { Photo } from "@/components/motion/Photo";
 
@@ -67,10 +67,12 @@ export function ProjectCarousel() {
 
   return (
     <div className="commercial-carousel">
-      <MotionCarousel
+      <FadeCarousel
         label="Commercial projects"
         className="commercial-carousel-stage"
         items={slideItems}
+        index={activeIndex}
+        scale
         onChange={setActiveIndex}
         previousLabel="Previous project"
         nextLabel="Next project"

@@ -48,7 +48,9 @@ export function PortfolioPage() {
 
           <div className="portfolio-grid">
             {projects.map((project, index) => (
-              <ProjectCard project={listType ? { ...project, index: String(index + 1).padStart(2, "0") } : project} key={project.slug} />
+              <Reveal key={project.slug} delay={(index % 3) * 0.08}>
+                <ProjectCard project={listType ? { ...project, index: String(index + 1).padStart(2, "0") } : project} />
+              </Reveal>
             ))}
           </div>
 

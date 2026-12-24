@@ -3,7 +3,8 @@ import { testimonials } from "@/data/testimonials";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { FirmLogos } from "@/components/FirmLogos";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealGroup } from "@/components/motion/Reveal";
+import { LineHeading } from "@/components/motion/LineHeading";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { LineDraw } from "@/components/motion/LineDraw";
 import { Photo } from "@/components/motion/Photo";
@@ -31,7 +32,7 @@ const requestPortfolioHref = `${SITE.email.href}?subject=${encodeURIComponent("R
 
 function Paragraphs({ content }: { content: string | string[] }) {
   const paragraphs = Array.isArray(content) ? content : [content];
-  return <>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>;
+  return <>{paragraphs.map((paragraph) => <Reveal as="p" key={paragraph}>{paragraph}</Reveal>)}</>;
 }
 
 export function ProfessionalsPage() {
@@ -48,7 +49,7 @@ export function ProfessionalsPage() {
         <div className="site-container professionals-hero-grid">
           <div className="professionals-hero-heading">
             <p className="eyebrow"><span className="eyebrow-mark" />{professionals.hero.eyebrow}</p>
-            <Reveal as="h1">{professionals.hero.title}</Reveal>
+            <LineHeading>{professionals.hero.title}</LineHeading>
           </div>
           <div className="professionals-hero-copy">
             <Paragraphs content={professionals.hero.description} />
@@ -83,17 +84,18 @@ export function ProfessionalsPage() {
                   </picture>
                 </ImageReveal>
               </figure>
-              <div className="professional-copy">
-                <h3>{howWeWork.title}</h3>
+              <RevealGroup className="professional-copy">
+                <Reveal as="h3">{howWeWork.title}</Reveal>
                 <Paragraphs content={howWeWork.description} />
-                <Link className="text-link" to="/contact#estimate">
+                <Reveal><Link className="text-link" to="/contact#estimate">
                   {howWeWork.linkLabel} <MaskIcon src={arrowIcon} />
-                </Link>
-              </div>
+                </Link></Reveal>
+              </RevealGroup>
             </article>
 
             <article className="professional-row professional-row-quality">
               <figure className="professional-photo">
+                <ImageReveal className="image-reveal-fill">
                 <Photo
                   src={higherStandardImage}
                   alt="Renovated home interior with brick fireplace, kitchen, and wood flooring"
@@ -101,18 +103,20 @@ export function ProfessionalsPage() {
                   height="562"
                   loading="lazy"
                 />
+                </ImageReveal>
               </figure>
-              <div className="professional-copy">
-                <h3>{higherStandard.title}</h3>
+              <RevealGroup className="professional-copy">
+                <Reveal as="h3">{higherStandard.title}</Reveal>
                 <Paragraphs content={higherStandard.description} />
-                <a className="text-link" href="#portfolio">
+                <Reveal><a className="text-link" href="#portfolio">
                   {higherStandard.linkLabel} <MaskIcon src={arrowIcon} />
-                </a>
-              </div>
+                </a></Reveal>
+              </RevealGroup>
             </article>
 
             <article className="professional-row professional-row-portfolio" id="portfolio">
               <figure className="professional-photo professional-portfolio-cover">
+                <ImageReveal className="image-reveal-fill">
                 <Photo
                   src={portfolioCover}
                   alt="Placeholder cover for AAR Construction's selected projects portfolio"
@@ -120,14 +124,15 @@ export function ProfessionalsPage() {
                   height="928"
                   loading="lazy"
                 />
+                </ImageReveal>
               </figure>
-              <div className="professional-copy">
-                <h3>{portfolio.title}</h3>
+              <RevealGroup className="professional-copy">
+                <Reveal as="h3">{portfolio.title}</Reveal>
                 <Paragraphs content={portfolio.description} />
-                <a className="text-link" href={requestPortfolioHref}>
+                <Reveal><a className="text-link" href={requestPortfolioHref}>
                   {portfolio.linkLabel} <span aria-hidden="true">↓</span>
-                </a>
-              </div>
+                </a></Reveal>
+              </RevealGroup>
             </article>
           </div>
         </div>
@@ -181,12 +186,12 @@ export function ProfessionalsPage() {
       <section className="professionals-cta">
         <div className="site-container">
           <p className="eyebrow"><span className="eyebrow-mark" />{professionals.cta.eyebrow}</p>
-          <h2>{professionals.cta.title}</h2>
+          <Reveal as="h2">{professionals.cta.title}</Reveal>
           <p>{professionals.cta.description}</p>
-          <Link className="btn btn-primary professionals-estimate-button" to="/contact#estimate">
+          <Reveal delay={0.1}><Link className="btn btn-primary professionals-estimate-button" to="/contact#estimate">
             {professionals.cta.buttonLabel}
             <span className="cta-button-arrow" aria-hidden="true">→</span>
-          </Link>
+          </Link></Reveal>
         </div>
       </section>
     </main>

@@ -16,11 +16,9 @@ const HEROES = [
 
 /** Large photos: drift inside their frames. */
 const PHOTOS = [
-  ".featured-image img",
   ".about-photo img",
   ".residential-coops-photo img",
   ".residential-process-photo img",
-  ".commercial-how-we-work-photo img",
   ".professional-row-how .professional-photo img",
   ".professional-row-quality .professional-photo img",
 ].join(",");

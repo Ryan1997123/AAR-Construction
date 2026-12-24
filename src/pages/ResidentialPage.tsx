@@ -1,7 +1,13 @@
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Photo } from "@/components/motion/Photo";
+import { LineHeading } from "@/components/motion/LineHeading";
+import { LineDraw } from "@/components/motion/LineDraw";
+import { Parallax } from "@/components/motion/Parallax";
+import { motion } from "motion/react";
+import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCaption } from "@/components/ProjectCaption";
@@ -90,12 +96,15 @@ function SequenceLabel({ index, title, note }: { index: string; title: string; n
 }
 
 export function ResidentialPage() {
+  const homesRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotionPreference();
+  const verticalArrows = window.matchMedia("(max-width: 1023px)").matches;
   return (
     <main className="residential-page" id="main-content">
       <section className="residential-hero">
         <div className="container-site">
           <SectionLabel>Residential</SectionLabel>
-          <Reveal as="h1">Exceptional Homes Built for Everyday Living</Reveal>
+          <LineHeading>Exceptional Homes Built for Everyday Living</LineHeading>
           <div className="residential-hero-aside">
             <p>Tailored residential construction driven by precision and lasting quality.</p>
             <Link className="btn btn-primary residential-hero-button" to="/contact#estimate">
@@ -105,12 +114,14 @@ export function ResidentialPage() {
         </div>
       </section>
 
-      <section className="residential-homes">
+      <section className="residential-homes" ref={homesRef}>
         <div className="container-site">
           <h2 className="sr-only">Featured residential project</h2>
           <article className="res-project-one">
             <div className="res-project-one-row">
               <figure className="res-project-one-photo">
+                <ImageReveal className="image-reveal-fill">
+                <Parallax target={homesRef} distance={40}>
                 <picture>
                   <source
                     type="image/webp"
@@ -127,6 +138,8 @@ export function ResidentialPage() {
                     fetchPriority="high"
                   />
                 </picture>
+                </Parallax>
+                </ImageReveal>
               </figure>
               <div className="res-project-story">
                 <p>
@@ -156,6 +169,7 @@ export function ResidentialPage() {
           <article className="res-project-two">
             <div className="res-project-two-images">
               <figure className="res-project-two-before">
+                <ImageReveal className="res-sequence-photo">
                 <picture>
                   <source srcSet={projectBeforeWebp} type="image/webp" />
                   <Photo
@@ -166,13 +180,17 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                </ImageReveal>
                 <SequenceLabel index="01" title="Before" note="Gutted to the studs" />
               </figure>
-              <span className="res-sequence-arrow res-sequence-arrow-first" aria-hidden="true">
+              <motion.span className="res-sequence-arrow res-sequence-arrow-first" aria-hidden="true"
+                initial={reducedMotion ? false : { opacity: 0, x: verticalArrows ? 0 : -8, y: verticalArrows ? -8 : 0 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.45, ease: EASE }}>
                 <ArrowRight className="res-sequence-arrow-horizontal" strokeWidth={2} />
                 <ArrowDown className="res-sequence-arrow-vertical" strokeWidth={2} />
-              </span>
+              </motion.span>
               <figure className="res-project-two-floor-plan">
+                <ImageReveal className="res-sequence-photo" delay={0.15}>
                 <picture>
                   <source srcSet={floorPlanWebp} type="image/webp" />
                   <Photo
@@ -183,13 +201,17 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                </ImageReveal>
                 <SequenceLabel index="02" title="The plan" note="Layout and fixture plan" />
               </figure>
-              <span className="res-sequence-arrow res-sequence-arrow-second" aria-hidden="true">
+              <motion.span className="res-sequence-arrow res-sequence-arrow-second" aria-hidden="true"
+                initial={reducedMotion ? false : { opacity: 0, x: verticalArrows ? 0 : -8, y: verticalArrows ? -8 : 0 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.6, ease: EASE }}>
                 <ArrowRight className="res-sequence-arrow-horizontal" strokeWidth={2} />
                 <ArrowDown className="res-sequence-arrow-vertical" strokeWidth={2} />
-              </span>
+              </motion.span>
               <figure className="res-project-two-after">
+                <ImageReveal className="res-sequence-photo" delay={0.3}>
                 <picture>
                   <source srcSet={projectAfterWebp} type="image/webp" />
                   <Photo
@@ -200,6 +222,7 @@ export function ResidentialPage() {
                     loading="lazy"
                   />
                 </picture>
+                </ImageReveal>
                 <SequenceLabel index="03" title="After" note="Finished bathroom" />
               </figure>
             </div>
@@ -219,11 +242,12 @@ export function ResidentialPage() {
           </div>
           <div className="residential-service-grid">
             {services.map((service, index) => (
-              <article className="service-item" key={service.name}>
+              <Reveal as="article" className="service-item" key={service.name} delay={(index % 3) * 0.08}>
+                <LineDraw className="service-item__bar" />
                 <p className="eyebrow service-item__number">0{index + 1}</p>
                 <h3>{service.name}</h3>
                 <p className="service-item__description">{service.description}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -264,6 +288,7 @@ export function ResidentialPage() {
             <RevealGroup as="ol" className="residential-process-steps">
               {processSteps.map((step, index) => (
                 <Reveal as="li" className="process-step" key={step.title}>
+                  <LineDraw className="process-step__bar" />
                   <p className="eyebrow process-step__number">Step 0{index + 1}</p>
                   <h3>{step.title}</h3>
                   <p className="process-step__description">{step.description}</p>

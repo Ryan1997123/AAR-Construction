@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MotionCarousel } from "@/components/MotionCarousel";
+import { FadeCarousel } from "@/components/FadeCarousel";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import { LineDraw } from "@/components/motion/LineDraw";
 import { Photo } from "@/components/motion/Photo";
+import { LineHeading } from "@/components/motion/LineHeading";
+import { Parallax } from "@/components/motion/Parallax";
+import { motion } from "motion/react";
+import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -48,6 +52,8 @@ function ArrowIcon() {
 
 export function HomePage() {
   const [activeAreaIndex, setActiveAreaIndex] = useState(0);
+  const featuredRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotionPreference();
   const activeArea = site.areas[activeAreaIndex];
   if (!activeArea) {
     throw new Error("The selected service area does not exist");
@@ -57,13 +63,14 @@ export function HomePage() {
     <main id="main-content">
       <section className="hero" id="home">
         <div className="site-container hero-content">
-          <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" />{site.hero.eyebrow}</p>
-          <Reveal as="h1" className="hero-title">{site.hero.title}</Reveal>
+          <motion.p className="eyebrow hero-eyebrow" initial={reducedMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.6, ease: EASE }}><span className="eyebrow-mark" />{site.hero.eyebrow}</motion.p>
+          <LineHeading className="hero-title" delay={0.15}>{site.hero.title}</LineHeading>
         </div>
       </section>
 
-      <section className="featured-project site-container" id="featured-project">
+      <section className="featured-project site-container" id="featured-project" ref={featuredRef}>
         <ImageReveal className="featured-image">
+          <Parallax target={featuredRef} distance={40}>
           <picture>
             <source
               type="image/webp"
@@ -78,6 +85,7 @@ export function HomePage() {
               fetchPriority="high"
             />
           </picture>
+          </Parallax>
         </ImageReveal>
         <div className="featured-caption">
           <div>
@@ -91,7 +99,7 @@ export function HomePage() {
       </section>
 
       <section className="about-section site-container" id="about">
-        <RevealGroup className="about-copy">
+        <RevealGroup className="about-copy" stagger={0.1}>
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
           {site.about.lead.map((paragraph) => (
             <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>
@@ -125,8 +133,8 @@ export function HomePage() {
             <div className="section-rule section-rule--draw">
               <LineDraw className="section-rule__line" />
               <p className="eyebrow"><span className="eyebrow-mark" />{site.areasIntro.eyebrow}</p>
-              <h2>{site.areasIntro.title}</h2>
-              <p>{site.areasIntro.description}</p>
+              <Reveal as="h2">{site.areasIntro.title}</Reveal>
+              <Reveal as="p" delay={0.1}>{site.areasIntro.description}</Reveal>
               <a className="text-link" href="#about">
                 {site.areasIntro.linkLabel} <ArrowIcon />
               </a>
@@ -136,10 +144,11 @@ export function HomePage() {
           <div className="areas-heading">
             <h2>Areas of Service</h2>
           </div>
-          <MotionCarousel
+          <FadeCarousel
             label="Service areas"
             className="area-map-frame"
             items={areaItems}
+            index={activeAreaIndex}
             onChange={setActiveAreaIndex}
             previousLabel="Previous service area"
             nextLabel="Next service area"
@@ -147,12 +156,12 @@ export function HomePage() {
             nextClassName="area-control area-control-next"
           />
           <div className="area-caption">
-            <div>
+            <motion.div key={activeAreaIndex} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.15 }}>
               <h3>{activeArea.name}</h3>
               {Array.isArray(activeArea.description)
                 ? activeArea.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
                 : <p>{activeArea.description}</p>}
-            </div>
+            </motion.div>
             <p className="eyebrow area-counter" aria-live="polite">
               0{activeAreaIndex + 1} / 03 <span>·</span> NYC <span>·</span> Westchester <span>·</span> Yonkers
             </p>
