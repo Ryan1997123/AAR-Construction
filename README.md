@@ -34,6 +34,10 @@ npm run build
 npm run preview
 ```
 
+The shared motion components use the tokens in `src/lib/motion.ts`. Lenis
+provides desktop smooth scrolling; touch devices and users who prefer reduced
+motion retain native scrolling and see the final content without animation.
+
 Edit `src/data/site.json` to update the content. The page component is in
 `src/pages/HomePage.tsx`; reusable header, footer, and button components live in
 `src/components/`. The Tailwind brand colors are defined in
