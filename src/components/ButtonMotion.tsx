@@ -4,7 +4,7 @@ import { useReducedMotionPreference } from "@/lib/motion";
 import { useCursorState, usePointerPosition } from "motion-plus/react";
 
 /** Every button on the site. New buttons are picked up automatically. */
-const BUTTONS = "button, .btn, [data-button], .field-file-button";
+const BUTTONS = "button:not([data-no-button-motion]):not(.yarl__button), .btn, [data-button], .field-file-button";
 const PULL = 0.18;
 const MAX_SHIFT = 6;
 const FOLLOW = { type: "spring", stiffness: 300, damping: 24, mass: 0.5 } as const;

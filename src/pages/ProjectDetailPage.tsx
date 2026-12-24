@@ -5,79 +5,9 @@ import projectDetails from "@/data/project-details.json";
 import projectCards from "@/data/projects.json";
 import { getProjectImages } from "@/lib/projectImages";
 import { Reveal } from "@/components/motion/Reveal";
-import { ImageReveal } from "@/components/motion/ImageReveal";
 import { CountUp } from "@/components/motion/CountUp";
-import { Photo as ContentPhoto } from "@/components/motion/Photo";
 import { LineDraw } from "@/components/motion/LineDraw";
-
-type Project = (typeof projectDetails)[number];
-type Photo = Project["images"][number];
-
-const images = import.meta.glob<string>(
-  "/src/assets/images/project-details/*/*.{webp,jpg}",
-  { eager: true, query: "?url", import: "default" },
-);
-
-function ProjectPhoto({
-  project,
-  photo,
-  sizes,
-  className,
-  thumbnail = false,
-  eager = false,
-  delay = 0,
-  transitioning = false,
-  transitionImage,
-}: {
-  project: Project;
-  photo: Photo;
-  sizes: string;
-  className: string;
-  thumbnail?: boolean;
-  eager?: boolean;
-  delay?: number;
-  transitioning?: boolean;
-  transitionImage?: string;
-}) {
-  const path = `/src/assets/images/project-details/${project.imageFolder}/${photo.file}`;
-  const small = images[`${path}-sm.webp`];
-  const large = images[`${path}-lg.webp`];
-  const fallback = images[`${path}-lg.jpg`];
-
-  if (!small || !large || !fallback) {
-    throw new Error(`Missing image formats for "${project.slug}" photo ${photo.file}`);
-  }
-
-  const picture = (
-    <picture className={thumbnail ? className : undefined}>
-      <source type="image/webp" srcSet={`${small} ${photo.smallWidth}w, ${large} ${photo.width}w`} sizes={sizes} />
-      <ContentPhoto
-        src={fallback}
-        alt={thumbnail ? "" : photo.alt}
-        width={photo.width}
-        height={photo.height}
-        loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : undefined}
-      />
-    </picture>
-  );
-  return thumbnail ? picture : (
-    <ImageReveal
-      className={className}
-      delay={delay}
-      onLoad={eager}
-      scale={eager ? 1.06 : 1.08}
-      duration={eager ? 1.6 : 1}
-      immediate={transitioning}
-      style={eager ? {
-        viewTransitionName: `project-${project.slug}`,
-        ...(transitionImage ? { backgroundImage: `url("${transitionImage}")`, backgroundSize: "cover", backgroundPosition: "center" } : {}),
-      } : undefined}
-    >
-      {picture}
-    </ImageReveal>
-  );
-}
+import { ProjectGallery, ProjectPhoto } from "@/components/ProjectGallery";
 
 function ProjectLink({ slug, direction }: { slug: string; direction: "previous" | "next" }) {
   const project = projectDetails.find((item) => item.slug === slug);
@@ -102,8 +32,6 @@ export function ProjectDetailPage() {
   const [enteredWithViewTransition] = useState(isViewTransitioning);
   const project = projectDetails.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/portfolio" replace />;
-  const mainPhoto = project.images[0];
-  if (!mainPhoto) throw new Error(`Missing main image for "${project.slug}"`);
   const commercial = project.category === "commercial";
   const projectCard = projectCards.find((item) => item.slug === project.slug);
   if (!projectCard) throw new Error(`Missing card for project "${project.slug}"`);
@@ -123,7 +51,7 @@ export function ProjectDetailPage() {
       </section>
 
       <div className="container-site">
-        <ProjectPhoto project={project} photo={mainPhoto} sizes="(max-width: 1239px) calc(100vw - 40px), 1200px" className="project-detail-main-photo" eager transitioning={isViewTransitioning} transitionImage={enteredWithViewTransition ? getProjectImages(projectCard).webp : undefined} />
+        <ProjectGallery project={project} transitioning={isViewTransitioning} transitionImage={enteredWithViewTransition ? getProjectImages(projectCard).webp : undefined}>
 
         {stats.length > 0 && (
           <div className="project-detail-stats" style={statsStyle}>
@@ -159,25 +87,7 @@ export function ProjectDetailPage() {
           </dl>
         </section>
 
-        <section className="project-detail-gallery" aria-label="Project gallery">
-          {project.galleryCaption && <p className="eyebrow project-detail-eyebrow"><span className="eyebrow-mark" />{project.galleryCaption}</p>}
-          <div className="project-detail-gallery-grid">
-            {project.images.slice(1).map((photo, index) => (
-              <ProjectPhoto
-                key={photo.file}
-                project={project}
-                photo={photo}
-                className={`project-detail-gallery-photo project-detail-gallery-photo--${index + 2}`}
-                delay={index < 2 ? index * 0.1 : index === 2 ? 0 : ((index - 3) % 3) * 0.1}
-                sizes={index === 2
-                  ? "(max-width: 1239px) calc(100vw - 40px), 1200px"
-                  : index < 2
-                    ? "(max-width: 767px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 56px) / 2), 592px"
-                    : "(max-width: 767px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 72px) / 3), 389px"}
-              />
-            ))}
-          </div>
-        </section>
+        </ProjectGallery>
 
         <nav className="project-detail-nav" aria-label="More projects">
           <ProjectLink slug={project.previousSlug} direction="previous" />
