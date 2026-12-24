@@ -53,7 +53,6 @@ export function CommercialPage() {
           <SectionLabel dark>Commercial</SectionLabel>
           <h1>Building Purposeful Spaces for Ambitious Projects</h1>
           <div className="commercial-hero-aside">
-            <p>Delivering Excellence at every scale.</p>
             <Link className="btn btn-primary" to="/contact#bid">
               Connect with our team <span aria-hidden="true">→</span>
             </Link>
@@ -106,7 +105,6 @@ export function CommercialPage() {
             </picture>
           </figure>
           <div className="commercial-how-we-work-copy">
-            <SectionLabel>Owners and developers</SectionLabel>
             <h2>How we work with owners and developers</h2>
             <p>
               Working with us means partnering with a contractor who understands real estate
