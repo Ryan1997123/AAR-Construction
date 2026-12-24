@@ -7,7 +7,7 @@ import { LineDraw } from "@/components/motion/LineDraw";
 import { Photo } from "@/components/motion/Photo";
 import { LineHeading } from "@/components/motion/LineHeading";
 import { Parallax } from "@/components/motion/Parallax";
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
@@ -48,6 +48,33 @@ const areaItems = site.areas.map((area, index) => {
 
 function ArrowIcon() {
   return <img className="arrow-icon" src={arrowIcon} alt="" aria-hidden="true" />;
+}
+
+function ScrollWord({ word, index, count, progress, reducedMotion }: {
+  word: string;
+  index: number;
+  count: number;
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+}) {
+  const opacity = useTransform(progress, [index / count, (index + 1) / count], [0.2, 1]);
+  return <motion.span style={{ opacity: reducedMotion ? 1 : opacity }}>{word}</motion.span>;
+}
+
+function IntroScrollParagraph({ text, reducedMotion }: { text: string; reducedMotion: boolean }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "start 0.35"] });
+  const parts = text.split(/(\s+)/).filter(Boolean);
+  const count = parts.filter((part) => !/^\s+$/.test(part)).length;
+  let wordIndex = 0;
+
+  return (
+    <p ref={ref} className="about-lead about-lead--scroll">
+      {parts.map((part, index) => /^\s+$/.test(part)
+        ? part
+        : <ScrollWord key={index} word={part} index={wordIndex++} count={count} progress={scrollYProgress} reducedMotion={reducedMotion} />)}
+    </p>
+  );
 }
 
 export function HomePage() {
@@ -101,9 +128,9 @@ export function HomePage() {
       <section className="about-section site-container" id="about">
         <RevealGroup className="about-copy" stagger={0.1}>
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
-          {site.about.lead.map((paragraph) => (
-            <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>
-          ))}
+          {site.about.lead.map((paragraph, index) => index === 0
+            ? <IntroScrollParagraph key={paragraph} text={paragraph} reducedMotion={reducedMotion} />
+            : <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>)}
           {site.about.description.map((paragraph) => (
             <Reveal as="p" className="about-description" key={paragraph}>{paragraph}</Reveal>
           ))}
