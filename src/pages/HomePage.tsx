@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MotionCarousel } from "@/components/MotionCarousel";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { Reveal, RevealGroup } from "@/components/motion/Reveal";
 import site from "@/data/site.json";
 import arrowIcon from "@/assets/icons/arrow-up-right.svg";
 import featured700 from "@/assets/images/home-featured-tuckahoe-kitchen-700.webp";
@@ -54,12 +56,13 @@ export function HomePage() {
       <section className="hero" id="home">
         <div className="site-container hero-content">
           <p className="eyebrow hero-eyebrow"><span className="eyebrow-mark" />{site.hero.eyebrow}</p>
-          <h1 className="hero-title">{site.hero.title}</h1>
+          <Reveal as="h1" className="hero-title">{site.hero.title}</Reveal>
         </div>
       </section>
 
       <section className="featured-project site-container" id="featured-project">
-        <picture className="featured-image">
+        <ImageReveal className="featured-image">
+        <picture>
           <source
             type="image/webp"
             srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
@@ -73,6 +76,7 @@ export function HomePage() {
             fetchPriority="high"
           />
         </picture>
+        </ImageReveal>
         <div className="featured-caption">
           <div>
             <h2>{site.featuredProject.title}</h2>
@@ -85,15 +89,15 @@ export function HomePage() {
       </section>
 
       <section className="about-section site-container" id="about">
-        <div className="about-copy">
+        <RevealGroup className="about-copy">
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
           {site.about.lead.map((paragraph) => (
-            <p className="about-lead" key={paragraph}>{paragraph}</p>
+            <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>
           ))}
           {site.about.description.map((paragraph) => (
-            <p className="about-description" key={paragraph}>{paragraph}</p>
+            <Reveal as="p" className="about-description" key={paragraph}>{paragraph}</Reveal>
           ))}
-        </div>
+        </RevealGroup>
         <figure className="about-photo">
           <picture>
             <source

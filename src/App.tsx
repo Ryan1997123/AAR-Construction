@@ -5,6 +5,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ButtonMotion } from "@/components/ButtonMotion";
 import { ButtonStroke } from "@/components/ButtonStroke";
 import { ScrollParallax } from "@/components/ScrollParallax";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { MotionConfig } from "motion/react";
+import { EASE } from "@/lib/motion";
 import { HomePage } from "@/pages/HomePage";
 import { ContactPage } from "@/pages/ContactPage";
 import { AboutPage } from "@/pages/AboutPage";
@@ -17,7 +20,7 @@ import { ThankYouPage } from "@/pages/ThankYouPage";
 import projectDetails from "@/data/project-details.json";
 
 function SiteLayout() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search } = useLocation();
   const isHomePage = pathname === "/";
   const isPortfolioPage = pathname === "/portfolio";
   const isCommercialPage = pathname === "/commercial";
@@ -85,24 +88,9 @@ function SiteLayout() {
       ?.setAttribute("content", pageMetadata.description);
   }, [project, portfolioType, isHomePage, isPortfolioPage, isAboutPage, isContactPage, isThankYouPage, isCommercialPage, isResidentialPage]);
 
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-  }, [pathname, search, hash]);
-
-  useEffect(() => {
-    if (!hash || isContactPage) return;
-
-    const frame = requestAnimationFrame(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [hash, pathname, isContactPage]);
-
   return (
     <>
+      <SmoothScroll />
       <SiteHeader />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -128,8 +116,10 @@ function SiteLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <SiteLayout />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user" transition={{ ease: EASE }}>
+      <BrowserRouter>
+        <SiteLayout />
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

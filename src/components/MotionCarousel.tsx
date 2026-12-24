@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Carousel, useCarousel } from "motion-plus/react";
+import { useReducedMotionPreference } from "@/lib/motion";
 
 type Pager = { next: () => void; previous: () => void };
 
@@ -44,7 +45,7 @@ type MotionCarouselProps = Omit<ArrowsProps, "onReady"> & {
 
 export function MotionCarousel({ label, className, items, ...arrows }: MotionCarouselProps) {
   const [arrowSlot, setArrowSlot] = useState<HTMLDivElement | null>(null);
-  const [reducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reducedMotion = useReducedMotionPreference();
   const pager = useRef<Pager | null>(null);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

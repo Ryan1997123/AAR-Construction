@@ -1,6 +1,7 @@
 import { Children, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Carousel, useCarousel } from "motion-plus/react";
+import { useReducedMotionPreference } from "@/lib/motion";
 
 function Controls() {
   const { currentPage, totalPages, nextPage, prevPage } = useCarousel();
@@ -20,7 +21,7 @@ function Controls() {
 
 export function ReviewCarousel({ children }: { children: ReactNode }) {
   const [controlsSlot, setControlsSlot] = useState<HTMLDivElement | null>(null);
-  const [reducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reducedMotion = useReducedMotionPreference();
   const items = Children.toArray(children).map((card, index) => (
     <div className="review-carousel__item" key={index}>{card}</div>
   ));

@@ -3,6 +3,7 @@ import { testimonials } from "@/data/testimonials";
 import { GoogleReviewCard } from "@/components/GoogleReviewCard";
 import { FirmLogos } from "@/components/FirmLogos";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { Reveal } from "@/components/motion/Reveal";
 import { sameReviewer, useLiveReviews } from "@/lib/featurableReviews";
 import { SITE } from "@/config/site";
 import { Link } from "react-router-dom";
@@ -44,7 +45,7 @@ export function ProfessionalsPage() {
         <div className="site-container professionals-hero-grid">
           <div className="professionals-hero-heading">
             <p className="eyebrow"><span className="eyebrow-mark" />{professionals.hero.eyebrow}</p>
-            <h1>{professionals.hero.title}</h1>
+            <Reveal as="h1">{professionals.hero.title}</Reveal>
           </div>
           <div className="professionals-hero-copy">
             <Paragraphs content={professionals.hero.description} />

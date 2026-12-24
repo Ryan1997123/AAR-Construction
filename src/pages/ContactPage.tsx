@@ -12,6 +12,7 @@ import chevronDown from "@/assets/icons/chevron-down.svg";
 import contactPhoto from "@/assets/images/contact-on-site.jpg";
 import contactPhotoWebp from "@/assets/images/contact-on-site.webp";
 import { SITE } from "@/config/site";
+import { Reveal } from "@/components/motion/Reveal";
 
 const CONTACT = {
   businessName: "AAR Construction Corp.",
@@ -315,11 +316,6 @@ function InquiryForm() {
 
     if (hash !== "#inquiry" && hash !== "#estimate" && hash !== "#bid") return;
     const frame = requestAnimationFrame(() => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      inquiryRef.current?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
       requestAnimationFrame(() => fieldRefs.current.name?.focus({ preventScroll: true }));
     });
     return () => cancelAnimationFrame(frame);
@@ -674,7 +670,7 @@ function ContactDetailsPanel() {
   return (
     <aside className="contact-details-panel">
       <SectionLabel dark>Contact</SectionLabel>
-      <h1>Let&apos;s talk about your project.</h1>
+      <Reveal as="h1">Let&apos;s talk about your project.</Reveal>
       <p className="contact-panel-intro">Tell us more and someone from our team will get back to you shortly.</p>
       <dl className="contact-details">
         <DetailRow label="Phone">

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { animate, hover, inView, useReducedMotion } from "motion/react";
+import { animate, hover, inView } from "motion/react";
+import { useReducedMotionPreference } from "@/lib/motion";
 
 /** Main call-to-action buttons. The stroke also runs on hover for the header and navy buttons. */
 const BUTTONS = ".btn-primary, .btn-dark";
@@ -24,7 +25,7 @@ function edgeAngle(progress: number, width: number, height: number) {
 /** A light that runs around a button's edge: twice when it first appears, then whenever it is hovered. */
 export function ButtonStroke() {
   const { pathname, search } = useLocation();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   useEffect(() => {
     if (reducedMotion) return;

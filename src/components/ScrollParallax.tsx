@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { scroll, useReducedMotion } from "motion/react";
+import { scroll } from "motion/react";
+import { useReducedMotionPreference } from "@/lib/motion";
 
 /** Page titles: sink and fade while the next section slides over them. */
 const HEROES = [
@@ -46,7 +47,7 @@ const REVEAL_SHIFT_PHONE = 44;
 
 export function ScrollParallax() {
   const { pathname, search } = useLocation();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   useEffect(() => {
     if (reducedMotion) return;

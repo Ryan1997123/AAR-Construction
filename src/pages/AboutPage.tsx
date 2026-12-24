@@ -1,6 +1,7 @@
 import { EstimateCta } from "@/components/EstimateCta";
 import { PersonRow } from "@/components/PersonRow";
 import { VideoHero } from "@/components/VideoHero";
+import { Reveal } from "@/components/motion/Reveal";
 import albertoPhoto from "@/assets/images/about-alberto-rodriguez.jpg";
 import albertoPhotoWebp from "@/assets/images/about-alberto-rodriguez.webp";
 import albertoPhotoMobile from "@/assets/images/about-alberto-rodriguez-mobile.jpg";
@@ -75,7 +76,7 @@ export function AboutPage() {
 
       <section className="about-founders">
         <div className="container-site about-founders__content">
-          <h1>About</h1>
+          <Reveal as="h1">About</Reveal>
           <h2 className="sr-only">Our founders</h2>
           {founders.map((founder) => (
             <PersonRow key={founder.name} {...founder} />

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCarousel } from "@/components/ProjectCarousel";
+import { Reveal } from "@/components/motion/Reveal";
 import ownersPhotoJpg from "@/assets/images/com-owners-developers.jpg";
 import ownersPhotoWebp from "@/assets/images/com-owners-developers.webp";
 
@@ -51,7 +52,7 @@ export function CommercialPage() {
       <section className="commercial-hero">
         <div className="container-site">
           <SectionLabel dark>Commercial</SectionLabel>
-          <h1>Building Purposeful Spaces for Ambitious Projects</h1>
+          <Reveal as="h1">Building Purposeful Spaces for Ambitious Projects</Reveal>
           <div className="commercial-hero-aside">
             <Link className="btn btn-primary" to="/contact#bid">
               Connect with our team <span aria-hidden="true">→</span>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { EstimateCta } from "@/components/EstimateCta";
 import { ProjectCaption } from "@/components/ProjectCaption";
@@ -92,7 +93,7 @@ export function ResidentialPage() {
       <section className="residential-hero">
         <div className="container-site">
           <SectionLabel>Residential</SectionLabel>
-          <h1>Exceptional Homes Built for Everyday Living</h1>
+          <Reveal as="h1">Exceptional Homes Built for Everyday Living</Reveal>
           <div className="residential-hero-aside">
             <p>Tailored residential construction driven by precision and lasting quality.</p>
             <Link className="btn btn-primary residential-hero-button" to="/contact#estimate">

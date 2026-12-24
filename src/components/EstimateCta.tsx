@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { SITE } from "@/config/site";
+import { Reveal } from "@/components/motion/Reveal";
 
 type EstimateCtaProps = {
   label?: string;
@@ -29,7 +30,7 @@ export function EstimateCta({
             {label}
           </p>
         )}
-        <h2>{title}</h2>
+        <Reveal as="h2">{title}</Reveal>
         <p>Tell us more and someone from our team will get back to you shortly.</p>
         <Link className="btn btn-primary estimate-cta-button" to="/contact#estimate">
           {buttonLabel}

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import { animate } from "motion/react";
+import { useReducedMotionPreference } from "@/lib/motion";
 import { useCursorState, usePointerPosition } from "motion-plus/react";
 
 /** Every button on the site. New buttons are picked up automatically. */
@@ -14,7 +15,7 @@ const limit = (value: number) => Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, value 
 export function ButtonMotion() {
   const { target } = useCursorState();
   const pointer = usePointerPosition();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
   const button = target instanceof HTMLElement && target.matches(BUTTONS) && !target.matches(":disabled") ? target : null;
 
   useEffect(() => {

@@ -14,6 +14,7 @@ import instagramIcon from "@/assets/icons/instagram.svg";
 import linkedInIcon from "@/assets/icons/linkedin.svg";
 import { EstimateCta } from "@/components/EstimateCta";
 import { SITE } from "@/config/site";
+import { LineDraw } from "@/components/motion/LineDraw";
 
 const socialIcons = {
   instagram: instagramIcon,
@@ -53,7 +54,7 @@ export function Footer({
             <div className="audience-grid">
               {site.audiences.map((audience, index) => (
                 <article className="audience-card" key={audience.title}>
-                  <span className="audience-mark" />
+                  <LineDraw className="audience-mark" />
                   <span className="eyebrow audience-index">0{index + 1}</span>
                   <h3>{audience.title}</h3>
                   <p>{audience.description}</p>

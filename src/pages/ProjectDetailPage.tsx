@@ -1,6 +1,9 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { SITE } from "@/config/site";
 import projectDetails from "@/data/project-details.json";
+import { Reveal } from "@/components/motion/Reveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { CountUp } from "@/components/motion/CountUp";
 
 type Project = (typeof projectDetails)[number];
 type Photo = Project["images"][number];
@@ -34,8 +37,8 @@ function ProjectPhoto({
     throw new Error(`Missing image formats for "${project.slug}" photo ${photo.file}`);
   }
 
-  return (
-    <picture className={className}>
+  const picture = (
+    <picture className={thumbnail ? className : undefined}>
       <source type="image/webp" srcSet={`${small} ${photo.smallWidth}w, ${large} ${photo.width}w`} sizes={sizes} />
       <img
         src={fallback}
@@ -47,6 +50,7 @@ function ProjectPhoto({
       />
     </picture>
   );
+  return thumbnail ? picture : <ImageReveal className={className}>{picture}</ImageReveal>;
 }
 
 function ProjectLink({ slug, direction }: { slug: string; direction: "previous" | "next" }) {
@@ -80,7 +84,7 @@ export function ProjectDetailPage() {
         <div className="container-site">
           <p className="eyebrow project-detail-eyebrow"><span className="eyebrow-mark" />Portfolio / {commercial ? "Commercial" : "Residential"}</p>
           <div className="project-detail-title-row">
-            <h1>{project.title}</h1>
+            <Reveal as="h1">{project.title}</Reveal>
             {project.subtitle && <p className="project-detail-subtitle">{project.subtitle}</p>}
           </div>
         </div>
@@ -94,7 +98,7 @@ export function ProjectDetailPage() {
             {project.stats.filter((stat) => stat.label && stat.value).map((stat) => (
               <div className="project-detail-stat" key={stat.label}>
                 <p className="eyebrow">{stat.label}</p>
-                <p className="project-detail-stat-value">{stat.value}</p>
+                <p className="project-detail-stat-value"><CountUp value={stat.value} /></p>
               </div>
             ))}
           </div>

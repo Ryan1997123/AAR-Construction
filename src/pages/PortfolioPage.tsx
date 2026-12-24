@@ -3,6 +3,7 @@ import projectData from "@/data/projects.json";
 import { EstimateCta } from "@/components/EstimateCta";
 import { PdfDownloadCard } from "@/components/PdfDownloadCard";
 import { ProjectCard } from "@/components/ProjectCard";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function PortfolioPage() {
   const [searchParams] = useSearchParams();
@@ -18,7 +19,7 @@ export function PortfolioPage() {
           <div className="site-container">
             <p className="eyebrow portfolio-list-eyebrow"><span className="eyebrow-mark" />Portfolio / {label}</p>
             <div className="portfolio-list-hero-row">
-              <h1>{label} projects across New York City, Yonkers and Westchester.</h1>
+              <Reveal as="h1">{label} projects across New York City, Yonkers and Westchester.</Reveal>
               <p>{listType === "residential"
                 ? "Tailored residential construction driven by precision and lasting quality."
                 : "Delivering Excellence at every scale."}</p>
@@ -30,7 +31,7 @@ export function PortfolioPage() {
           <div className="site-container">
             <p className="eyebrow portfolio-eyebrow"><span className="eyebrow-mark" />Portfolio</p>
             <div className="portfolio-hero-row">
-              <h1>Our Reputation, Built One Project at a Time.</h1>
+              <Reveal as="h1">Our Reputation, Built One Project at a Time.</Reveal>
             </div>
           </div>
         </section>

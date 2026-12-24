@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { SITE } from "@/config/site";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function ThankYouPage() {
   const [searchParams] = useSearchParams();
@@ -19,7 +20,7 @@ export function ThankYouPage() {
             <span className="eyebrow-mark" />
             Inquiry received
           </p>
-          <h1>Thank you for reaching out.</h1>
+          <Reveal as="h1">Thank you for reaching out.</Reveal>
           <p>Our team will be in touch about your {projectLabel} project shortly.</p>
           <Link className="btn btn-primary" to="/">Return to home <span aria-hidden="true">→</span></Link>
         </div>
