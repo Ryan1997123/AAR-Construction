@@ -9,6 +9,8 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/Button";
 import chevronDown from "@/assets/icons/chevron-down.svg";
+import contactPhoto from "@/assets/images/contact-on-site.jpg";
+import contactPhotoWebp from "@/assets/images/contact-on-site.webp";
 import { SITE } from "@/config/site";
 
 const CONTACT = {
@@ -110,7 +112,7 @@ const fieldLabels: Record<FieldName, string> = {
   projectAddress: "Project address",
   projectType: "Project type",
   timeline: "Timeline",
-  drawings: "Drawings",
+  drawings: "Drawings / Photos",
   message: "Message",
 };
 
@@ -159,7 +161,7 @@ function FieldLabel({
     <label className="field-label" htmlFor={htmlFor}>
       {children}
       {required && <span className="req" aria-hidden="true">*</span>}
-      {optional && <span className="opt">Optional</span>}
+      {optional && <span className="opt">(Optional)</span>}
     </label>
   );
 }
@@ -247,8 +249,8 @@ function InquiryForm() {
     event.currentTarget.value = "";
     if (selected.length === 0) return;
 
-    if (selected.some((file) => !/\.(pdf|dwg)$/i.test(file.name))) {
-      setErrors((current) => ({ ...current, drawings: "Attach PDF or DWG files only." }));
+    if (selected.some((file) => !/\.(pdf|dwg|jpe?g|png)$/i.test(file.name))) {
+      setErrors((current) => ({ ...current, drawings: "Attach PDF, DWG, JPG or PNG files only." }));
       return;
     }
 
@@ -588,20 +590,20 @@ function InquiryForm() {
           </div>
 
           <div className="field contact-field--full contact-drawings-field">
-            <FieldLabel htmlFor="contact-drawings" optional>Drawings</FieldLabel>
+            <FieldLabel htmlFor="contact-drawings" optional>Drawings / Photos</FieldLabel>
             <input
               ref={(node) => { fieldRefs.current.drawings = node; }}
               className="field-file-input"
               id="contact-drawings"
               name="drawings"
               type="file"
-              accept=".pdf,.dwg"
+              accept=".pdf,.dwg,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf"
               multiple
               aria-invalid={errors.drawings ? true : undefined}
               aria-describedby={errors.drawings ? "drawings-error" : undefined}
               onChange={handleFilesChange}
             />
-            <label className="field-file-button" data-cursor="pointer" htmlFor="contact-drawings">Attach PDF or DWG +</label>
+            <label className="field-file-button" data-cursor="pointer" htmlFor="contact-drawings">Attach PDF, DWG, JPG or PNG  +</label>
             {files.length > 0 && (
               <ul className="uploaded-file-list">
                 {files.map((file, index) => (
@@ -689,7 +691,10 @@ function ContactDetailsPanel() {
           </DetailRow>
         ))}
       </dl>
-      <div className="media-placeholder contact-photo-placeholder">[Tall photo: AAR on site]</div>
+      <picture className="contact-photo">
+        <source srcSet={contactPhotoWebp} type="image/webp" />
+        <img src={contactPhoto} alt="AAR Construction crew working on a rooftop" width="1200" height="1304" loading="lazy" />
+      </picture>
     </aside>
   );
 }

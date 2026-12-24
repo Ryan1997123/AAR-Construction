@@ -1676,10 +1676,12 @@ img { display: block; max-width: 100%; }
 }
 .detail-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .contact-office-emails { display: flex; flex-direction: column; }
-.contact-photo-placeholder {
+.contact-photo {
+  display: block;
   width: 100%;
   aspect-ratio: 448 / 420;
 }
+.contact-photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .contact-inquiry-section { min-width: 0; scroll-margin-top: var(--header-scroll-offset); }
 .contact-inquiry-section h2 {
@@ -1935,6 +1937,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1023px) {
   .contact-main { padding: 80px 0 96px; }
   .contact-layout { grid-template-columns: 1fr; gap: 56px; }
+  .contact-inquiry-section { order: -1; }
   .contact-faq { padding: 80px 0; }
   .contact-faq-layout { grid-template-columns: 1fr; gap: 32px; }
   .faq-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
@@ -1946,7 +1949,7 @@ img { display: block; max-width: 100%; }
   .contact-details-panel h1 { font-size: 38px; line-height: 1.05; }
   .contact-panel-intro { font-size: 19px; line-height: 1.5; }
   .detail-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
-  .contact-photo-placeholder { aspect-ratio: 310 / 260; }
+  .contact-photo { aspect-ratio: 310 / 260; }
   .contact-inquiry-section h2 { margin-bottom: 16px; font-size: 26px; }
   .contact-form-intro { margin-bottom: 28px; }
   .contact-form-grid { grid-template-columns: 1fr; row-gap: 28px; }
