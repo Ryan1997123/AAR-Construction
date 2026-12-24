@@ -128,9 +128,10 @@ export function HomePage() {
       <section className="about-section site-container" id="about">
         <RevealGroup className="about-copy" stagger={0.1}>
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
-          {site.about.lead.map((paragraph, index) => index === 0
-            ? <IntroScrollParagraph key={paragraph} text={paragraph} reducedMotion={reducedMotion} />
-            : <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>)}
+          <IntroScrollParagraph text={site.about.lead.slice(0, 2).join(" ")} reducedMotion={reducedMotion} />
+          {site.about.lead.slice(2).map((paragraph) => (
+            <Reveal as="p" className="about-lead" key={paragraph}>{paragraph}</Reveal>
+          ))}
           {site.about.description.map((paragraph) => (
             <Reveal as="p" className="about-description" key={paragraph}>{paragraph}</Reveal>
           ))}
