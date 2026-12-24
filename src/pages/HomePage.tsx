@@ -35,7 +35,7 @@ const areaItems = site.areas.map((area, index) => {
 
   return (
     <div className="area-map" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${site.areas.length}: ${area.name}`} key={area.shortName}>
-      <picture data-cursor="view">
+      <picture>
         <source media="(max-width: 767px)" srcSet={map.mobile} />
         <img src={map.desktop} alt={`${area.name} service area map`} loading="lazy" draggable={false} />
       </picture>
@@ -71,7 +71,7 @@ export function HomePage() {
       <section className="featured-project site-container" id="featured-project" ref={featuredRef}>
         <ImageReveal className="featured-image">
           <Parallax target={featuredRef} distance={40}>
-          <picture>
+          <picture data-cursor="view">
             <source
               type="image/webp"
               srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
