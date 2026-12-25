@@ -22,7 +22,7 @@ export function ThankYouPage() {
             <span className="eyebrow-mark" />
             Inquiry received
           </p>
-          <LineHeading>Thank you for reaching out.</LineHeading>
+          <LineHeading className="page-title">Thank you for reaching out.</LineHeading>
           <p>Our team will be in touch about your {projectLabel} project shortly.</p>
           <Link className="btn btn-primary" to="/">Return to home <span aria-hidden="true">→</span></Link>
         </div>

@@ -49,7 +49,7 @@ export function ProfessionalsPage() {
         <div className="site-container professionals-hero-grid">
           <div className="professionals-hero-heading">
             <p className="eyebrow"><span className="eyebrow-mark" />{professionals.hero.eyebrow}</p>
-            <LineHeading>{professionals.hero.title}</LineHeading>
+            <LineHeading className="display-title">{professionals.hero.title}</LineHeading>
           </div>
           <div className="professionals-hero-copy">
             <Paragraphs content={professionals.hero.description} />

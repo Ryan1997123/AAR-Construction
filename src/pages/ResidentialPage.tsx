@@ -104,7 +104,7 @@ export function ResidentialPage() {
       <section className="residential-hero">
         <div className="container-site">
           <SectionLabel>Residential</SectionLabel>
-          <LineHeading>Exceptional Homes Built for Everyday Living</LineHeading>
+          <LineHeading className="page-title">Exceptional Homes Built for Everyday Living</LineHeading>
           <div className="residential-hero-aside">
             <p>Tailored residential construction driven by precision and lasting quality.</p>
             <Link className="btn btn-primary residential-hero-button" to="/contact#estimate">

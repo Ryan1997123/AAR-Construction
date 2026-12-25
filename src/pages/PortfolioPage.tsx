@@ -26,7 +26,7 @@ export function PortfolioPage() {
           <div className="site-container">
             <p className="eyebrow portfolio-list-eyebrow"><span className="eyebrow-mark" />Portfolio / {label}</p>
             <div className="portfolio-list-hero-row">
-              <Reveal as="h1">{label} projects across New York City, Yonkers and Westchester.</Reveal>
+              <Reveal as="h1" className="page-title">{label} projects across New York City, Yonkers and Westchester.</Reveal>
               <p>{listType === "residential"
                 ? "Tailored residential construction driven by precision and lasting quality."
                 : "Delivering Excellence at every scale."}</p>
@@ -38,7 +38,7 @@ export function PortfolioPage() {
           <div className="site-container">
             <p className="eyebrow portfolio-eyebrow"><span className="eyebrow-mark" />Portfolio</p>
             <div className="portfolio-hero-row">
-              <Reveal as="h1">Our Reputation, Built One Project at a Time.</Reveal>
+              <Reveal as="h1" className="display-title">Our Reputation, Built One Project at a Time.</Reveal>
             </div>
           </div>
         </section>

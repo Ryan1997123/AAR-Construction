@@ -58,7 +58,7 @@ export function CommercialPage() {
       <section className="commercial-hero">
         <div className="container-site">
           <SectionLabel dark>Commercial</SectionLabel>
-          <Reveal as="h1">Building Purposeful Spaces for Ambitious Projects</Reveal>
+          <Reveal as="h1" className="page-title">Building Purposeful Spaces for Ambitious Projects</Reveal>
           <div className="commercial-hero-aside">
             <Link className="btn btn-primary" to="/contact#bid">
               Connect with our team <span aria-hidden="true">→</span>

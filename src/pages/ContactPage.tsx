@@ -674,7 +674,7 @@ function ContactDetailsPanel() {
   return (
     <aside className="contact-details-panel">
       <SectionLabel dark>Contact</SectionLabel>
-      <Reveal as="h1">Let&apos;s talk about your project.</Reveal>
+      <Reveal as="h1" className="page-title">Let&apos;s talk about your project.</Reveal>
       <p className="contact-panel-intro">Tell us more and someone from our team will get back to you shortly.</p>
       <dl className="contact-details">
         <DetailRow label="Phone">

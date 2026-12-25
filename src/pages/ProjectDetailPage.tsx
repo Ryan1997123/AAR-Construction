@@ -44,7 +44,7 @@ export function ProjectDetailPage() {
         <div className="container-site">
           <p className="eyebrow project-detail-eyebrow"><span className="eyebrow-mark" />Portfolio / {commercial ? "Commercial" : "Residential"}</p>
           <div className="project-detail-title-row">
-            <Reveal as="h1">{project.title}</Reveal>
+            <Reveal as="h1" className="display-title">{project.title}</Reveal>
             {project.subtitle && <p className="project-detail-subtitle">{project.subtitle}</p>}
           </div>
         </div>
