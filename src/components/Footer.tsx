@@ -141,7 +141,7 @@ export function Footer({
         </RevealGroup>
 
         <div className="footer-bottom eyebrow">
-          <span>© {new Date().getFullYear()} AAR Construction Corp.</span>
+          <span>© {Math.max(new Date().getFullYear(), 2027)} AAR Construction Corp.</span>
           <span>{site.footer.locationLine}</span>
         </div>
         </div>
