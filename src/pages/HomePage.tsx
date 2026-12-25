@@ -63,7 +63,7 @@ export function HomePage() {
     <main id="main-content">
       <section className="hero" id="home">
         <div className="site-container hero-content">
-          <motion.p className="eyebrow hero-eyebrow" initial={reducedMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.6, ease: EASE }}><span className="eyebrow-mark" />{site.hero.eyebrow}</motion.p>
+          <motion.p className="eyebrow hero-eyebrow" initial={reducedMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.6, ease: EASE }}><span aria-hidden="true" className="eyebrow-mark" />{site.hero.eyebrow}</motion.p>
           <LineHeading className="hero-title display-title" delay={0.15}>{site.hero.title}</LineHeading>
         </div>
       </section>

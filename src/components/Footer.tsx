@@ -50,7 +50,7 @@ export function Footer({
           <div className="site-container">
             <div className="section-rule section-rule--draw">
               <LineDraw className="section-rule__line" />
-              <p className="eyebrow"><span className="eyebrow-mark" /> Who we build for</p>
+              <p className="eyebrow"><span className="eyebrow-mark" />Who we build for</p>
               <h2>Who we build for</h2>
             </div>
             <RevealGroup className="audience-grid">
