@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import site from "@/data/site.json";
 import { Button } from "@/components/Button";
 import logo from "@/assets/logos/aar-logo-color.png";
+import whiteLogo from "@/assets/logos/aar-logo-white.webp";
+import whiteLogoFallback from "../../aar-home-assets/logos/aar-logo-white.png";
 import menuIcon from "@/assets/icons/menu.svg";
 import { SITE } from "@/config/site";
 import { motion } from "motion/react";
@@ -208,7 +210,10 @@ export function SiteHeader() {
         >
           <div className="mobile-menu-top">
             <Link className="mobile-menu-logo" to="/" onClick={closeMenu} aria-label="AAR Construction home">
-              <img src={logo} alt="AAR Construction" width="85" height="36" />
+              <picture>
+                <source type="image/webp" srcSet={whiteLogo} />
+                <img src={whiteLogoFallback} alt="AAR Construction" width="492" height="230" />
+              </picture>
             </Link>
             <button
               ref={closeButtonRef}

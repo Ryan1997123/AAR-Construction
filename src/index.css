@@ -606,8 +606,8 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
     background: var(--navy-900);
   }
   .mobile-menu-top { display: flex; min-height: 64px; align-items: center; justify-content: space-between; padding: 10px 20px; }
-  .mobile-menu-logo { display: inline-flex; min-height: 44px; align-items: center; padding: 6px 8px; background: #fff; }
-  .mobile-menu-logo img { width: auto; height: 32px; object-fit: contain; }
+  .mobile-menu-logo { display: inline-flex; min-height: 44px; align-items: center; padding: 4px 8px; }
+  .mobile-menu-logo img { width: auto; height: 36px; object-fit: contain; }
   .mobile-menu-close {
     display: inline-flex;
     min-width: 44px;
