@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/Button";
 import chevronDown from "@/assets/icons/chevron-down.svg";
 import contactPhoto from "@/assets/images/contact-on-site.jpg";
@@ -15,6 +16,7 @@ import { SITE } from "@/config/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Photo } from "@/components/motion/Photo";
+import { EASE, useReducedMotionPreference } from "@/lib/motion";
 
 const CONTACT = {
   businessName: "AAR Construction Corp.",
@@ -707,6 +709,9 @@ function ContactDetailsPanel() {
 }
 
 function FaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const reducedMotion = useReducedMotionPreference();
+
   return (
     <section className="contact-faq">
       <div className="container-site contact-faq-layout">
@@ -719,13 +724,46 @@ function FaqSection() {
           </p>
         </div>
         <div className="contact-faq-list">
-          {faqs.map((faq) => (
+          {faqs.map((faq, index) => (
             <div className="faq-row" key={faq.question}>
-              <h3>{faq.question}</h3>
-              <div className="faq-answer">
-                {(Array.isArray(faq.answer) ? faq.answer : [faq.answer]).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+              <h3>
+                <button
+                  type="button"
+                  className="faq-question"
+                  data-no-button-motion
+                  id={`faq-question-${index + 1}`}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index + 1}`}
+                  onClick={() => setOpenIndex((current) => current === index ? null : index)}
+                >
+                  {faq.question}
+                  <motion.span
+                    className="faq-icon"
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ rotate: openIndex === index ? 45 : 0 }}
+                    transition={{ duration: reducedMotion ? 0 : 0.3, ease: EASE }}
+                  >+</motion.span>
+                </button>
+              </h3>
+              <div id={`faq-answer-${index + 1}`} role="region" aria-labelledby={`faq-question-${index + 1}`} aria-hidden={openIndex !== index}>
+                <AnimatePresence initial={false}>
+                  {openIndex === index && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0, transition: { duration: reducedMotion ? 0 : 0.3, ease: EASE } }}
+                      transition={{ duration: reducedMotion ? 0 : 0.4, ease: EASE }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div className="faq-answer">
+                        {(Array.isArray(faq.answer) ? faq.answer : [faq.answer]).map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           ))}

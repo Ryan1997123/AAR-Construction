@@ -1926,14 +1926,12 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 .contact-faq-intro a { text-decoration: underline; text-underline-offset: 3px; }
 .contact-faq-list { min-width: 0; }
 .faq-row {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
-  gap: 32px;
   border-top: 1px solid var(--line-strong);
   padding: 24px 0;
 }
-.faq-answer { display: flex; flex-direction: column; gap: 12px; }
+.faq-question { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 44px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.faq-icon { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 28px; font-weight: 400; line-height: 1; }
+.faq-answer { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
 .faq-row h3 {
   margin: 0;
   color: var(--navy-900);
@@ -2009,7 +2007,6 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   .contact-layout { gap: 40px; }
   .contact-details-panel { padding: 40px; }
   .contact-faq-layout { grid-template-columns: 360px minmax(0, 1fr); gap: 40px; }
-  .faq-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 }
 
 @media (max-width: 1023px) {
@@ -2018,7 +2015,6 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   .contact-inquiry-section { order: -1; }
   .contact-faq { padding: 80px 0; }
   .contact-faq-layout { grid-template-columns: 1fr; gap: 32px; }
-  .faq-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 }
 
 @media (max-width: 767px) {
@@ -2039,7 +2035,6 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   .contact-faq-intro .section-label { margin-bottom: 16px; }
   .contact-faq-intro h2 { margin-bottom: 16px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .contact-faq-intro > p { font-size: 16px; line-height: 25px; }
-  .faq-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
   .faq-row h3 { font-size: 18px; line-height: 24px; }
   .faq-row p { font-size: 16px; line-height: 25px; }
   .thank-you-page { padding: 64px 0; }
