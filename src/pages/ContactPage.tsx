@@ -61,7 +61,7 @@ const faqs = [
   },
 ];
 
-const MAX_DRAWING_BYTES = 25 * 1024 * 1024;
+const MAX_DRAWING_BYTES = 15 * 1024 * 1024;
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 type ProjectType = "" | "residential" | "commercial";
@@ -79,7 +79,8 @@ type FieldName = keyof FormValues | "drawings";
 type FieldErrors = Partial<Record<FieldName, string>>;
 type TurnstileOptions = {
   sitekey: string;
-  size: "invisible";
+  size: "flexible";
+  appearance: "interaction-only";
   execution: "execute";
   callback: (token: string) => void;
   "error-callback": () => void;
@@ -230,7 +231,7 @@ function InquiryForm() {
       case "drawings":
         return currentFiles.reduce((total, file) => total + file.size, 0) <= MAX_DRAWING_BYTES
           ? ""
-          : "The total attachment size must be 25 MB or less.";
+          : "The total attachment size must be 15 MB or less.";
       case "message":
         return currentValues.message.trim() ? "" : "Enter a message.";
       default:
@@ -261,7 +262,7 @@ function InquiryForm() {
 
     const nextFiles = [...files, ...selected];
     if (nextFiles.reduce((total, file) => total + file.size, 0) > MAX_DRAWING_BYTES) {
-      setErrors((current) => ({ ...current, drawings: "The total attachment size must be 25 MB or less." }));
+      setErrors((current) => ({ ...current, drawings: "The total attachment size must be 15 MB or less." }));
       return;
     }
 
@@ -341,7 +342,8 @@ function InquiryForm() {
       }
       turnstileWidgetRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        size: "invisible",
+        size: "flexible",
+        appearance: "interaction-only",
         execution: "execute",
         callback: (token) => {
           setTurnstileToken(token);

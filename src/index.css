@@ -1857,7 +1857,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   height: 1px;
   overflow: hidden;
 }
-.turnstile-slot { position: absolute; width: 1px; height: 1px; }
+.turnstile-slot { width: 100%; }
 .contact-submit-error { margin: 0; color: #b42318; font-size: 14px; line-height: 20px; }
 .contact-form-actions {
   display: flex;
