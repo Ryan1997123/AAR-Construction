@@ -2,6 +2,9 @@ import { useState } from "react";
 import { FadeCarousel } from "@/components/FadeCarousel";
 import projectDetails from "@/data/project-details.json";
 import { Photo } from "@/components/motion/Photo";
+import whitePlainsSmall from "@/assets/images/com-01-white-plains-investment-700.webp";
+import whitePlainsLarge from "@/assets/images/com-01-white-plains-investment.webp";
+import whitePlainsJpg from "@/assets/images/com-01-white-plains-investment.jpg";
 
 const slides = projectDetails.filter((project) => project.category === "commercial");
 
@@ -10,6 +13,19 @@ const imageFiles = import.meta.glob<string>(
   { eager: true, query: "?url", import: "default" },
 );
 
+/** The White Plains slide shows the crew at work. Its project page still leads with the finished house. */
+const slidePhotos: Record<string, { small: string; large: string; fallback: string; alt: string; width: number; height: number; smallWidth: number }> = {
+  "white-plains-ground-up-modular": {
+    small: whitePlainsSmall,
+    large: whitePlainsLarge,
+    fallback: whitePlainsJpg,
+    alt: "AAR crew framing the front porch of a new home in White Plains",
+    width: 1600,
+    height: 1200,
+    smallWidth: 700,
+  },
+};
+
 function ProjectPhoto({
   project,
   active,
@@ -17,13 +33,14 @@ function ProjectPhoto({
   project: (typeof projectDetails)[number];
   active: boolean;
 }) {
-  const photo = project.images.find((image) => image.file === "1");
+  const override = slidePhotos[project.slug];
+  const photo = override ?? project.images.find((image) => image.file === "1");
   if (!photo) throw new Error(`Missing main image for "${project.slug}"`);
 
   const path = `/src/assets/images/project-details/${project.imageFolder}/1`;
-  const small = imageFiles[`${path}-sm.webp`];
-  const large = imageFiles[`${path}-lg.webp`];
-  const fallback = imageFiles[`${path}-lg.jpg`];
+  const small = override?.small ?? imageFiles[`${path}-sm.webp`];
+  const large = override?.large ?? imageFiles[`${path}-lg.webp`];
+  const fallback = override?.fallback ?? imageFiles[`${path}-lg.jpg`];
   if (!small || !large || !fallback) {
     throw new Error(`Missing image formats for "${project.slug}" photo 1`);
   }

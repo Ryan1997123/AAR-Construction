@@ -10,8 +10,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/Button";
 import chevronDown from "@/assets/icons/chevron-down.svg";
-import contactPhoto from "@/assets/images/contact-on-site.jpg";
-import contactPhotoWebp from "@/assets/images/contact-on-site.webp";
+import contactPhoto from "@/assets/images/contact-bathroom.jpg";
+import contactPhotoWebp from "@/assets/images/contact-bathroom.webp";
 import { SITE } from "@/config/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -703,7 +703,7 @@ function ContactDetailsPanel() {
       <ImageReveal className="contact-photo">
         <picture>
           <source srcSet={contactPhotoWebp} type="image/webp" />
-          <Photo src={contactPhoto} alt="AAR Construction crew working on a rooftop" width="1200" height="1304" loading="lazy" />
+          <Photo src={contactPhoto} alt="Renovated bathroom with a glass shower, dark textured tile wall and wood vanity" width="817" height="1020" loading="lazy" />
         </picture>
       </ImageReveal>
     </aside>

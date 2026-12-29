@@ -176,6 +176,10 @@ export function SiteHeader() {
                 </Link>
               </Button>
             </div>
+            <div className="mobile-header-actions">
+            <Button asChild className="header-inquiry-button btn-primary">
+              <Link to="/contact">Inquiries</Link>
+            </Button>
             <button
               ref={menuToggleRef}
               className="mobile-menu-toggle"
@@ -187,6 +191,7 @@ export function SiteHeader() {
               <span className="eyebrow">Menu</span>
               <Icon src={menuIcon} className="menu-icon" />
             </button>
+            </div>
           </div>
         </motion.div>
 

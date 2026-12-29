@@ -17,8 +17,10 @@ import livingRoom1600Jpg from "@/assets/images/res-project-01-living-room-1600.j
 import livingRoom1600Webp from "@/assets/images/res-project-01-living-room-1600.webp";
 import projectBeforeJpg from "@/assets/images/res-project-02-before.jpg";
 import projectBeforeWebp from "@/assets/images/res-project-02-before.webp";
-import floorPlanPng from "@/assets/images/res-project-02-floor-plan.png";
-import floorPlanWebp from "@/assets/images/res-project-02-floor-plan.webp";
+import planJpg from "@/assets/images/res-project-02-plan-bath.jpg";
+import planWebp from "@/assets/images/res-project-02-plan-bath.webp";
+import planMobileJpg from "@/assets/images/res-project-02-plan-bath-mobile.jpg";
+import planMobileWebp from "@/assets/images/res-project-02-plan-bath-mobile.webp";
 import projectAfterJpg from "@/assets/images/res-project-02-after.jpg";
 import projectAfterWebp from "@/assets/images/res-project-02-after.webp";
 import coopsDesktopJpg from "@/assets/images/res-coops-condos.jpg";
@@ -85,10 +87,9 @@ function SectionLabel({ children }: { children: string }) {
   );
 }
 
-function SequenceLabel({ index, title, note }: { index: string; title: string; note: string }) {
+function SequenceLabel({ title, note }: { title: string; note: string }) {
   return (
     <figcaption className="res-sequence-label">
-      <span className="project-card__index">{index}</span>
       <span className="res-sequence-label-title">{title}</span>
       <span className="res-sequence-label-note">· {note}</span>
     </figcaption>
@@ -156,7 +157,6 @@ export function ResidentialPage() {
               </div>
             </div>
             <ProjectCaption
-              index="01"
               title="Bronxville, New York"
               meta="Single Family Full Gut Renovation"
               link={{ to: "/portfolio/tuckahoe-single-family-gut-renovation", label: "View project" }}
@@ -181,7 +181,7 @@ export function ResidentialPage() {
                   />
                 </picture>
                 </ImageReveal>
-                <SequenceLabel index="01" title="Before" note="Gutted to the studs" />
+                <SequenceLabel title="Before" note="Gutted to the studs" />
               </figure>
               <motion.span className="res-sequence-arrow res-sequence-arrow-first" aria-hidden="true"
                 initial={reducedMotion ? false : { opacity: 0, x: verticalArrows ? 0 : -8, y: verticalArrows ? -8 : 0 }}
@@ -192,17 +192,19 @@ export function ResidentialPage() {
               <figure className="res-project-two-floor-plan">
                 <ImageReveal className="res-sequence-photo" delay={0.15}>
                 <picture>
-                  <source srcSet={floorPlanWebp} type="image/webp" />
+                  <source media="(max-width: 1023px)" srcSet={planMobileWebp} type="image/webp" />
+                  <source media="(max-width: 1023px)" srcSet={planMobileJpg} />
+                  <source srcSet={planWebp} type="image/webp" />
                   <Photo
-                    src={floorPlanPng}
-                    alt="Floor plan"
-                    width="414"
+                    src={planJpg}
+                    alt="Architectural plan of the bathroom"
+                    width="376"
                     height="501"
                     loading="lazy"
                   />
                 </picture>
                 </ImageReveal>
-                <SequenceLabel index="02" title="The plan" note="Layout and fixture plan" />
+                <SequenceLabel title="The plan" note="Layout and fixture plan" />
               </figure>
               <motion.span className="res-sequence-arrow res-sequence-arrow-second" aria-hidden="true"
                 initial={reducedMotion ? false : { opacity: 0, x: verticalArrows ? 0 : -8, y: verticalArrows ? -8 : 0 }}
@@ -223,10 +225,10 @@ export function ResidentialPage() {
                   />
                 </picture>
                 </ImageReveal>
-                <SequenceLabel index="03" title="After" note="Finished bathroom" />
+                <SequenceLabel title="After" note="Finished bathroom" />
               </figure>
             </div>
-            <ProjectCaption index="02" title="Hyde Park, New York" meta="Single Family Full Gut Renovation" />
+            <ProjectCaption title="Hyde Park, New York" meta="Single Family Full Gut Renovation" />
           </article>
 
           <Link className="btn btn-dark residential-projects-button" to="/portfolio?type=residential">

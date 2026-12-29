@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
       viewTransition
     >
       <ImageReveal as="span" className="project-card__image" style={{ viewTransitionName: `project-${project.slug}` }}>
-        <picture data-cursor="view">
+        <picture>
           <source srcSet={webp} type="image/webp" />
           <Photo
             className="project-card__photo"

@@ -7,7 +7,6 @@ import { ButtonMotion } from "@/components/ButtonMotion";
 import { ButtonStroke } from "@/components/ButtonStroke";
 import { ScrollParallax } from "@/components/ScrollParallax";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { ViewCursor } from "@/components/motion/ViewCursor";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { EASE, useReducedMotionPreference } from "@/lib/motion";
 import { HomePage } from "@/pages/HomePage";
@@ -61,7 +60,7 @@ function SiteLayout() {
       : isHomePage
       ? {
           title: "AAR Construction | Residential & Commercial Contractor",
-          description: "AAR Construction is a general contractor serving New York City, Yonkers, and Westchester.",
+          description: "Licensed & Insured. Premier full-service General Contractor across all sectors for NYC, Westchester, and the greater Hudson Valley. Free Estimates.",
         }
       : isPortfolioPage
         ? {
@@ -128,7 +127,6 @@ function SiteLayout() {
       </AnimatePresence>
       <Footer showAudienceLinks={isHomePage} />
       <ButtonMotion />
-      <ViewCursor />
     </>
   );
 }

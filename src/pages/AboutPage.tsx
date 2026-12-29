@@ -12,10 +12,9 @@ import armandoJrPhoto from "@/assets/images/about-armando-rodriguez-jr.jpg";
 import armandoJrPhotoWebp from "@/assets/images/about-armando-rodriguez-jr.webp";
 import armandoJrPhotoMobile from "@/assets/images/about-armando-rodriguez-jr-mobile.jpg";
 import armandoJrPhotoMobileWebp from "@/assets/images/about-armando-rodriguez-jr-mobile.webp";
-import teamPhoto from "@/assets/images/about/team-2400.jpg";
-import teamPhotoWebp from "@/assets/images/about/team-2400.webp";
-import teamPhotoMobile from "@/assets/images/about/team-1000.jpg";
-import teamPhotoMobileWebp from "@/assets/images/about/team-1000.webp";
+import housePhoto from "@/assets/images/about/house-1360.jpg";
+import housePhotoWebp from "@/assets/images/about/house-1360.webp";
+import housePhotoMobileWebp from "@/assets/images/about/house-1000.webp";
 
 const founders = [
   {
@@ -70,8 +69,8 @@ export function AboutPage() {
           <VideoHero
             src="/videos/about-hero-1080.mp4"
             mobileSrc="/videos/about-hero-720.mp4"
-            poster="/videos/about-hero-poster.jpg"
-            posterWebp="/videos/about-hero-poster.webp"
+            poster="/videos/about-hero-cover.jpg"
+            posterWebp="/videos/about-hero-cover.webp"
           />
         </div>
       </section>
@@ -86,12 +85,11 @@ export function AboutPage() {
           <figure className="about-team-photo">
             <ImageReveal className="image-reveal-fill">
               <picture>
-                <source media="(max-width: 768px)" srcSet={teamPhotoMobileWebp} type="image/webp" />
-                <source media="(min-width: 769px)" srcSet={teamPhotoWebp} type="image/webp" />
-                <source media="(max-width: 768px)" srcSet={teamPhotoMobile} type="image/jpeg" />
+                <source media="(max-width: 768px)" srcSet={housePhotoMobileWebp} type="image/webp" />
+                <source media="(min-width: 769px)" srcSet={housePhotoWebp} type="image/webp" />
                 <Photo
-                  src={teamPhoto}
-                  alt="AAR Construction crew member working on a home's exterior"
+                  src={housePhoto}
+                  alt="Yellow shingled home with a wraparound front porch and stone steps"
                   width="1120"
                   height="520"
                   loading="lazy"

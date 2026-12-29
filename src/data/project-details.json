@@ -111,14 +111,14 @@
         "value": "2,563 sqft · 4 bed, 2.5 bath"
       }
     ],
-    "galleryCaption": "Gallery · Bedroom, stairs, living room, office, bath, dining",
+    "galleryCaption": "Gallery · Bedroom, stairs, kitchen, office, bath, dining",
     "imageFolder": "02-scarsdale-single-family-gut-renovation",
     "images": [
       {
-        "file": "4",
-        "alt": "Open kitchen with long stone island and brass pendants",
+        "file": "1",
+        "alt": "Living room with exposed wood beams, stone fireplace and piano",
         "width": 1920,
-        "height": 2551,
+        "height": 1446,
         "smallWidth": 700
       },
       {
@@ -136,10 +136,10 @@
         "smallWidth": 700
       },
       {
-        "file": "1",
-        "alt": "Living room with exposed wood beams, stone fireplace and piano",
+        "file": "4",
+        "alt": "Open kitchen with long stone island and brass pendants",
         "width": 1920,
-        "height": 1446,
+        "height": 2551,
         "smallWidth": 700
       },
       {

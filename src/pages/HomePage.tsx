@@ -71,7 +71,7 @@ export function HomePage() {
       <section className="featured-project site-container" id="featured-project" ref={featuredRef}>
         <ImageReveal className="featured-image">
           <Parallax target={featuredRef} distance={40}>
-          <picture data-cursor="view">
+          <picture>
             <source
               type="image/webp"
               srcSet={`${featured700} 700w, ${featured1200} 1200w, ${featured2400} 2400w`}
@@ -98,7 +98,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="about-section site-container" id="about">
+      {/* data-nosnippet keeps Google from using this text as the search description. */}
+      <section className="about-section site-container" id="about" data-nosnippet>
         <RevealGroup className="about-copy" stagger={0.1}>
           <p className="eyebrow section-eyebrow"><span className="eyebrow-mark" />About AAR</p>
           <Reveal as="p" className="about-lead">{site.about.lead.slice(0, 2).join(" ")}</Reveal>

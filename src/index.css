@@ -51,10 +51,6 @@ body { margin: 0; min-width: 320px; background: #fff; font-family: var(--font-sa
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-.view-cursor { position: fixed; top: 0; left: 0; z-index: 9998; display: none; width: 88px; height: 88px; margin: -44px 0 0 -44px; place-items: center; border-radius: 50%; color: #fff; background: var(--navy-900); font: 500 12px/1 var(--font-mono); text-transform: uppercase; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .view-cursor { display: grid; }
-}
 img { display: block; max-width: 100%; }
 main picture:has(> img[data-content-photo]),
 main figure:has(> img[data-content-photo]),
@@ -187,7 +183,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 .header-phone:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 4px; }
 .inquiry-button { width: 142px; height: 56px; padding: 18px 22px; gap: 14px; border-radius: 0; font-size: 16px; }
 .button-arrow { color: var(--navy-900); font-size: 18px; line-height: 1; }
-.mobile-menu-toggle, .mobile-menu-overlay { display: none; }
+.mobile-header-actions, .mobile-menu-toggle, .mobile-menu-overlay { display: none; }
 
 .hero { color: #fff; background: var(--navy-900); text-align: center; }
 .hero-content { padding-top: 96px; padding-bottom: 72px; }
@@ -592,6 +588,8 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
     background: transparent;
     cursor: pointer;
   }
+  .mobile-header-actions { display: flex; align-items: center; gap: 12px; }
+  .header-inquiry-button { width: auto; height: 44px; min-height: 44px; padding: 0 14px; border-radius: 0; font-size: 14px; }
   .mobile-menu-toggle .eyebrow { font-size: 12px; }
   .mobile-menu-toggle .menu-icon { width: 24px; height: 24px; }
   .mobile-menu-toggle:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 4px; }
@@ -1027,7 +1025,6 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   border: 1px solid var(--line);
   background: hsl(var(--background));
 }
-.res-project-two-floor-plan img { object-fit: contain; }
 .res-project-two-after { grid-area: after; }
 .res-sequence-label { display: none; }
 .res-sequence-arrow {
@@ -1203,6 +1200,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   .res-project-two-images figure { height: auto; }
   .res-project-two-images picture { height: 300px; }
   .res-project-two-images .res-project-two-after picture { height: 380px; }
+  .res-project-two-images .res-project-two-floor-plan picture { height: auto; aspect-ratio: 442 / 379; }
   .res-sequence-label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
   .res-sequence-label-title { color: var(--navy-900); font-size: 18px; font-weight: 600; line-height: 24px; }
   .res-sequence-label-note { color: var(--ink-muted); font-size: 15px; line-height: 22px; }
@@ -1237,14 +1235,18 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   .residential-services { padding: 48px 0; }
   .section-head { padding-top: 16px; }
   .section-head h2, .residential-process-copy > h2 { font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
-  .res-project-one-row { display: flex; flex-direction: column; gap: 12px; }
+  .res-project-one { display: flex; flex-direction: column; }
+  .res-project-one-row { display: contents; }
+  .res-project-one > .res-project-caption { order: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin: 14px 0 20px; }
+  .res-project-one > .res-project-caption .eyebrow { display: none; }
+  .res-project-one .res-project-story { order: 2; }
   .res-project-one-photo { width: 100%; aspect-ratio: 350 / 233; }
   .res-project-story { padding: 20px; }
   .res-project-story p { font-size: 16px; line-height: 1.55; }
   .res-project-caption { gap: 14px; }
   .res-project-caption__details h3 { font-size: 22px; line-height: 28px; letter-spacing: -.01em; }
   .res-project-caption__details p { font-size: 10px; line-height: 16px; }
-  .res-project-caption__link { flex-basis: calc(100% - 46px); align-self: flex-start; margin: 4px 0 0 46px; }
+  .res-project-caption__link { margin-left: 0; }
   .residential-craftsmanship { margin: 48px 0 12px; font-size: 30px; line-height: 35px; letter-spacing: -.02em; }
   .residential-projects-button { width: 100%; margin-top: 48px; }
   .residential-services .section-head h2 { font-size: 30px; line-height: 35px; }
@@ -1467,11 +1469,12 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 }
 .video-hero__poster {
   display: grid;
-  place-items: center;
-  background: var(--navy-900);
+  place-items: end center;
+  border: 1px solid var(--line);
+  padding-bottom: 14%;
+  background: #fff;
 }
-.video-hero__poster > picture,
-.video-hero__poster::after {
+.video-hero__poster > picture {
   position: absolute;
   inset: 0;
 }
@@ -1479,11 +1482,6 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.video-hero__poster::after {
-  background: rgb(0 12 65 / 20%);
-  content: "";
-  pointer-events: none;
 }
 .video-hero__media { border: 0; }
 .video-hero__caption {
@@ -1596,7 +1594,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
   margin: 0;
 }
 .about-team-photo picture { position: absolute; inset: 0; }
-.about-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 85%; }
+.about-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 
 @media (min-width: 1024px) {
   .about-team-photo { width: 100%; max-width: 1120px; aspect-ratio: 1120 / 520; margin-inline: auto; }
@@ -1612,6 +1610,9 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 
 @media (max-width: 767px) {
   .video-hero__frame { aspect-ratio: 16 / 9; }
+  .video-hero__poster { padding-bottom: 4%; }
+  .play-button { width: 56px; height: 56px; }
+  .play-button__icon { width: 20px; height: 20px; }
   .video-hero__caption { margin-top: 16px; font-size: 10px; line-height: 16px; }
   .about-founders { padding: 40px 0 64px; }
   .about-founders__content { gap: 40px; }

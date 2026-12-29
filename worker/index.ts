@@ -5,6 +5,11 @@ type EmailAttachment = {
   content: ArrayBuffer;
 };
 
+// Provided by the Workers runtime.
+declare class FixedLengthStream extends TransformStream<Uint8Array, Uint8Array> {
+  constructor(length: number);
+}
+
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   EMAIL: {
@@ -144,11 +149,93 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return reply(200);
 }
 
+/** Workers static assets ignore Range requests, and without them browsers can't skip through a video. */
+async function serveVideo(request: Request, env: Env): Promise<Response> {
+  const load = (method: string) =>
+    env.ASSETS.fetch(new Request(request.url, { method, headers: withoutRange(request.headers) }));
+  const asset = await load(request.method);
+  const isVideo = asset.headers.get("content-type")?.startsWith("video/");
+  if (asset.status !== 200 || !isVideo) return asset;
+
+  const size = Number(asset.headers.get("content-length")) || (await measure(`${request.url} ${asset.headers.get("etag")}`, load));
+  if (!size) return asset;
+
+  const headers = new Headers(asset.headers);
+  headers.set("accept-ranges", "bytes");
+  headers.set("content-length", String(size));
+  const range = request.headers.get("range");
+  const ifRange = request.headers.get("if-range");
+  const match = range?.match(/^bytes=(\d*)-(\d*)$/);
+  const usable = request.method === "GET" && asset.body && match && (match[1] || match[2]) && (!ifRange || ifRange === headers.get("etag"));
+  if (!usable || !match || !asset.body) return new Response(asset.body, { status: 200, headers });
+
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  if (start > end) {
+    await asset.body.cancel();
+    headers.set("content-range", `bytes */${size}`);
+    headers.delete("content-length");
+    return new Response(null, { status: 416, headers });
+  }
+
+  headers.set("content-range", `bytes ${start}-${end}/${size}`);
+  headers.set("content-length", String(end - start + 1));
+  if (start === 0 && end === size - 1) return new Response(asset.body, { status: 206, headers });
+
+  const { readable, writable } = new FixedLengthStream(end - start + 1);
+  void copyRange(asset.body, writable, start, end).catch(() => undefined);
+  return new Response(readable, { status: 206, headers });
+}
+
+const videoSizes = new Map<string, number>();
+
+/** The asset response doesn't always say how long the file is, so count it once and remember it. */
+async function measure(key: string, load: (method: string) => Promise<Response>) {
+  const known = videoSizes.get(key);
+  if (known) return known;
+  const { body } = await load("GET");
+  if (!body) return 0;
+  const reader = body.getReader();
+  let size = 0;
+  for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) size += chunk.value.byteLength;
+  videoSizes.set(key, size);
+  return size;
+}
+
+function withoutRange(source: Headers) {
+  const headers = new Headers(source);
+  headers.delete("range");
+  headers.delete("if-range");
+  return headers;
+}
+
+async function copyRange(source: ReadableStream<Uint8Array>, target: WritableStream<Uint8Array>, start: number, end: number) {
+  const reader = source.getReader();
+  const writer = target.getWriter();
+  let position = 0;
+  try {
+    while (position <= end) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const from = Math.max(0, start - position);
+      const to = Math.min(value.byteLength, end + 1 - position);
+      if (from < to) await writer.write(value.subarray(from, to));
+      position += value.byteLength;
+    }
+    await writer.close();
+  } catch (error) {
+    await writer.abort(error).catch(() => undefined);
+  } finally {
+    await reader.cancel().catch(() => undefined);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === "/api/contact") return handleContact(request, env);
     if (pathname.startsWith("/api/")) return reply(404, "not_found");
+    if (pathname.startsWith("/videos/")) return serveVideo(request, env);
     return env.ASSETS.fetch(request);
   },
 };

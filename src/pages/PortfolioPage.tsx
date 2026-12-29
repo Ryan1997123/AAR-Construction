@@ -47,7 +47,7 @@ export function PortfolioPage() {
       <section className="portfolio-projects" aria-labelledby="portfolio-projects-heading">
         <div className="site-container">
           <div className="portfolio-projects-header">
-            <h2 id="portfolio-projects-heading">{listType ? `All ${label} Projects` : "All Projects"}</h2>
+            <h2 id="portfolio-projects-heading">{listType ? `Selected ${label} Projects` : "Selected Projects"}</h2>
             <p className="eyebrow portfolio-project-count">
               {projects.length} {projects.length === 1 ? "project" : "projects"}
             </p>
