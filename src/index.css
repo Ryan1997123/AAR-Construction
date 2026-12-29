@@ -308,6 +308,7 @@ img[data-content-photo="loaded"] { transition: opacity .6s cubic-bezier(.22, 1, 
 .site-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .membership-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 167px)); gap: 10px; }
 .membership-logos a { display: grid; height: 56px; place-items: center; border-radius: 2px; background: hsl(var(--background)); }
+.membership-logos a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .membership-logos picture { display: block; max-width: 100%; }
 .membership-logos img { width: 130px; max-width: 100%; height: 40px; object-fit: contain; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; margin-top: 64px; border-top: 1px solid var(--navy-700); padding-top: 20px; color: var(--navy-200); font-size: 10px; }

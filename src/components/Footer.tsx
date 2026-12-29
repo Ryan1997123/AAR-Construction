@@ -8,6 +8,8 @@ import saraFallback from "@/assets/logos/sara.png";
 import chamberLogo from "@/assets/logos/eastchester-tuckahoe-chamber.png";
 import epaLogo from "@/assets/logos/epa-lead-safe.webp";
 import epaFallback from "@/assets/logos/epa-lead-safe.png";
+import manhattanChamberLogo from "@/AAR-Dec29-Update/src/assets/logos/manhattan-chamber.webp";
+import manhattanChamberFallback from "@/AAR-Dec29-Update/src/assets/logos/manhattan-chamber.png";
 import facebookIcon from "@/assets/icons/facebook.svg";
 import googleIcon from "@/assets/icons/google.svg";
 import instagramIcon from "@/assets/icons/instagram.svg";
@@ -29,6 +31,7 @@ const membershipLogos = {
   sara: { src: saraFallback, webp: saraLogo },
   "eastchester-tuckahoe-chamber.png": { src: chamberLogo },
   "epa-lead-safe": { src: epaFallback, webp: epaLogo },
+  "manhattan-chamber": { src: manhattanChamberFallback, webp: manhattanChamberLogo },
 } as const;
 const audienceLinks: Record<string, string> = SITE.audienceLinks;
 

@@ -4,6 +4,10 @@ import { VideoHero } from "@/components/VideoHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Photo } from "@/components/motion/Photo";
+import armandoPhoto from "@/AAR-Dec29-Update/src/assets/images/about-armando-rodriguez.jpg";
+import armandoPhotoWebp from "@/AAR-Dec29-Update/src/assets/images/about-armando-rodriguez.webp";
+import armandoPhotoMobile from "@/AAR-Dec29-Update/src/assets/images/about-armando-rodriguez-mobile.jpg";
+import armandoPhotoMobileWebp from "@/AAR-Dec29-Update/src/assets/images/about-armando-rodriguez-mobile.webp";
 import albertoPhoto from "@/assets/images/about-alberto-rodriguez.jpg";
 import albertoPhotoWebp from "@/assets/images/about-alberto-rodriguez.webp";
 import albertoPhotoMobile from "@/assets/images/about-alberto-rodriguez-mobile.jpg";
@@ -21,6 +25,10 @@ const founders = [
     name: "Armando Rodriguez",
     label: "Founder and CEO",
     alt: "Portrait of Armando Rodriguez",
+    photo: armandoPhoto,
+    photoWebp: armandoPhotoWebp,
+    photoMobile: armandoPhotoMobile,
+    photoMobileWebp: armandoPhotoMobileWebp,
     centered: true,
     bio: [
       "Armando understands firsthand the challenges of establishing oneself in a competitive industry. As a Mexican-American immigrant, he entered the construction industry with the ambition of building a better future for his family.",

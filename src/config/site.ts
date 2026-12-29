@@ -29,6 +29,7 @@ export const SITE = {
     { name: "Society of American Registered Architects (SARA)", logo: "sara", href: "https://www.sara-national.org" },
     { name: "Eastchester-Tuckahoe Chamber of Commerce", logo: "eastchester-tuckahoe-chamber.png", href: "https://www.etcoc.com" },
     { name: "EPA Lead-Safe Certified Firm NAT-F230915-2", logo: "epa-lead-safe", href: "https://www.epa.gov/lead/renovation-repair-and-painting-rrp-program-consumers" },
+    { name: "Manhattan Chamber of Commerce", logo: "manhattan-chamber", href: "https://www.manhattancc.org" },
   ],
   audienceLinks: {
     Residential: "/residential",
