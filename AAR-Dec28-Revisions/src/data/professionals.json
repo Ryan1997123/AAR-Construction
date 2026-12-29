@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "eyebrow": "Professionals",
+    "title": "A Shared Vision for Excellence",
+    "description": [
+      "A trusted construction partner for architects, engineers, property managers, and real estate professionals.",
+      "We intentionally build with technical expertise, thoughtful execution, and a collaborative approach in mind."
+    ],
+    "portfolioLink": "Request the PDF portfolio"
+  },
+  "sections": [
+    {
+      "title": "How we Work With Professionals",
+      "description": "Working alongside industry professionals, we prioritize clear communication, detailed estimating, proactive problem-solving, and adherence to project specifications, budgets, and timelines.",
+      "linkLabel": "Request an Estimate"
+    },
+    {
+      "title": "A Higher Standard of Construction",
+      "description": "We emphasize material integrity, precision in execution, and accountability throughout every phase of construction, delivering spaces that reflect the original design intent and lasting quality.",
+      "linkLabel": "View the portfolio"
+    },
+    {
+      "title": "Explore the Spaces We’ve Built",
+      "description": [
+        "From thoughtfully renovated interiors to ground-up developments, our portfolio reflects our expertise and the care we bring to every project.",
+        "Discover how we transform architectural visions into beautifully executed spaces."
+      ],
+      "linkLabel": "Request the PDF portfolio"
+    }
+  ],
+  "testimonialsTitle": "Professionals Who Build With AAR",
+  "googleReviewsSearch": "https://www.google.com/maps/place/AAR+Construction/@40.9893635,-73.8098398,620m/data=!3m2!1e3!5s0x89c2936d8587ca49:0xa2fa3297e72e5ee5!4m8!3m7!1s0x65f319565d6d9ff3:0x6a8795ead39d9dd3!8m2!3d40.9893635!4d-73.8072649!9m1!1b1!16s%2Fg%2F11t1fhrlqy?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  "cta": {
+    "eyebrow": "Get in touch",
+    "title": "Let’s Work Together",
+    "description": "Reach out to our team regarding your next project.",
+    "buttonLabel": "Request an Estimate"
+  },
+  "question": {
+    "title": "Have a question before you send drawings?",
+    "description": "Call or email AAR directly. Contact details are on the Contact page.",
+    "linkLabel": "Contact AAR"
+  }
+}
