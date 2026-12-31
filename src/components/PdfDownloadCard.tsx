@@ -24,12 +24,12 @@ export function PdfDownloadCard() {
           <p>Our portfolio in one PDF, easy to save and share.</p>
         </div>
         <Button asChild>
-          <a href={portfolioPdfHref} download>
+          <a href={portfolioPdfHref} download="AAR Construction Portfolio.pdf">
             Download PDF <span aria-hidden="true">↓</span>
           </a>
         </Button>
       </div>
-      <a className="pdf-download-mobile text-link" data-button="" href={portfolioPdfHref} download>
+      <a className="pdf-download-mobile text-link" data-button="" href={portfolioPdfHref} download="AAR Construction Portfolio.pdf">
         Download the portfolio PDF <span aria-hidden="true">↓</span>
       </a>
     </div>
